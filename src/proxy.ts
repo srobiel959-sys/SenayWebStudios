@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { brand } from "@/content/brand";
 
 // Engangslenker til forhåndsvisningene.
 //
@@ -16,7 +17,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Vakten slår seg først på når databasen er koblet til. Til da beskytter Vercel Authentication
 // forhåndsvisningene som før, så eieren ser dem bare ved å logge inn på Vercel.
 
-const COOKIE = "senay_preview";
+const COOKIE = "frontdor_preview";
 const PARAM = "access";
 const CONSUME_PATH = "/preview-access";
 const ACCESS_SECONDS = 24 * 60 * 60;
@@ -173,7 +174,7 @@ function gatePage(state: GateState, status: number, form?: { id: string; next: s
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${escape(en[0])} · Senay Studio</title>
+<title>${escape(en[0])} · ${escape(brand.name)}</title>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
@@ -193,7 +194,7 @@ function gatePage(state: GateState, status: number, form?: { id: string; next: s
 </head>
 <body>
 <main>
-  <p class="brand">Senay Studio</p>
+  <p class="brand">${escape(brand.name)}</p>
   <h1>${escape(en[0])}</h1>
   <p>${escape(en[1])}</p>
   ${button}

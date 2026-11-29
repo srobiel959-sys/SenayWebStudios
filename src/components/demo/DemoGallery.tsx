@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Content } from "@/content";
+import { brand } from "@/content/brand";
 import { demoGroups, demos, localizeDemo, type DemoGroup } from "@/content/demos";
 import { demoHref, type Lang } from "@/lib/routes";
 import { kicker } from "@/lib/ui";
@@ -89,7 +90,7 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
                 </span>
                 <span className="min-w-0 flex-1 truncate rounded-full bg-sand px-3 py-1 text-center text-xs text-ink-muted">
-                  demo.senaystudio.no/{lang === "en" ? addressSlug(current.label.en) : current.slug}
+                  demo.{brand.domain}/{lang === "en" ? addressSlug(current.label.en) : current.slug}
                 </span>
                 <span className="w-[2.625rem]" aria-hidden="true" />
               </div>

@@ -1,5 +1,5 @@
 /* Bevegelse i eksempelsidene (DemoSite + DemoMotion). Samme kurve og varigheter som
-   Senay-siden (--motion-* i globals.css). Rolig og kort, og helt av ved redusert bevegelse. */
+   Frontdør-siden (--motion-* i globals.css). Rolig og kort, og helt av ved redusert bevegelse. */
 
 /* Toppen: teksten kommer inn trinnvis, bildet «puster» rolig inn. */
 @keyframes dm-rise {

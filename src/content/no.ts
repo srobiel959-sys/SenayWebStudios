@@ -1,13 +1,13 @@
 // Norsk innhold. Den engelske filen (en.ts) har nøyaktig samme oppbygning.
 // Felter merket «TODO» må bekreftes før lansering.
 
-import { draftDays, lighthouse, prices } from "./shared";
+import { brand, draftDays, lighthouse, prices } from "./shared";
 
 export const no = {
   site: {
-    tagline: "Nettsider for små og store bedrifter",
+    tagline: brand.tagline,
     description:
-      "Senay Studio lager raske nettsider for bedrifter. Vi lager nettsiden gratis. Er du fornøyd, betaler du 4 599 kr når den går live og 799 kr/mnd for drift. Ingen binding.",
+      `${brand.name} lager raske nettsider for bedrifter. Vi lager nettsiden gratis. Er du fornøyd, betaler du 4 599 kr når den går live og 799 kr/mnd for drift. Ingen binding.`,
     locale: "nb_NO",
   },
 
@@ -25,7 +25,7 @@ export const no = {
 
   ui: {
     skipToContent: "Hopp til innhold",
-    homeLabel: "Senay Studio, til forsiden",
+    homeLabel: `${brand.name}, til forsiden`,
     mainMenu: "Hovedmeny",
     mobileMenu: "Mobilmeny",
     openMenu: "Åpne meny",
@@ -58,7 +58,7 @@ export const no = {
   },
 
   meta: {
-    home: { title: "Senay Studio – Nettsider for små og store bedrifter", description: "" },
+    home: { title: `${brand.name} – nettsider for bedrifter på Askøy og i Bergen`, description: "" },
     why: {
       title: "Hvorfor nettside",
       description:
@@ -84,13 +84,13 @@ export const no = {
     about: {
       title: "Om oss",
       description:
-        "Senay Studio lager raske nettsider for bedrifter. Du har samme kontaktperson hele veien.",
+        `${brand.name} lager raske nettsider for bedrifter. Du har samme kontaktperson hele veien.`,
     },
     contact: {
       title: "Kontakt",
       description: "Fortell kort om bedriften din, så tar vi kontakt om ny nettside.",
     },
-    privacy: { title: "Personvern", description: "Slik behandler Senay Studio personopplysninger." },
+    privacy: { title: "Personvern", description: `Slik behandler ${brand.name} personopplysninger.` },
   },
 
   // -------------------------------------------------------------------------
@@ -200,7 +200,7 @@ export const no = {
     showing: "Viser eksempel for",
     fictional: "Eksempel, oppdiktet bedrift",
     allExamples: "Se alle eksempler",
-    bannerText: "Dette er et eksempel laget av Senay Studio. Bedriften er oppdiktet.",
+    bannerText: `Dette er et eksempel laget av ${brand.name}. Bedriften er oppdiktet.`,
     bannerCta: "Vil du ha en slik nettside?",
     backToExamples: "← Alle eksempler",
     count: "bransjer",
@@ -224,7 +224,7 @@ export const no = {
     },
     us: {
       label: "",
-      title: "Senay Studio",
+      title: `${brand.name}`,
       items: [
         "0 kr i oppstart",
         `Første utkast innen ${draftDays} virkedager`,
@@ -277,7 +277,7 @@ export const no = {
       ],
     },
     with: {
-      title: "Med nettside fra Senay Studio",
+      title: `Med nettside fra ${brand.name}`,
       items: [
         "Du dukker opp når kundene søker",
         "Et ryddig førsteinntrykk",
@@ -427,10 +427,10 @@ export const no = {
   // Om
   // -------------------------------------------------------------------------
   about: {
-    title: "Om Senay Studio",
-    sectionLabel: "Om Senay Studio",
+    title: `Om ${brand.name}`,
+    sectionLabel: `Om ${brand.name}`,
     paragraphs: [
-      "Senay Studio lager nettsider for bedrifter. En god nettside laster raskt og sier tydelig hva du tilbyr. Mer trenger den sjelden.",
+      `${brand.name} lager nettsider for bedrifter. En god nettside laster raskt og sier tydelig hva du tilbyr. Mer trenger den sjelden.`,
       "Når du jobber med oss, snakker du direkte med den som designer og bygger siden din. Spør du om noe, får du svar fra den som faktisk gjør jobben.",
     ],
     valuesHeading: "Slik jobber vi",
@@ -512,12 +512,12 @@ export const no = {
   // -------------------------------------------------------------------------
   chat: {
     open: "Spør oss",
-    openLabel: "Åpne chat med Senay Studios assistent",
+    openLabel: `Åpne chat med ${brand.name}s assistent`,
     close: "Lukk chat",
     title: "Spør om nettsider",
     subtitle: "Assistent · svarer med en gang",
     welcome:
-      "Hei! Jeg er assistenten til Senay Studio. Spør om pris, domene, Google eller design, så svarer jeg med en gang.",
+      `Hei! Jeg er assistenten til ${brand.name}. Spør om pris, domene, Google eller design, så svarer jeg med en gang.`,
     suggestions: ["Hva koster en nettside?", "Hvordan blir jeg synlig på Google?", "Trenger jeg eget domene?"],
     placeholder: "Skriv spørsmålet ditt …",
     send: "Send",
@@ -538,7 +538,7 @@ export const no = {
     sections: [
       {
         title: "Hvem er ansvarlig",
-        text: "Senay Studio er ansvarlig for behandlingen av personopplysninger på denne nettsiden. Du når oss på e-postadressen nederst på siden.",
+        text: `${brand.name} er ansvarlig for behandlingen av personopplysninger på denne nettsiden. Du når oss på e-postadressen nederst på siden.`,
       },
       {
         title: "Hva vi samler inn",

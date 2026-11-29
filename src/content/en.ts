@@ -1,7 +1,7 @@
 // English content. Same shape as no.ts (enforced by the Content type).
 
 import type { Content } from "./no";
-import { draftDays, lighthouse, prices, pricesEn } from "./shared";
+import { brand, draftDays, lighthouse, prices, pricesEn } from "./shared";
 
 // "2026-11-15" → "15 November 2026"
 const measuredDate = new Date(`${lighthouse.measured}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -13,9 +13,9 @@ const measuredDate = new Date(`${lighthouse.measured}T12:00:00Z`).toLocaleDateSt
 
 export const en: Content = {
   site: {
-    tagline: "Websites for small and large businesses",
+    tagline: brand.taglineEn,
     description:
-      `Senay Studio builds fast websites for businesses. We build your website for free. If you are happy, you pay NOK ${pricesEn.website} when it goes live and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
+      `${brand.name} builds fast websites for businesses. We build your website for free. If you are happy, you pay NOK ${pricesEn.website} when it goes live and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
     locale: "en_GB",
   },
 
@@ -33,7 +33,7 @@ export const en: Content = {
 
   ui: {
     skipToContent: "Skip to content",
-    homeLabel: "Senay Studio, home",
+    homeLabel: `${brand.name}, home`,
     mainMenu: "Main menu",
     mobileMenu: "Mobile menu",
     openMenu: "Open menu",
@@ -66,7 +66,8 @@ export const en: Content = {
   },
 
   meta: {
-    home: { title: "Senay Studio – Websites for small and large businesses", description: "" },
+    // TODO: engelsk tittel er en oversettelse, ikke bekreftet av eieren.
+    home: { title: `${brand.name} – websites for businesses in Askøy and Bergen`, description: "" },
     why: {
       title: "Why a website",
       description:
@@ -91,13 +92,13 @@ export const en: Content = {
     about: {
       title: "About",
       description:
-        "Senay Studio builds fast websites for businesses. You deal with the same person all the way.",
+        `${brand.name} builds fast websites for businesses. You deal with the same person all the way.`,
     },
     contact: {
       title: "Contact",
       description: "Tell us briefly about your business and we'll get in touch about your new website.",
     },
-    privacy: { title: "Privacy", description: "How Senay Studio handles personal data." },
+    privacy: { title: "Privacy", description: `How ${brand.name} handles personal data.` },
   },
 
   hero: {
@@ -197,7 +198,7 @@ export const en: Content = {
     showing: "Showing the example for",
     fictional: "Example, fictional business",
     allExamples: "See all examples",
-    bannerText: "This is an example made by Senay Studio. The business is fictional.",
+    bannerText: `This is an example made by ${brand.name}. The business is fictional.`,
     bannerCta: "Want a website like this?",
     backToExamples: "← All examples",
     count: "industries",
@@ -218,7 +219,7 @@ export const en: Content = {
     },
     us: {
       label: "",
-      title: "Senay Studio",
+      title: `${brand.name}`,
       items: [
         "NOK 0 to get started",
         `First draft within ${draftDays} business days`,
@@ -268,7 +269,7 @@ export const en: Content = {
       ],
     },
     with: {
-      title: "With a website from Senay Studio",
+      title: `With a website from ${brand.name}`,
       items: [
         "You show up when customers search",
         "A tidy first impression",
@@ -405,10 +406,10 @@ export const en: Content = {
   },
 
   about: {
-    title: "About Senay Studio",
-    sectionLabel: "About Senay Studio",
+    title: `About ${brand.name}`,
+    sectionLabel: `About ${brand.name}`,
     paragraphs: [
-      "Senay Studio builds websites for businesses. A good website loads fast and says clearly what you offer. It rarely needs more.",
+      `${brand.name} builds websites for businesses. A good website loads fast and says clearly what you offer. It rarely needs more.`,
       "When you work with us, you talk directly to the person who designs and builds your site. When you ask something, the answer comes from the person doing the work.",
     ],
     valuesHeading: "How we work",
@@ -481,12 +482,12 @@ export const en: Content = {
 
   chat: {
     open: "Ask us",
-    openLabel: "Open chat with Senay Studio's assistant",
+    openLabel: `Open chat with ${brand.name}'s assistant`,
     close: "Close chat",
     title: "Ask about websites",
     subtitle: "Assistant · replies instantly",
     welcome:
-      "Hi! I'm Senay Studio's assistant. Ask about price, domains, Google or design, and I'll answer right away.",
+      `Hi! I'm ${brand.name}'s assistant. Ask about price, domains, Google or design, and I'll answer right away.`,
     suggestions: ["What does a website cost?", "How do I show up on Google?", "Do I need my own domain?"],
     placeholder: "Type your question …",
     send: "Send",
@@ -504,7 +505,7 @@ export const en: Content = {
     sections: [
       {
         title: "Who is responsible",
-        text: "Senay Studio is responsible for processing personal data on this website. You can reach us at the email address at the bottom of the page.",
+        text: `${brand.name} is responsible for processing personal data on this website. You can reach us at the email address at the bottom of the page.`,
       },
       {
         title: "What we collect",

@@ -11,7 +11,7 @@ import { draftDays, prices, pricesEn, site } from "./shared";
 // - Ord på 4+ bokstaver matcher også bøyninger («domen» → domene, domenet).
 // - Ved likt antall poeng vinner emnet som står først i lista. Derfor står
 //   konkrete emner (domene, hosting …) før pris, og småprat helt til slutt.
-// - Fakta om Senay Studio hentes fra innholdet på sidene, så de alltid stemmer.
+// - Fakta om Frontdør hentes fra innholdet på sidene, så de alltid stemmer.
 //   Lov aldri noe her som ikke står på nettsiden.
 
 export type Topic = {
@@ -386,7 +386,7 @@ export const topics: Topic[] = [
   },
   {
     id: "about",
-    strong: ["hvem er dere", "om dere", "who are you", "about you", "senay"],
+    strong: ["hvem er dere", "om dere", "who are you", "about you", "frontdør", "frontdor"],
     weak: ["studio", "dere", "you"],
     answer: {
       no: no.about.paragraphs.join(" "),
@@ -422,8 +422,8 @@ export const topics: Topic[] = [
     id: "human",
     strong: ["menneske", "robot", "bot", "ai", "chatbot", "human", "ekte person", "real person", "snakke med noen", "talk to someone"],
     answer: {
-      no: "Jeg er en automatisk assistent med ferdige svar om nettsider og om Senay Studio, ikke et menneske. Vil du snakke med en ekte person, send en melding via kontaktsiden, så svarer vi deg selv.",
-      en: "I'm an automatic assistant with ready-made answers about websites and Senay Studio, not a human. To talk to a real person, send us a message via the contact page and we'll reply ourselves.",
+      no: `Jeg er en automatisk assistent med ferdige svar om nettsider og om ${site.name}, ikke et menneske. Vil du snakke med en ekte person, send en melding via kontaktsiden, så svarer vi deg selv.`,
+      en: `I'm an automatic assistant with ready-made answers about websites and ${site.name}, not a human. To talk to a real person, send us a message via the contact page and we'll reply ourselves.`,
     },
     links: ["contact"],
   },

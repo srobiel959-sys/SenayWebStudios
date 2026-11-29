@@ -1,18 +1,17 @@
 // Felles for begge språk.
 
-function productionUrl() {
-  const host = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  return host ? `https://${host.replace(/^https?:\/\//, "").replace(/\/$/, "")}` : "https://senaystudio.no";
-}
+import { brand } from "./brand";
 
+export { brand };
+
+/** Navn, adresse og e-post, hentet fra merkevaren (brand.ts). */
 export const site = {
-  name: "Senay Studio",
-  // Den ekte adressen kommer fra Vercel: kortest mulige produksjonsdomene, altså senaywebstudios.vercel.app
-  // til senaystudio.no er koblet til, og deretter senaystudio.no. Brukes til delingsbilder, sidekart og Google.
-  url: productionUrl(),
-  email: "post@senaystudio.no",
-  // TODO: Legg inn organisasjonsnummer, f.eks. "123 456 789".
-  orgNr: null as string | null,
+  name: brand.name,
+  // Kanonisk adresse: brukes til delingsbilder, sidekart og Google.
+  // Merk: frontdor.no må være koblet til i Vercel før dette virker utad (se docs/rebrand-sjekkliste.md).
+  url: brand.url,
+  email: brand.email,
+  orgNr: brand.orgNr,
 };
 
 /** Løftet om leveringstid: gratis utkast innen så mange virkedager. Brukes i all tekst. */

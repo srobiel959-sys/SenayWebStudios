@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MainLogo } from "@/components/Logo";
 import { bodoni, jost } from "@/lib/fonts";
+import { brand } from "@/content/brand";
 import { btnPrimary } from "@/lib/ui";
 import "./globals.css";
 
 // 404 for adresser som ikke finnes i det hele tatt (to rot-layouter gjør at vi trenger denne).
 // Siden vet ikke hvilket språk den besøkende kom fra, så den viser begge.
 export const metadata: Metadata = {
-  title: "Siden finnes ikke · Page not found | Senay Studio",
+  title: `Siden finnes ikke · Page not found | ${brand.name}`,
 };
 
 export default function GlobalNotFound() {
