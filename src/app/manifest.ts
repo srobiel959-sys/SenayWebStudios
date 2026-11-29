@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { no } from "@/content/no";
-import { site } from "@/content/shared";
+import { brand, site } from "@/content/shared";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -10,12 +10,12 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "nb",
     start_url: "/",
     display: "standalone",
-    background_color: "#FFFFFF",
-    theme_color: "#071630",
+    background_color: brand.colors.cream,
+    theme_color: brand.colors.navy,
     icons: [
-      { src: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { src: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/brand/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

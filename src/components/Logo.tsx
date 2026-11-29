@@ -1,55 +1,74 @@
 import Image from "next/image";
+import { brand } from "@/content/brand";
 
-// Logofilene ligger i /public/brand/. Ordmerket «Senay Studio» er endelig og skal aldri endres.
-// Linjen under ordmerket er satt i Jost 500 med store bokstaver og går like bredt som ordmerket.
-// All tekst i SVG-ene er konvertert til former, så logoen er uavhengig av fonter.
+// Frontdør-logoen. Filene ligger i /public/brand/ og lages av scripts/brand/make-logo.py
+// (se brand-kit/README.md for regler). All tekst i SVG-ene er former, så logoen trenger ingen font.
 // width/height under matcher filenes viewBox, så logoen aldri strekkes.
-//   logo-horizontal-*.svg  378×70   «Senay Studio» (navigasjon)
-//   logo-*.svg             390×114  «Senay Studio» + «Nettsider for små og store bedrifter» (hovedlogo)
-//   logo-*-en.svg          390×114  samme logo med engelsk linje, til de engelske sidene
-// S/-monogrammet brukes bare som ikon (favicon, app-ikon, profilbilde), ikke på sidene.
+//
+//   variant="horizontal"  ikon + ordmerke (menyen)          536.77 × 111.8
+//   variant="stacked"     ikon over ordmerke + tagline      421.2 × 315.43 (norsk eller engelsk tagline)
+//   variant="wordmark"    bare ordmerket                     413.2 × 95.3
+//   variant="icon"        bare døra                          96 × 96
+//
+// plain = vanlig «ø» i stedet for døra i ordmerket. Bruk den i små størrelser (under ca. 32 px høyde).
+// Filnavn: «-light» er til lys bakgrunn (mørkeblå logo), «-dark» til mørk bakgrunn (krem logo).
 
-type Tone = "dark" | "light";
+type Variant = "horizontal" | "stacked" | "wordmark" | "icon";
 
 type LogoProps = {
+  variant?: Variant;
+  /** "dark" = mørkeblå logo (lys bakgrunn), "light" = krem logo (mørk bakgrunn). */
+  tone?: "dark" | "light";
+  /** Språket på taglinen i den stående logoen. */
+  lang?: "no" | "en";
+  /** Vanlig «ø» i ordmerket, til små størrelser. */
+  plain?: boolean;
   className?: string;
-  /** "dark" = navy logo på lys bakgrunn, "light" = krem logo på mørk bakgrunn */
-  tone?: Tone;
-  /** Sett tom alt når logoen står i en lenke som allerede har tilgjengelig tekst, eller er pynt */
+  /** Sett tom alt når logoen står i en lenke som allerede har tilgjengelig tekst, eller er pynt. */
   alt?: string;
-  /** Last inn tidlig (logoen øverst på siden) */
+  /** Last inn tidlig (logoen øverst på siden). */
   preload?: boolean;
   loading?: "eager" | "lazy";
 };
 
-type MainLogoProps = LogoProps & {
-  /** Språket på linjen under ordmerket. */
-  lang?: "no" | "en";
+const sizes: Record<Variant, [number, number]> = {
+  horizontal: [536.77, 111.8],
+  stacked: [421.2, 315.43],
+  wordmark: [413.2, 95.3],
+  icon: [96, 96],
 };
 
-/** Navigasjonslogoen: bare «Senay Studio». */
-export function Logo({ className = "h-8 w-auto", tone = "dark", alt = "Senay Studio", preload, loading }: LogoProps) {
-  return (
-    <Image
-      src={tone === "dark" ? "/brand/logo-horizontal-navy.svg" : "/brand/logo-horizontal-cream.svg"}
-      alt={alt}
-      width={378}
-      height={70}
-      className={className}
-      preload={preload}
-      loading={loading}
-    />
-  );
+function file(variant: Variant, tone: "dark" | "light", lang: "no" | "en", plain: boolean) {
+  const background = tone === "dark" ? "light" : "dark";
+  switch (variant) {
+    case "horizontal":
+      return `frontdor-lockup-horizontal${plain ? "-plain" : ""}-${background}.svg`;
+    case "stacked":
+      return `frontdor-lockup-stacked${lang === "en" ? "-en" : ""}-${background}.svg`;
+    case "wordmark":
+      return `frontdor-wordmark${plain ? "-plain" : ""}-${background}.svg`;
+    case "icon":
+      return `frontdor-icon-${background}.svg`;
+  }
 }
 
-/** Hovedlogoen: «Senay Studio» + «Nettsider for små og store bedrifter» (på engelsk: «Websites for small and large businesses»). */
-export function MainLogo({ className = "h-auto w-60", tone = "dark", lang = "no", alt = "Senay Studio", preload, loading }: MainLogoProps) {
+export function Logo({
+  variant = "horizontal",
+  tone = "dark",
+  lang = "no",
+  plain = false,
+  className = "h-8 w-auto",
+  alt = brand.name,
+  preload,
+  loading,
+}: LogoProps) {
+  const [width, height] = sizes[variant];
   return (
     <Image
-      src={`/brand/logo-${tone === "dark" ? "navy" : "cream"}${lang === "en" ? "-en" : ""}.svg`}
+      src={`/brand/${file(variant, tone, lang, plain)}`}
       alt={alt}
-      width={390}
-      height={114}
+      width={width}
+      height={height}
       className={className}
       preload={preload}
       loading={loading}

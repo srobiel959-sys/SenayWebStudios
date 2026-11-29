@@ -4,7 +4,7 @@ import { getDemo } from "@/content/demos";
 import { site } from "@/content/shared";
 import { href, industryHref, navKeys, type Lang } from "@/lib/routes";
 import { container } from "@/lib/ui";
-import { MainLogo } from "./Logo";
+import { Logo } from "./Logo";
 
 /** Bransjene som lenkes fra footeren. */
 const footerIndustries = ["frisor", "tannlege", "restaurant", "elektriker", "rorlegger", "tomrer"];
@@ -14,8 +14,8 @@ export function Footer({ lang, c }: { lang: Lang; c: Content }) {
     <footer className="bg-navy text-cream">
       <div className={`${container} grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-12 md:gap-12 md:py-16`}>
         <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-3">
-          {/* Hovedlogoen (med tagline). Krem-varianten, fordi footeren har mørk bakgrunn. */}
-          <MainLogo tone="light" lang={lang} loading="eager" className="h-auto w-56" />
+          {/* Den stående logoen (med tagline). Krem-varianten, fordi footeren har mørk bakgrunn. */}
+          <Logo variant="stacked" tone="light" lang={lang} loading="eager" className="h-auto w-44" />
         </div>
 
         <nav aria-label={c.ui.footerMenu} className="md:col-span-3">

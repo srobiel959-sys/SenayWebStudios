@@ -1,5 +1,5 @@
 import { getContent } from "@/content";
-import { prices, site } from "@/content/shared";
+import { brand, prices, site } from "@/content/shared";
 import type { Lang } from "./routes";
 
 const toNumber = (price: string) => Number(price.replace(/\s/g, ""));
@@ -13,10 +13,12 @@ export function businessSchema(lang: Lang) {
     url: site.url,
     email: site.email,
     logo: `${site.url}/brand/icon-512.png`,
-    image: `${site.url}/og/no.png`,
+    image: `${site.url}/og/frontdor-no.png`,
     description: c.site.description,
     slogan: c.site.tagline,
-    areaServed: { "@type": "Country", name: "Norge" },
+    areaServed: brand.areas.map((name) => ({ "@type": "City", name })),
+    // TODO: organisasjonsnummer når ENK er registrert. Ingen adresse eller telefon før de er bestemt.
+    ...(site.orgNr ? { taxID: site.orgNr } : {}),
     makesOffer: {
       "@type": "Offer",
       name: c.pricing.bundle.name,

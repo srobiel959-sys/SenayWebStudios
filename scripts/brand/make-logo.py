@@ -210,6 +210,23 @@ def icon_shapes(ink, accent, favicon=False):
     )
 
 
+def horizontal_lockup(files, mark, cap, ink, accent, name):
+    d, x0, y0, x1, y1 = mark
+    icon_scale = cap * 1.22 / 84
+    icon_px = 96 * icon_scale
+    icon_top = -90 * icon_scale  # terskelen (y=90 i ikonet) på grunnlinjen (y=0)
+    gap = icon_px * 0.22
+    word_x = icon_px + gap - x0
+    top = min(icon_top + 6 * icon_scale, y0) - 4
+    bottom = max(4 * icon_scale, y1) + 4
+    width = word_x + x1 + 4
+    body = (
+        f'<g transform="translate(0 {fmt(icon_top)}) scale({fmt(icon_scale)})">{icon_shapes(ink, accent)}</g>'
+        f'<path fill="{ink}" transform="translate({fmt(word_x)} 0)" d="{d}"/>'
+    )
+    files[name] = svg(width, bottom - top, f'<g transform="translate(0 {fmt(-top)})">{body}</g>', NAME)
+
+
 def svg(viewbox_w, viewbox_h, body, title, width=None, height=None):
     w = fmt(width if width is not None else viewbox_w)
     h = fmt(height if height is not None else viewbox_h)
@@ -247,25 +264,10 @@ def main():
             files[f"frontdor-{key}{suffix}.svg"] = svg(w, h, body, NAME)
 
         # Liggende: ikon + ordmerke. Karmen (84 av 96 enheter) er litt høyere enn versalene,
-        # og terskelen står på grunnlinjen.
+        # og terskelen står på grunnlinjen. «-plain» har vanlig «ø» (små størrelser, f.eks. menyen).
+        for variant, mark in (("", "wordmark"), ("-plain", "wordmark-plain")):
+            horizontal_lockup(files, marks[mark], cap, ink, accent, f"frontdor-lockup-horizontal{variant}{suffix}.svg")
         d, x0, y0, x1, y1 = marks["wordmark"]
-        icon_scale = cap * 1.22 / 84
-        icon_px = 96 * icon_scale
-        icon_top = -90 * icon_scale  # terskelen (y=90 i ikonet) på grunnlinjen (y=0)
-        gap = icon_px * 0.22
-        left = 0.0
-        word_x = left + icon_px + gap - x0
-        top = min(icon_top + 6 * icon_scale, y0) - 4
-        bottom = max(4 * icon_scale, y1) + 4
-        width = word_x + x1 + 4
-        body = (
-            f'<g transform="translate(0 {fmt(icon_top)}) scale({fmt(icon_scale)})">{icon_shapes(ink, accent)}</g>'
-            f'<path fill="{ink}" transform="translate({fmt(word_x)} 0)" d="{d}"/>'
-        )
-        files[f"frontdor-lockup-horizontal{suffix}.svg"] = (
-            svg(width, bottom - top, f'<g transform="translate(0 {fmt(-top)})">{body}</g>', NAME)
-        )
-
         # Stående: ikon over ordmerke, taglinen under (Jost 500, versaler, 0.2em).
         for lang, tagline in TAGLINES.items():
             tsize = cap * 0.26

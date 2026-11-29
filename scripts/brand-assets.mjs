@@ -59,15 +59,11 @@ made.push(await png(brand("frontdor-app-icon.svg"), brand("icon-192.png"), 192))
 made.push(await png(brand("frontdor-app-icon.svg"), brand("icon-512.png"), 512));
 made.push(await png(brand("frontdor-maskable-icon.svg"), brand("maskable-512.png"), 512));
 
-// Delingsbilder (Next-konvensjonen opengraph-image / twitter-image), ett per språk.
-const og = { no: p("src", "app", "(no)"), en: p("src", "app", "(en)", "en") };
-const ogAlt = { no: "Frontdør – Kundene dømmer deg ved døra.", en: "Frontdør – Websites for businesses" };
-for (const [lang, dir] of Object.entries(og)) {
-  const src = p("brand-kit", "og", `frontdor-og-${lang}.svg`);
-  for (const name of ["opengraph-image", "twitter-image"]) {
-    made.push(await png(src, path.join(dir, `${name}.png`), 1200, 630));
-    fs.writeFileSync(path.join(dir, `${name}.alt.txt`), ogAlt[lang]);
-  }
+// Delingsbilder, ett per språk, med fast adresse (public/og/frontdor-<språk>.png).
+// Ikke Next-konvensjonen opengraph-image: sider som setter egne openGraph-data, overskriver
+// den helt, så mange sider ville stått uten bilde. src/lib/meta.ts legger bildet på hver side.
+for (const lang of ["no", "en"]) {
+  made.push(await png(p("brand-kit", "og", `frontdor-og-${lang}.svg`), p("public", "og", `frontdor-${lang}.png`), 1200, 630));
 }
 
 // Sosiale medier

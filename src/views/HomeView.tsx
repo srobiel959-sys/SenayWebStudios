@@ -10,6 +10,7 @@ import { ProcessLine } from "@/components/home/ProcessLine";
 import { WordReveal } from "@/components/home/WordReveal";
 import { ArrowIcon, CheckIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
+import { Logo } from "@/components/Logo";
 import { Reveal, Stagger } from "@/components/motion";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getContent } from "@/content";
@@ -74,6 +75,12 @@ export function HomeView({ lang }: { lang: Lang }) {
             text={c.statement}
             className="mx-auto max-w-5xl text-balance text-center font-display text-[1.75rem] leading-[1.2] tracking-tight sm:text-6xl lg:text-7xl"
           />
+          {c.slogan ? (
+            <Reveal className="mt-10 flex flex-col items-center gap-4 sm:mt-16">
+              <Logo variant="icon" alt="" className="h-9 w-auto sm:h-11" />
+              <p className="text-center text-xs font-medium uppercase tracking-[0.2em] text-navy sm:text-sm">{c.slogan}</p>
+            </Reveal>
+          ) : null}
         </div>
       </section>
 

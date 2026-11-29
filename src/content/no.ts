@@ -174,6 +174,8 @@ export const no = {
   },
 
   statement: "Når noen trenger det du tilbyr, søker de først. Det de finner der, avgjør hvem de ringer.",
+  /** Slagordet, vist under utsagnet på forsiden. */
+  slogan: brand.slogan as string | null,
 
   numbers: {
     title: "Hva det koster",

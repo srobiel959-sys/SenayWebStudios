@@ -341,7 +341,7 @@ body {
 }
 
 /* Logoen på 404-sidene «tegnes» fram diagonalt. */
-@keyframes monogram-draw {
+@keyframes logo-draw {
   from {
     clip-path: polygon(0 100%, 0 100%, 0 100%);
     opacity: 0.2;
@@ -351,8 +351,8 @@ body {
     opacity: 1;
   }
 }
-.monogram-draw {
-  animation: monogram-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 300ms both;
+.logo-draw {
+  animation: logo-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 300ms both;
 }
 
 /* Rolig overgang når man bytter eksempel i galleriet. */
@@ -445,7 +445,7 @@ body {
   .url-flash,
   .build-caret,
   .chat-open,
-  .monogram-draw,
+  .logo-draw,
   .word-rise,
   .scroll-line::after {
     animation: none;

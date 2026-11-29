@@ -175,6 +175,8 @@ export const en: Content = {
   },
 
   statement: "When people need what you offer, they search first. What they find decides who they call.",
+  // TODO: engelsk slagord er ikke bestemt. Vises ikke på engelsk til det finnes.
+  slogan: null,
 
   numbers: {
     title: "What it costs",

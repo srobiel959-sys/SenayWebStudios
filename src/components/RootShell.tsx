@@ -11,9 +11,11 @@ import "../app/globals.css";
 // Felles rot-layout for begge språk. Hvert språk har sin egen rot-layout
 // (app/(no) og app/(en)), så <html lang> alltid er riktig.
 
+const isProduction = process.env.VERCEL_ENV === "production";
+
 export function rootMetadata(lang: Lang): Metadata {
   const c = getContent(lang);
-  const title = `${site.name} – ${c.site.tagline}`;
+  const title = c.meta.home.title;
   return {
     metadataBase: new URL(site.url),
     title: { default: title, template: `%s | ${site.name}` },
@@ -21,7 +23,8 @@ export function rootMetadata(lang: Lang): Metadata {
     applicationName: site.name,
     openGraph: { type: "website", locale: c.site.locale, siteName: site.name, title, description: c.site.description, images: [shareImage(lang)] },
     twitter: { card: "summary_large_image", images: [shareImage(lang).url] },
-    robots: { index: true, follow: true },
+    // Bare produksjonen skal i Google. Forhåndsvisninger (og lokale bygg) får noindex.
+    robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 

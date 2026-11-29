@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MainLogo } from "@/components/Logo";
+import { Logo } from "@/components/Logo";
 import { bodoni, jost } from "@/lib/fonts";
 import { brand } from "@/content/brand";
 import { btnPrimary } from "@/lib/ui";
@@ -17,7 +17,7 @@ export default function GlobalNotFound() {
     <html lang="nb" className={`${bodoni.variable} ${jost.variable} h-full antialiased`}>
       <body className="h-full">
         <main className="flex min-h-full flex-col items-center justify-center px-5 py-24 text-center">
-        <MainLogo className="monogram-draw h-auto w-56" />
+        <Logo variant="stacked" className="logo-draw h-auto w-52" />
         <h1 className="mt-10 font-display text-5xl sm:text-6xl">Siden finnes ikke</h1>
         <p className="mt-4 max-w-md text-lg text-ink-muted">Lenken kan være feil, eller siden er flyttet.</p>
         <p className="mt-6 max-w-md text-lg text-ink-muted" lang="en">
