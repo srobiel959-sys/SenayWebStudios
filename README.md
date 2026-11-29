@@ -1,6 +1,7 @@
-# Senay Studio
+# Frontdør
 
-Nettsiden til [senaystudio.no](https://senaystudio.no) – Next.js (App Router), TypeScript og Tailwind CSS, klar for Vercel.
+Nettsiden til Frontdør ([frontdor.no](https://frontdor.no), ikke koblet til ennå) – Next.js (App Router), TypeScript og Tailwind CSS, klar for Vercel.
+Navn, domene, e-post og slagord står ett sted: `src/content/brand.ts`.
 
 ## Kom i gang
 
@@ -14,12 +15,13 @@ npm run build
 ## Struktur
 
 - **To språk:** norsk på `/`, engelsk på `/en`. Hvert språk har sin egen rot-layout (`src/app/(no)` og `src/app/(en)`), så `<html lang>` alltid er riktig.
-- `src/content/no.ts` og `src/content/en.ts` – **all tekst**, med samme oppbygning. `src/content/shared.ts` – e-post, org.nr. og priser.
+- `src/content/no.ts` og `src/content/en.ts` – **all tekst**, med samme oppbygning. `src/content/brand.ts` – navn, domene, e-post, org.nr., tagline og slagord. `src/content/shared.ts` – priser og felles tall.
 - `src/content/demos.ts` – de 30 eksempelbedriftene (alle oppdiktet) i demo-galleriet.
 - `src/views/` – sidene, skrevet én gang og brukt på begge språk. `src/app/(no|en)/…/page.tsx` er tynne innganger med metadata.
 - `src/lib/routes.ts` – adressene på begge språk og språkvelgeren.
 - `src/components/` – felles deler: `Header`, `Footer`, `PageHero`, `PricingCards`, `AgencyCompare`, `Faq`, `CtaBand`, `motion/` (felles bevegelse, se CLAUDE.md) og `demo/` (galleri og eksempelnettside).
-- `public/brand/` – logofilene. Navy #071630 · Krem #FAF8F5.
+- `public/brand/` – logofilene til nettsiden. `brand-kit/` – hele logopakken med regler (`brand-kit/README.md`), bilder til sosiale medier og kildene. Navy #071630 · Krem #FAF8F5.
+- Logoen lages av `scripts/brand/make-logo.py` (SVG) og `scripts/brand-assets.mjs` (PNG, favicon, delingsbilder).
 
 ## Bilder til eksempelsidene
 
@@ -79,10 +81,10 @@ Verdiene finner du under Storage → databasen → `.env.local`. Vil du trekke t
 
 ## Før lansering
 
-- [ ] Bekreft e-postadresse (`site.email`) og legg inn org.nr. (`site.orgNr`) i `src/content/shared.ts`
+- [ ] Bekreft juridisk navn og legg inn org.nr. (`legalName`, `orgNr`) i `src/content/brand.ts`
 - [ ] Les gjennom personvernsiden (`src/app/personvern/page.tsx`)
 - [ ] Lag et skjema på [formspree.io](https://formspree.io) og legg skjema-ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID` (se «Kontaktskjema»)
-- [ ] Koble domenet `senaystudio.no` i Vercel
+- [ ] Koble domenet `frontdor.no` i Vercel (se `docs/rebrand-sjekkliste.md`)
 
 ## Deploy
 

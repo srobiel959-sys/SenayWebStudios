@@ -1,4 +1,4 @@
-# CLAUDE.md – Senay Studio
+# CLAUDE.md – Frontdør
 
 Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node_modules/next/dist/docs/` før du skriver kode) står i @AGENTS.md. Oppbygningen av prosjektet står i README.md.
 
@@ -8,7 +8,8 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 - **Spør først** før alt som koster penger, krever en konto eller API-nøkkel, eller publiserer noe (gå live, sende lenker ut, endringer i produksjon på Vercel).
 - Siden går ikke live før eieren sier fra («not going live before I'm 100% locked in»).
 - Receptria skal ikke røres.
-- Logofilene i `public/brand/` er endelige. Brand-kit: la det være.
+- **Navnet er Frontdør. Skal ikke byttes uten at Senay sier det eksplisitt.**
+- Logoen er Frontdør-logoen i `public/brand/` og `brand-kit/`. Følg reglene i `brand-kit/README.md`, og lag den på nytt med skriptene i stedet for å redigere SVG-ene for hånd.
 - Ingen oppdiktede anmeldelser, tall eller kundelogoer.
 - Chatten heter «assistent», ikke AI.
 - Aldri modell-ID i commits, PR-er eller kode.
@@ -22,6 +23,18 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 - **Kjør `npm audit --omit=dev` før hver lansering.** Den skal vise 0. Funn i utviklerverktøyene (eslint o.l.) havner ikke på nettsiden; fiks dem med `npm audit fix`, aldri `--force` uten å spørre.
 - Videresendinger (`redirect`) bygges aldri direkte fra en adresse brukeren har sendt inn. Se `safePath` og `sameOriginUrl` i `src/proxy.ts`: samme origin, ingen `\` og ingen kontrolltegn.
 - Sikkerhetshodene (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) står i `next.config.ts`. Legger du til en ekstern tjeneste, må den inn i CSP-en, og bare den.
+
+## Merkevare
+
+- **Én kilde:** `src/content/brand.ts` har navn («Frontdør»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline («Nettsider for bedrifter»), slagord («Kundene dømmer deg ved døra.») og sted (Askøy / Bergen). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdørs»), kode bruker `site`/`brand`.
+- **Ukjent er TODO, aldri gjettet:** juridisk navn og org.nr. venter på ENK-registreringen; engelsk tagline og engelsk standardtittel er forslag; engelsk slagord finnes ikke (vises ikke på /en).
+- **Domenet er ikke koblet ennå.** `metadataBase`, kanonisk adresse, sidekart og delingsbilder peker til https://frontdor.no. Ikke merge til `main` før domenet virker, ellers mister delinger fra den gamle adressen bildet sitt. Sjekklisten utenfor koden: `docs/rebrand-sjekkliste.md`.
+- **Logoen:**
+  - `<Logo variant="horizontal|stacked|wordmark|icon" tone="dark|light" lang plain />` i `src/components/Logo.tsx`.
+  - Under cirka 32 px høyde brukes `plain` (vanlig «ø»). Døra i «ø» er for liten der, og ikonet viser døra uansett.
+  - Kildene er `scripts/brand/make-logo.py` (SVG, krever `npm run build` for fontene, og fontTools, uharfbuzz og brotli) og `scripts/brand-assets.mjs` (PNG, favicon, delingsbilder, sosiale medier med sharp).
+- **Delingsbilder:** ett fast bilde per språk (`public/og/frontdor-no.png`, `-en.png`) som `src/lib/meta.ts` legger på hver side. Ikke bruk Next-konvensjonen `opengraph-image`: sider med egne openGraph-data overskriver den, og står da uten bilde.
+- **Farger:** navy #071630, krem #FAF8F5. **Fonter:** Bodoni Moda (overskrifter, ordmerke) og Jost (tekst, tagline).
 
 ## Verktøy
 
@@ -39,7 +52,7 @@ Lokal testing: `npm run build`, så `npx next start -p 3200`. Stopp gamle server
 
 ## Bevegelse
 
-Ett felles system for Senay-siden og alle eksempelsidene. Biblioteket er **Motion** (`motion`, låst versjon i `package.json`), men bare de små delene.
+Ett felles system for Frontdør-siden og alle eksempelsidene. Biblioteket er **Motion** (`motion`, låst versjon i `package.json`), men bare de små delene.
 
 | Fil | Innhold |
 |---|---|
