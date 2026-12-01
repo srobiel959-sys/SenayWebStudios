@@ -1,5 +1,9 @@
 # CLAUDE.md – Frontdør
 
+> **Dette repoet tilhører Frontdør (Senays eget byrå, 100 % hans). Det flyttes til en egen GitHub-konto. Ikke bland inn Receptria-kode, -kontoer eller -nøkler.**
+>
+> Ny økt? Les `docs/OVERLEVERING.md` først: status, åpne oppgaver og hvordan du fortsetter.
+
 Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node_modules/next/dist/docs/` før du skriver kode) står i @AGENTS.md. Oppbygningen av prosjektet står i README.md.
 
 ## Låste regler
@@ -7,7 +11,6 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 - **Aldri push til `main`.** Jobb på en egen gren. Lag pull request bare når eieren ber om det, og merge aldri uten et klart ja.
 - **Spør først** før alt som koster penger, krever en konto eller API-nøkkel, eller publiserer noe (gå live, sende lenker ut, endringer i produksjon på Vercel).
 - Siden går ikke live før eieren sier fra («not going live before I'm 100% locked in»).
-- Receptria skal ikke røres.
 - **Navnet er Frontdør. Skal ikke byttes uten at Senay sier det eksplisitt.**
 - Logoen er Frontdør-logoen i `public/brand/` og `brand-kit/`. Følg reglene i `brand-kit/README.md`, og lag den på nytt med skriptene i stedet for å redigere SVG-ene for hånd.
 - Ingen oppdiktede anmeldelser, tall eller kundelogoer.
@@ -45,7 +48,7 @@ MCP-serverne står i `.mcp.json` og er slått på i `.claude/settings.json`. De 
 | **playwright** (`@playwright/mcp`, låst versjon i `scripts/playwright-mcp.sh`) | Se resultatet: `browser_navigate`, `browser_resize` (390×844 = mobil, 1440×900 = PC), `browser_take_screenshot`, `browser_evaluate`, `browser_console_messages`, `browser_emulate_media` (redusert bevegelse) | Bruker Chromium i `/opt/pw-browsers` med `--no-sandbox` (vi kjører som root). Test uten Claude: `scripts/playwright-mcp.sh --port 8931` |
 | **context7** (`https://mcp.context7.com/mcp`) | Oppdatert dokumentasjon for Motion, React, Tailwind osv.: `resolve-library-id`, så `query-docs` | Den delte gratiskvoten er brukt opp. Trenger en gratis nøkkel fra context7.com, lagret som nettverkshemmelighet for `mcp.context7.com` (Authorization: Bearer). For Next.js: bruk `node_modules/next/dist/docs/` |
 | Figma (connector) | Lese rammer eieren designer | View-sete: bare 6–20 kall i måneden. Bruk sparsomt |
-| Vercel (connector) | Utrullinger og logger | Koblet til feil konto (ser bare receptria) til eieren kobler på nytt |
+| Vercel (connector) | Utrullinger og logger | Må kobles til i den nye Claude-kontoen, med Vercel-kontoen som eier prosjektet |
 | Bilder | Eksempelsidene: `public/demo/<slug>-hero.jpg` osv. (se README) | Pexels API er valgt (gratis), men venter på nøkkel: header `Authorization: <nøkkel>` uten prefiks for `api.pexels.com`, og `images.pexels.com` må åpnes i nettverket. Last ned og legg bildene i `public/` – aldri lenk direkte. Higgsfield er nesten tom for kreditter |
 
 Lokal testing: `npm run build`, så `npx next start -p 3200`. Stopp gamle servere først (`pkill -f next-server`). En gammel server som fortsatt kjører, viser gammel HTML som peker på filer som ikke finnes lenger, og alle målinger blir feil.
