@@ -23,11 +23,16 @@ export default function GlobalNotFound() {
         <p className="mt-6 max-w-md text-lg text-ink-muted" lang="en">
           <span className="font-medium text-navy">Page not found.</span> The link may be wrong, or the page has moved.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        {/* Én knapp; den engelske siden som en lenke under (Hick). */}
+        <div className="mt-10 flex flex-col items-center gap-4">
           <Link href="/" className={btnPrimary}>
             Til forsiden
           </Link>
-          <Link href="/en" className="inline-flex min-h-12 items-center rounded-full border border-navy px-7 py-3.5 font-medium" lang="en">
+          <Link
+            href="/en"
+            className="inline-flex min-h-11 items-center font-medium underline decoration-navy/25 underline-offset-8 transition-colors duration-200 ease-calm hover:decoration-navy"
+            lang="en"
+          >
             Go to the English site
           </Link>
         </div>
