@@ -117,16 +117,17 @@ body {
   }
 }
 
-/* Sideoverganger (src/components/motion/PageTransition.tsx). Den gamle siden tones raskt ut,
-   den nye tones inn og glir 12 px opp. Klikk går rett gjennom mens overgangen spilles. */
+/* Sideoverganger (src/components/motion/PageTransition.tsx): ren fade, uten forskyvning og
+   uten forsinkelse. Den gamle siden tones ut på 150 ms, den nye inn på 220 ms.
+   Klikk går rett gjennom mens overgangen spilles. */
 ::view-transition {
   pointer-events: none;
 }
 ::view-transition-old(.page-exit) {
-  animation: var(--motion-fast) var(--motion-ease) both page-out;
+  animation: 150ms var(--motion-ease) both page-out;
 }
 ::view-transition-new(.page-enter) {
-  animation: var(--motion-base) var(--motion-ease) 60ms both page-in;
+  animation: 220ms var(--motion-ease) both page-in;
 }
 @keyframes page-out {
   to {
@@ -136,7 +137,6 @@ body {
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
   }
 }
 
