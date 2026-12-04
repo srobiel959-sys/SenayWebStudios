@@ -108,6 +108,13 @@
   animation: dm-pulse 2.2s ease-out infinite;
 }
 
+/* Løkkene står på pause utenfor skjermen (DemoMotion.tsx setter data-paused). */
+.dm-pulse[data-paused],
+.dm-sheen[data-paused]::before,
+.demo-scene[data-paused] [class*="scene-"] {
+  animation-play-state: paused;
+}
+
 /* Myk overgang når man bytter bransje i galleriet. */
 /* Bruker «translate», så skaleringen (transform) på forhåndsvisningen ikke overstyres. */
 @keyframes dm-swap {

@@ -189,7 +189,7 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
             <span className="min-w-0 flex-1 truncate">
               <span ref={queryRef}>{scrub ? "" : story.query}</span>
               <span ref={caretRef} className="ml-px inline-block translate-y-0.5" style={scrub ? undefined : { opacity: 0 }}>
-                <span className="block h-4 w-px animate-pulse bg-white motion-reduce:animate-none" />
+                <span className="block h-4 w-px animate-[caret-blink_1s_steps(1)_3] bg-white motion-reduce:animate-none" />
               </span>
             </span>
           </div>

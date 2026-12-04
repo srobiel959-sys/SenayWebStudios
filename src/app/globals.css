@@ -358,7 +358,7 @@ html[data-intro="done"] .word-rise {
   animation: url-flash 600ms var(--motion-ease) both;
 }
 
-/* Skrivemarkør etter navnet i forhåndsvisningen mens kunden skriver. */
+/* Skrivemarkør etter navnet i forhåndsvisningen mens kunden skriver (og i Google-historien). */
 @keyframes caret-blink {
   0%, 45% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -370,7 +370,17 @@ html[data-intro="done"] .word-rise {
   margin-left: 3px;
   vertical-align: -0.15em;
   background: currentColor;
-  animation: caret-blink 1s steps(1) infinite;
+  /* Blinker fem ganger og blir så stående (ingen evig løkke). */
+  animation: caret-blink 1s steps(1) 5;
+}
+
+/* Chatten «skriver»: tre prikker som pulserer rolig (opasitet, ingen sprett), bare mens den svarer. */
+@keyframes typing-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.typing-dot {
+  animation: typing-dot 900ms ease-in-out infinite;
 }
 
 /* Chatvinduet åpner seg fra knappen i hjørnet, i en bue (moving in arcs). */
@@ -489,6 +499,7 @@ html[data-intro="done"] .word-rise {
   .build-chip[data-on],
   .url-flash,
   .build-caret,
+  .typing-dot,
   .chat-open,
   .logo-draw,
   .word-rise,

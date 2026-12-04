@@ -262,7 +262,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
                   <span
                     key={delay}
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-muted motion-reduce:animate-none"
+                    className="typing-dot h-1.5 w-1.5 rounded-full bg-ink-muted"
                     style={{ animationDelay: `${delay}ms` }}
                   />
                 ))}
