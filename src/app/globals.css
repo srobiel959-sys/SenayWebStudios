@@ -206,6 +206,24 @@ html[data-intro="done"] .word-rise {
   animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
+/* FAQ (Faq.tsx): svaret åpner og lukker med en høydeovergang på 250 ms, og et nytt klikk midt i
+   snur den. Markupen er vanlige <details>, så tastatur og skjermleser virker som før.
+   Nettlesere uten ::details-content åpner og lukker straks, som før. */
+.faq-item::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 250ms var(--motion-ease),
+    content-visibility 250ms var(--motion-ease) allow-discrete;
+}
+.faq-item[open]::details-content {
+  grid-template-rows: 1fr;
+}
+.faq-answer {
+  min-height: 0;
+  overflow: hidden;
+}
+
 /* Prosesslinja: steg som ikke er nådd ennå, er litt dempet (se ProcessLine.tsx),
    men teksten holder fortsatt 4.5:1 kontrast mot hvitt. */
 .process-line .process-body,
@@ -473,6 +491,9 @@ html[data-intro="done"] .word-rise {
   .word-rise,
   .scroll-line::after {
     animation: none;
+  }
+  .faq-item::details-content {
+    transition: none;
   }
   .build-frame,
   .build-stage,
