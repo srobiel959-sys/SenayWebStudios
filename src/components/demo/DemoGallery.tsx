@@ -81,7 +81,7 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
 
         {/* Forhåndsvisning */}
         <div className="min-w-0 lg:col-span-9">
-          <div className="rounded-[1.75rem] border border-line bg-sand/70 p-1.5 shadow-[0_40px_100px_-50px_rgba(7,22,48,0.4)]">
+          <div className="rounded-[1.75rem] border border-line bg-sand/70 p-1.5 shadow-[0_40px_100px_-50px_rgba(7,24,49,0.4)]">
             <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
               <div className="flex items-center gap-3 border-b border-line px-4 py-3">
                 <span className="flex gap-1.5" aria-hidden="true">
@@ -90,7 +90,7 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
                 </span>
                 <span className="min-w-0 flex-1 truncate rounded-full bg-sand px-3 py-1 text-center text-xs text-ink-muted">
-                  demo.{brand.domain}/{lang === "en" ? addressSlug(current.label.en) : current.slug}
+                  demo.{brand.domain}/{lang === "no" ? current.slug : addressSlug(current.label[lang])}
                 </span>
                 <span className="w-[2.625rem]" aria-hidden="true" />
               </div>

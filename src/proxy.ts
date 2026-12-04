@@ -178,17 +178,17 @@ function gatePage(state: GateState, status: number, form?: { id: string; next: s
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #f4f6fa; color: #071630; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { width: 100%; max-width: 520px; background: #fff; border: 1px solid #e3e8f0; border-radius: 24px; padding: 36px 28px; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #f4f5f6; color: #071831; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { width: 100%; max-width: 520px; background: #fff; border: 1px solid #e9eaec; border-radius: 24px; padding: 36px 28px; }
   .brand { font: 22px/1 Georgia, "Times New Roman", serif; letter-spacing: .01em; margin: 0 0 28px; }
   h1 { font: 30px/1.15 Georgia, "Times New Roman", serif; margin: 0; }
-  p { margin: 12px 0 0; color: #46536b; }
-  .no { margin-top: 28px; padding-top: 22px; border-top: 1px solid #e3e8f0; }
-  .no h2 { font: 20px/1.25 Georgia, "Times New Roman", serif; margin: 0; color: #071630; }
+  p { margin: 12px 0 0; color: #4f535b; }
+  .no { margin-top: 28px; padding-top: 22px; border-top: 1px solid #e9eaec; }
+  .no h2 { font: 20px/1.25 Georgia, "Times New Roman", serif; margin: 0; color: #071831; }
   form { margin-top: 28px; }
-  button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: #071630; color: #fff; font: 600 16px/1.2 system-ui, sans-serif; padding: 14px 22px; cursor: pointer; }
-  button:hover { background: #13264a; }
-  button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+  button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: #071831; color: #fff; font: 600 16px/1.2 system-ui, sans-serif; padding: 14px 22px; cursor: pointer; }
+  button:hover { background: #1a2940; }
+  button:focus-visible { outline: 3px solid #071831; outline-offset: 3px; }
   button span { font-weight: 400; opacity: .8; }
 </style>
 </head>

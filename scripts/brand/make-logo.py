@@ -1,14 +1,19 @@
-"""Lager Frontdør-logoen som rene SVG-er (tekst konvertert til paths, ingen font trengs).
+"""ARKIV: den gamle logoen (Bodoni-ordmerket, november 2026). Den offisielle logoen lages av
+scripts/brand/make-identity.py. Ikke kjør denne for nettsiden: den skriver gamle filer til public/brand/.
+
+Lager Frontdor-logoen som rene SVG-er (tekst konvertert til paths, ingen font trengs).
 
     npm run build                      # henter Bodoni Moda og Jost til .next/static/media
     python3 scripts/brand/make-logo.py # krever fontTools, uharfbuzz og brotli (pip install fonttools uharfbuzz brotli)
 
 Skriver til public/brand/ og brand-kit/logo/. Se brand-kit/README.md for bruk.
 
-Ikonet «Døra på gløtt» er tegnet for hånd i et 96×96-rutenett. Ordmerket er Bodoni Moda
-(opsz 16, vekt 400) med kerning; i ordmerket byttes «ø» med en liten dør tegnet med samme
-tykke stammer og tynne hårstrek som bokstaven «o» i samme font.
+Ikonet «Døra på gløtt» er tegnet for hånd i et 96×96-rutenett. Ordmerket er «Frontdor» i
+Bodoni Moda (opsz 16, vekt 400) med kerning, uten noe spesialtegn: døra i ikonet bærer ideen.
+Skriver også src/components/logo-sizes.generated.ts med målene, så <Logo> aldri strekkes.
 """
+
+import json
 
 import io
 import math
@@ -26,10 +31,21 @@ MEDIA = ROOT / ".next" / "static" / "media"
 OUT_PUBLIC = ROOT / "public" / "brand"
 OUT_KIT = ROOT / "brand-kit" / "logo"
 
-NAVY = "#071630"
-CREAM = "#FAF8F5"
-NAME = "Frontdør"
-TAGLINES = {"no": "NETTSIDER FOR BEDRIFTER", "en": "WEBSITES FOR BUSINESSES"}  # en: TODO, ikke bekreftet
+# Frontdors farger: Deep Navy (hovedfarge), Pure White (bakgrunn og kontrast), Silver Grey (aksent).
+NAVY = "#071831"
+WHITE = "#FFFFFF"
+SILVER = "#A6A9B0"
+NAME = "Frontdor"
+# Taglinen under den stående logoen, per språk (samme som brand.tagline i src/content/brand.ts).
+# Bare den norske er bekreftet av eieren; de andre er oversettelser (TODO).
+TAGLINES = {
+    "no": "NETTSIDER FOR BEDRIFTER",
+    "en": "WEBSITES FOR BUSINESSES",
+    "sv": "HEMSIDOR FÖR FÖRETAG",
+    "da": "HJEMMESIDER TIL VIRKSOMHEDER",
+    "fi": "KOTISIVUT YRITYKSILLE",
+}
+SIZES_TS = ROOT / "src" / "components" / "logo-sizes.generated.ts"
 
 FONT_SIZE = 100  # px; ordmerket tegnes i denne størrelsen før lockupene skaleres
 
@@ -85,95 +101,18 @@ class Face:
         return out, x - letter_spacing
 
 
-# ------------------------------------------------------------------ døra i «ø»
-
-
-def door_glyph(pen, x0, face):
-    """Døra som erstatter «ø»: to tykke stammer med buet topp (hårstrek øverst, som i «o»),
-    rett bunn, et håndtak og en terskel. Tegnes i font-enheter med glyfens origo i x0."""
-    o = face.bounds(face.cmap[ord("o")])  # (xMin, yMin, xMax, yMax)
-    o_left, o_top = o[0], o[3]
-    o_width = o[2] - o[0]
-    stem = 196          # tykk stamme, som sidene i «o» (208) og stammen i «n»
-    hair = 30           # hårstrek, som toppen av «o» (26–27)
-    width = o_width * 0.80
-    L = x0 + o_left + (o_width - width) / 2
-    R = L + width
-    top = o_top
-    rx = width / 2
-    ry = rx * 0.92
-    yA = top - ry               # der buen begynner
-    mid = (L + R) / 2
-    k = 0.5523                  # kubisk tilnærming til en kvart ellipse
-
-    def quarter(cx, cy, rx_, ry_, start, end):
-        # kvart ellipse fra vinkel start til end (grader, 0 = høyre, 90 = topp)
-        a0, a1 = math.radians(start), math.radians(end)
-        p0 = (cx + rx_ * math.cos(a0), cy + ry_ * math.sin(a0))
-        p3 = (cx + rx_ * math.cos(a1), cy + ry_ * math.sin(a1))
-        d = 1 if end > start else -1
-        c1 = (p0[0] - d * k * rx_ * math.sin(a0), p0[1] + d * k * ry_ * math.cos(a0))
-        c2 = (p3[0] + d * k * rx_ * math.sin(a1), p3[1] - d * k * ry_ * math.cos(a1))
-        return c1, c2, p3
-
-    irx = rx - stem
-    iry = ry - hair
-    # Selve døra (∩): én kontur
-    pen.moveTo((L, 0))
-    pen.lineTo((L, yA))
-    pen.curveTo(*quarter(mid, yA, rx, ry, 180, 90))
-    pen.curveTo(*quarter(mid, yA, rx, ry, 90, 0))
-    pen.lineTo((R, 0))
-    pen.lineTo((R - stem, 0))
-    pen.lineTo((R - stem, yA))
-    pen.curveTo(*quarter(mid, yA, irx, iry, 0, 90))
-    pen.curveTo(*quarter(mid, yA, irx, iry, 90, 180))
-    pen.lineTo((L + stem, 0))
-    pen.closePath()
-    # Håndtaket: en prikk inne i døra, nær høyre stamme
-    r = 44
-    cx, cy = R - stem - r - 46, face.os2.sxHeight * 0.46
-    pen.moveTo((cx + r, cy))
-    pen.curveTo((cx + r, cy + k * r), (cx + k * r, cy + r), (cx, cy + r))
-    pen.curveTo((cx - k * r, cy + r), (cx - r, cy + k * r), (cx - r, cy))
-    pen.curveTo((cx - r, cy - k * r), (cx - k * r, cy - r), (cx, cy - r))
-    pen.curveTo((cx + k * r, cy - r), (cx + r, cy - k * r), (cx + r, cy))
-    pen.closePath()
-    # Skråstreken fra den ekte «ø» i Bodoni (egen kontur i fonten), så bokstaven fortsatt leses som ø.
-    slash = [(112, -246), (976, 1158), (1003, 1158), (139, -246)]
-    pen.moveTo((x0 + slash[0][0], slash[0][1]))
-    for px, py in slash[1:]:
-        pen.lineTo((x0 + px, py))
-    pen.closePath()
-    # Terskelen: hårstrek under døra, litt bredere enn den
-    ext = width * 0.16
-    pen.moveTo((L - ext, -hair))
-    pen.lineTo((R + ext, -hair))
-    pen.lineTo((R + ext, 0))
-    pen.lineTo((L - ext, 0))
-    pen.closePath()
-
-
-def wordmark_path(face, door):
-    """Ordmerket som én SVG-sti med grunnlinjen på y=0 (y nedover). Returnerer (d, bredde, ink-bounds)."""
+def wordmark_path(face):
+    """Ordmerket som én SVG-sti med grunnlinjen på y=0 (y nedover). Returnerer (d, ink-bounds)."""
     s = FONT_SIZE / face.upem
     glyphs, _ = face.shape(NAME)
     pen = SVGPathPen(face.gs, ntos=fmt)
-    tp = TransformPen(pen, (s, 0, 0, -s, 0, 0))
     xmin, xmax, ymin, ymax = math.inf, -math.inf, math.inf, -math.inf
     for name, x in glyphs:
-        if door and name == face.cmap[ord("ø")]:
-            door_glyph(tp, x, face)
-            o = face.bounds(face.cmap[ord("o")])
-            ow = (o[2] - o[0]) * 0.80
-            b = (x + o[0] + (o[2] - o[0] - ow) / 2 - ow * 0.16, -246, x + o[0] + (o[2] - o[0] + ow) / 2 + ow * 0.16, 1158)
-        else:
-            self_b = face.bounds(name)
-            if self_b is None:
-                continue
-            face.gs[name].draw(TransformPen(pen, (s, 0, 0, -s, x * s, 0)))
-            b = (x + self_b[0], self_b[1], x + self_b[2], self_b[3])
-        xmin, xmax = min(xmin, b[0] * s), max(xmax, b[2] * s)
+        b = face.bounds(name)
+        if b is None:
+            continue
+        face.gs[name].draw(TransformPen(pen, (s, 0, 0, -s, x * s, 0)))
+        xmin, xmax = min(xmin, (x + b[0]) * s), max(xmax, (x + b[2]) * s)
         ymin, ymax = min(ymin, -b[3] * s), max(ymax, -b[1] * s)
     return pen.getCommands(), (xmin, ymin, xmax, ymax)
 
@@ -236,37 +175,55 @@ def svg(viewbox_w, viewbox_h, body, title, width=None, height=None):
     )
 
 
+def write_sizes(files):
+    """Målene (viewBox) til logoene, til <Logo> i src/components/Logo.tsx."""
+    import re
+
+    def size(name):
+        vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', files[name])
+        return [float(vb.group(1)), float(vb.group(2))]
+
+    sizes = {
+        "horizontal": size("frontdor-lockup-horizontal-light.svg"),
+        "wordmark": size("frontdor-wordmark-light.svg"),
+        "icon": size("frontdor-icon-light.svg"),
+        "stacked": {lang: size(f"frontdor-lockup-stacked{'' if lang == 'no' else '-' + lang}-light.svg") for lang in TAGLINES},
+    }
+    SIZES_TS.write_text(
+        "// Laget av scripts/brand/make-logo.py. Ikke rediger for hånd.\n"
+        "// Målene (viewBox) til logofilene i public/brand/, så <Logo> aldri strekkes.\n\n"
+        f"export const logoSizes = {json.dumps(sizes)} as const;\n"
+    )
+    print(f"Mål skrevet til {SIZES_TS.relative_to(ROOT)}")
+
+
 # ------------------------------------------------------------------ alt sammen
 
 
 def main():
-    bodoni = Face("Bodoni Moda", {"opsz": 16, "wght": 400}, "ø")
-    jost = Face("Jost", {"wght": 500}, "Ø")
+    bodoni = Face("Bodoni Moda", {"opsz": 16, "wght": 400}, "F")
+    jost = Face("Jost", {"wght": 500}, "Ö")
 
-    marks = {}
-    for key, door in (("wordmark", True), ("wordmark-plain", False)):
-        d, (x0, y0, x1, y1) = wordmark_path(bodoni, door)
-        marks[key] = (d, x0, y0, x1, y1)
+    d, (x0, y0, x1, y1) = wordmark_path(bodoni)
+    marks = {"wordmark": (d, x0, y0, x1, y1)}
 
     cap = bodoni.os2.sCapHeight * FONT_SIZE / bodoni.upem  # 75 px
     files = {}
-    tones = {"": (NAVY, CREAM), "-light": (NAVY, CREAM), "-dark": (CREAM, NAVY)}
+    tones = {"": (NAVY, WHITE), "-light": (NAVY, WHITE), "-dark": (WHITE, NAVY)}
 
     for suffix, (ink, accent) in tones.items():
         # Ikonet
         files[f"frontdor-icon{suffix}.svg"] = svg(96, 96, icon_shapes(ink, accent), NAME)
         # Ordmerkene (med litt luft rundt blekket)
         pad = 4
-        for key in ("wordmark", "wordmark-plain"):
-            d, x0, y0, x1, y1 = marks[key]
-            w, h = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad
-            body = f'<path fill="{ink}" transform="translate({fmt(pad - x0)} {fmt(pad - y0)})" d="{d}"/>'
-            files[f"frontdor-{key}{suffix}.svg"] = svg(w, h, body, NAME)
+        d, x0, y0, x1, y1 = marks["wordmark"]
+        w, h = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad
+        body = f'<path fill="{ink}" transform="translate({fmt(pad - x0)} {fmt(pad - y0)})" d="{d}"/>'
+        files[f"frontdor-wordmark{suffix}.svg"] = svg(w, h, body, NAME)
 
         # Liggende: ikon + ordmerke. Karmen (84 av 96 enheter) er litt høyere enn versalene,
-        # og terskelen står på grunnlinjen. «-plain» har vanlig «ø» (små størrelser, f.eks. menyen).
-        for variant, mark in (("", "wordmark"), ("-plain", "wordmark-plain")):
-            horizontal_lockup(files, marks[mark], cap, ink, accent, f"frontdor-lockup-horizontal{variant}{suffix}.svg")
+        # og terskelen står på grunnlinjen.
+        horizontal_lockup(files, marks["wordmark"], cap, ink, accent, f"frontdor-lockup-horizontal{suffix}.svg")
         d, x0, y0, x1, y1 = marks["wordmark"]
         # Stående: ikon over ordmerke, taglinen under (Jost 500, versaler, 0.2em).
         for lang, tagline in TAGLINES.items():
@@ -287,33 +244,39 @@ def main():
                 f'<path fill="{ink}" transform="translate({fmt(cx - word_w / 2 - x0)} {fmt(y_base)})" d="{d}"/>'
                 f'<path fill="{ink}" transform="translate({fmt(cx - tw / 2)} {fmt(y_tag)})" d="{td}"/>'
             )
-            name = f"frontdor-lockup-stacked{'' if lang == 'no' else '-en'}{suffix}.svg"
+            name = f"frontdor-lockup-stacked{'' if lang == 'no' else '-' + lang}{suffix}.svg"
             files[name] = svg(total_w, height, body, f"{NAME} – {tagline.capitalize()}")
 
-    # Favicon-versjonen: krem dør på mørkeblå, avrundet firkant.
+    # Favicon-versjonen: hvit dør på navy, avrundet firkant.
     files["frontdor-icon-favicon.svg"] = svg(
-        96, 96, f'<rect width="96" height="96" rx="20" fill="{NAVY}"/>' + icon_shapes(CREAM, NAVY, favicon=True), NAME
+        96, 96, f'<rect width="96" height="96" rx="20" fill="{NAVY}"/>' + icon_shapes(WHITE, NAVY, favicon=True), NAME
     )
 
-    # App-ikonet: krem dør (full versjon) på mørkeblå, helt ut i kantene (systemet runder av selv).
+    # App-ikonet: hvit dør (full versjon) på navy, helt ut i kantene (systemet runder av selv).
     files["frontdor-app-icon.svg"] = svg(
         96, 96,
         f'<rect width="96" height="96" fill="{NAVY}"/>'
-        f'<g transform="translate(16.5 16.5) scale(0.656)">{icon_shapes(CREAM, NAVY)}</g>',
+        f'<g transform="translate(16.5 16.5) scale(0.656)">{icon_shapes(WHITE, NAVY)}</g>',
         NAME,
     )
     # Maskerbart ikon: ikonet innenfor den trygge sirkelen (80 %), mer luft rundt.
     files["frontdor-maskable-icon.svg"] = svg(
         96, 96,
         f'<rect width="96" height="96" fill="{NAVY}"/>'
-        f'<g transform="translate(24 24) scale(0.5)">{icon_shapes(CREAM, NAVY)}</g>',
+        f'<g transform="translate(24 24) scale(0.5)">{icon_shapes(WHITE, NAVY)}</g>',
         NAME,
     )
 
     for out in (OUT_PUBLIC, OUT_KIT):
         out.mkdir(parents=True, exist_ok=True)
+        # Logofiler fra tidligere versjoner som ikke lages lenger (f.eks. «-plain»), slettes.
+        for old in out.glob("frontdor-*.svg"):
+            if old.name not in files:
+                old.unlink()
+                print("   slettet", old.relative_to(ROOT))
         for name, content in files.items():
             (out / name).write_text(content)
+    write_sizes(files)
     print(f"{len(files)} filer skrevet til {OUT_PUBLIC.relative_to(ROOT)} og {OUT_KIT.relative_to(ROOT)}")
     for name in sorted(files):
         print("  ", name)
@@ -325,8 +288,8 @@ def main():
 
 SLOGANS = {
     "no": "Kundene dømmer deg ved døra.",
-    # TODO: engelsk slagord er ikke bestemt. Engelske delingsbilder bruker taglinen til da.
-    "en": "Websites for businesses",
+    # TODO: slagordet på de andre språkene er ikke bestemt (se brand.ts). Delingsbildene bruker taglinen til da.
+    **{lang: tagline.capitalize() for lang, tagline in TAGLINES.items() if lang != "no"},
 }
 OUT_SOCIAL = ROOT / "brand-kit" / "social"
 OUT_OG = ROOT / "brand-kit" / "og"
@@ -352,21 +315,22 @@ def canvas(w, h, body, title):
 
 
 def compositions(files, jost):
-    jost400 = Face("Jost", {"wght": 400}, "ø")
+    jost400 = Face("Jost", {"wght": 400}, "ö")
     OUT_SOCIAL.mkdir(parents=True, exist_ok=True)
     OUT_OG.mkdir(parents=True, exist_ok=True)
     out = {}
 
     def slogan(lang, size, cx, baseline):
         d, w = text_path(jost400, SLOGANS[lang], size, 0.01)
-        return f'<path fill="{CREAM}" fill-opacity="0.82" transform="translate({fmt(cx - w / 2)} {fmt(baseline)})" d="{d}"/>'
+        # Slagordet/taglinen i sølv (aksentfargen), som i Frontdors merkevareark.
+        return f'<path fill="{SILVER}" transform="translate({fmt(cx - w / 2)} {fmt(baseline)})" d="{d}"/>'
 
     horizontal = files["frontdor-lockup-horizontal-dark.svg"]
     stacked = files["frontdor-lockup-stacked-dark.svg"]
     icon = files["frontdor-icon-dark.svg"]
 
-    # Delingsbildet (Open Graph / Twitter), 1200×630: ikon + ordmerke i krem, slagordet under.
-    for lang in ("no", "en"):
+    # Delingsbildet (Open Graph / Twitter), 1200×630: ikon + ordmerke i hvitt, slagordet under i sølv.
+    for lang in TAGLINES:
         lock, lh = nest(horizontal, (1200 - 700) / 2, 0, 700)
         top = (630 - (lh + 40 + 44)) / 2
         lock, lh = nest(horizontal, 250, top, 700)

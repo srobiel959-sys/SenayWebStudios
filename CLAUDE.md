@@ -1,6 +1,6 @@
-# CLAUDE.md – Frontdør
+# CLAUDE.md – Frontdor
 
-> **Dette repoet tilhører Frontdør (Senays eget byrå, 100 % hans). Det flyttes til en egen GitHub-konto. Ikke bland inn Receptria-kode, -kontoer eller -nøkler.**
+> **Dette repoet tilhører Frontdor (Senays eget byrå, 100 % hans). Det flyttes til en egen GitHub-konto. Ikke bland inn Receptria-kode, -kontoer eller -nøkler.**
 >
 > Ny økt? Les `docs/OVERLEVERING.md` først: status, åpne oppgaver og hvordan du fortsetter.
 
@@ -11,8 +11,8 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 - **Aldri push til `main`.** Jobb på en egen gren. Lag pull request bare når eieren ber om det, og merge aldri uten et klart ja.
 - **Spør først** før alt som koster penger, krever en konto eller API-nøkkel, eller publiserer noe (gå live, sende lenker ut, endringer i produksjon på Vercel).
 - Siden går ikke live før eieren sier fra («not going live before I'm 100% locked in»).
-- **Navnet er Frontdør. Skal ikke byttes uten at Senay sier det eksplisitt.**
-- Logoen er Frontdør-logoen i `public/brand/` og `brand-kit/`. Følg reglene i `brand-kit/README.md`, og lag den på nytt med skriptene i stedet for å redigere SVG-ene for hånd.
+- **Navnet er Frontdor, uten ø (Senays valg 01.12.2026). Skal ikke byttes uten at Senay sier det eksplisitt.**
+- Logoen er Frontdor-logoen i `public/brand/` og `brand-kit/`. Følg reglene i `brand-kit/README.md`, og lag den på nytt med skriptene i stedet for å redigere SVG-ene for hånd.
 - Ingen oppdiktede anmeldelser, tall eller kundelogoer.
 - Chatten heter «assistent», ikke AI.
 - Aldri modell-ID i commits, PR-er eller kode.
@@ -29,15 +29,55 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 
 ## Merkevare
 
-- **Én kilde:** `src/content/brand.ts` har navn («Frontdør»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline («Nettsider for bedrifter»), slagord («Kundene dømmer deg ved døra.») og sted (Askøy / Bergen). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdørs»), kode bruker `site`/`brand`.
-- **Ukjent er TODO, aldri gjettet:** juridisk navn og org.nr. venter på ENK-registreringen; engelsk tagline og engelsk standardtittel er forslag; engelsk slagord finnes ikke (vises ikke på /en).
-- **Domenet er ikke koblet ennå.** `metadataBase`, kanonisk adresse, sidekart og delingsbilder peker til https://frontdor.no. Ikke merge til `main` før domenet virker, ellers mister delinger fra den gamle adressen bildet sitt. Sjekklisten utenfor koden: `docs/rebrand-sjekkliste.md`.
-- **Logoen:**
-  - `<Logo variant="horizontal|stacked|wordmark|icon" tone="dark|light" lang plain />` i `src/components/Logo.tsx`.
-  - Under cirka 32 px høyde brukes `plain` (vanlig «ø»). Døra i «ø» er for liten der, og ikonet viser døra uansett.
-  - Kildene er `scripts/brand/make-logo.py` (SVG, krever `npm run build` for fontene, og fontTools, uharfbuzz og brotli) og `scripts/brand-assets.mjs` (PNG, favicon, delingsbilder, sosiale medier med sharp).
-- **Delingsbilder:** ett fast bilde per språk (`public/og/frontdor-no.png`, `-en.png`) som `src/lib/meta.ts` legger på hver side. Ikke bruk Next-konvensjonen `opengraph-image`: sider med egne openGraph-data overskriver den, og står da uten bilde.
-- **Farger:** navy #071630, krem #FAF8F5. **Fonter:** Bodoni Moda (overskrifter, ordmerke) og Jost (tekst, tagline).
+- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline og slagord per språk, område («Hele Norden») og landene (NO, SE, DK, FI). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
+- **Område:** vi leverer i hele Norden. Skriv «i hele Norden» / «across the Nordics», aldri et bestemt sted.
+- **Ukjent er TODO, aldri gjettet:**
+  - juridisk navn og org.nr. venter på ENK-registreringen;
+  - taglinen og standardtittelen på engelsk, svensk, dansk og finsk er forslag;
+  - slagordet finnes bare på norsk; forslagene for de andre språkene står i `brand.ts` og vises ikke før Senay godkjenner dem;
+  - prisene i SEK, DKK og EUR (se Språk under).
+- **Domenet er ikke koblet ennå.** `site.url` (`metadataBase`, kanonisk adresse, sidekart, delingsbilder) følger produksjonsdomenet Vercel oppgir (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`): senaywebstudios.vercel.app nå, frontdor.no når domenet er koblet i Vercel. Lokalt brukes `brand.url`. Sjekklisten utenfor koden: `docs/rebrand-sjekkliste.md`.
+- **Den offisielle logoen (desember 2026)** er Senays: den geometriske døra med FRONTDOR i Manrope Medium (500) og taglinen i Manrope SemiBold (600). Vektorer og PNG i `brand-kit/identitet/`, laget av `scripts/brand/make-identity.py` (symbolet er målt i Senays merkevareark; Manrope ligger i `scripts/brand/fonts/`). Merkevaremanualen med alle bruksområder: https://claude.ai/artifact/WjH4VQUxvbtSeFCE9a3don. Nettsiden bruker den (byttet 02.12.2026).
+- **Logoen på nettsiden:**
+  - `<Logo variant="compact|full|symbol" tone="dark|light" lang />` i `src/components/Logo.tsx`.
+  - `compact` (symbol + FRONTDOR) står i menyen og avslutningen.
+  - `full` har taglinen på språket (`lang`) og står i bunnen, på Om oss og på 404-sidene. Under 240 px bredde blir taglinen uleselig, så bruk `compact` på små flater.
+  - Målene kommer fra `src/components/logo-sizes.generated.ts`.
+  - Kildene er `scripts/brand/make-identity.py` (SVG-ene i `public/brand/` og `brand-kit/identitet/`, målene, taglinen per språk i `TAGLINES`; krever shapely, fontTools, uharfbuzz og brotli) og `scripts/brand-assets.mjs` (PNG, favicon, app-ikoner, delingsbilder og sosiale medier med sharp).
+  - `scripts/brand/make-logo.py` lager den gamle logoen (Bodoni) og ligger bare som arkiv.
+- **Delingsbilder:** ett fast bilde per språk (`public/og/frontdor-<språk>.png`) som `src/lib/meta.ts` legger på hver side. Ikke bruk Next-konvensjonen `opengraph-image`: sider med egne openGraph-data overskriver den, og står da uten bilde.
+- **Farger:** Deep Navy #071831 (hovedfarge), Pure White #FFFFFF (bakgrunn og kontrast) og Silver Grey #A6A9B0 (aksent), som tokenene `navy`, `cream` (hvit) og `silver` i `globals.css`. Sølv har 2,3:1 mot hvitt og 7,5:1 mot navy: bruk det på navy bunn og som pynt, aldri som tekst eller viktige ikoner på hvitt (der brukes navy). Ingen blå aksent. **Fonter** (`src/lib/fonts.ts`): Manrope SemiBold til overskrifter (`font-display`, samme familie som ordmerket) og Inter til tekst. Bodoni Moda brukes bare av eksempelbedriftene med serif-overskrifter (`font-demo-serif`, ikke forhåndslastet).
+- **Skala på PC:** fra 1024 px med mus er rotskriften 80 % (`globals.css`), fordi Senay ville ha hele siden 20 % mindre. Skriv derfor størrelser i rem, ikke px, så de krymper med. Mobil og nettbrett har vanlig størrelse.
+
+## Psykologi på siden (desember 2026)
+
+Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `docs/psykologi.md`.
+
+- **Navnet følger besøkende (IKEA- og self-reference-effekten):** når noen bygger en skisse i byggeren øverst på forsiden, huskes navnet og bransjen i `sessionStorage` (`src/lib/sketch.ts`, bare i nettleseren til fanen lukkes; står på personvernsiden). `PersonalText` viser da navnet i prisoverskriften og avslutningen, og kontaktskjemaet fylles ut.
+- **Ekte fremdrift (endowed progress / målgradient):** `SketchProgress` i avslutningen viser «Skisse ✓ → Gratis utkast → Live», men bare når skissen faktisk er laget.
+- **Trygghet i de to første skjermene:** de fleste ser mest på toppen (NN/g). Linjen under byggeren tar bort risikoen: 0 kr for utkastet, klart innen tre virkedager, ingen binding.
+- **Nysgjerrighet som lukkes med en gang:** overskrifter som stiller et spørsmål og svarer i samme seksjon («Hvor rask er denne siden? Vi målte den.»). Aldri klikkagn.
+- **Lite overraskelsesmoment:** «Vis meg et tilfeldig eksempel» (`RandomDemoLink`).
+- **Forbudt:**
+  - falsk knapphet eller hast (nedtellinger, «bare 2 plasser igjen» som ikke er sant);
+  - oppdiktede anmeldelser eller tall;
+  - skamlegging («Nei takk, jeg vil ikke ha flere kunder»);
+  - popup-er som hindrer lesing;
+  - uendelig scroll.
+
+  Det er ulovlig etter markedsføringsloven og EUs regler mot villedende praksis, og det skader tilliten.
+
+## Språk
+
+Fem språk: norsk på roten, engelsk på `/en`, svensk på `/sv`, dansk på `/da` og finsk på `/fi`. Nordsamisk (`se`) kommer senere.
+
+- **Adressene** står i `src/lib/routes.ts` (`Lang`, `langs`, `langInfo`, `paths`). Svensk, dansk og finsk har lokale adresser (`/sv/priser`, `/da/ydelser`, `/fi/hinnat` …). Bransjen i adressen (`frisor`) er lik på alle språk.
+- **Rutene:** norsk og engelsk har én fil per side. Svensk, dansk og finsk har én felles rute per språk: `src/app/(sv)/sv/page.tsx` (forsiden) og `src/app/(sv)/sv/[...path]/page.tsx`, som kaller `localRoute()` i `src/views/LocalRoute.tsx`.
+- **Teksten:** `src/content/<språk>.ts` (typen `Content`), `demos.<språk>.ts` (de 30 eksempelbedriftene) og `chat.<språk>.ts` (chat-assistenten). TypeScript sier fra hvis noe mangler.
+- **Prisene** står i `priceTable` i `src/content/shared.ts`, og `money(lang)` gir ferdige tekster («4 599 kr», «NOK 4,599», «4.599 NOK»). TODO: beløp i SEK, DKK og EUR fra Senay. Til da viser sv, da og fi den norske prisen, merket «NOK» (aldri bare «kr»).
+- **Språkvelgeren** ligger i menyen (fra 640 px), i mobilmenyen og nederst på hver side, og går til samme side på det andre språket (`translatePath`).
+- **Nytt språk (f.eks. samisk):** legg det til i `routes.ts`, lag `content/<språk>.ts`, `demos.<språk>.ts` og `chat.<språk>.ts`, kopier rute-gruppen `src/app/(sv)`, legg taglinen inn i `brand.ts` og `TAGLINES` i `scripts/brand/make-identity.py`, og lag logoene på nytt (`make-identity.py`, så `brand-assets.mjs`). Samisk trenger `latin-ext` i fontene (`src/lib/fonts.ts`).
+- **Kvalitet:** svensk, dansk og finsk er skrevet nøye, men skal leses av en med språket som morsmål før lansering (TODO).
 
 ## Verktøy
 
@@ -55,7 +95,7 @@ Lokal testing: `npm run build`, så `npx next start -p 3200`. Stopp gamle server
 
 ## Bevegelse
 
-Ett felles system for Frontdør-siden og alle eksempelsidene. Biblioteket er **Motion** (`motion`, låst versjon i `package.json`), men bare de små delene.
+Ett felles system for Frontdor-siden og alle eksempelsidene. Biblioteket er **Motion** (`motion`, låst versjon i `package.json`), men bare de små delene.
 
 | Fil | Innhold |
 |---|---|
@@ -125,3 +165,26 @@ Målt 17.11.2026 (Lighthouse 13.5, mobil, lokal produksjonsbygg):
 | `/demo/frisor` | 91 | 91 |
 
 JavaScript ved oppstart: +0,9–1,5 kB gzip per side (174,4 → 175,9 kB på forsiden).
+
+Målt 01.12.2026 etter fem språk og kortere forside (Lighthouse 13.5, mobil, median av tre, produksjonsbygg med `VERCEL_ENV=production`):
+
+| Side | Hastighet | Tilgjengelighet | Beste praksis | SEO |
+|---|---|---|---|---|
+| `/` | 91 (92, 90, 91) | 100 | 100 | 100 |
+| `/en` | 90 (89, 90, 92) | 100 | 100 | 100 |
+| `/sv` | 92 (90, 92, 95) | 100 | 100 | 100 |
+| `/priser` | 91 (91, 97, 91) | 100 | 100 | 100 |
+| `/demo/frisor` | 93 (92, 93, 93) | 100 | 100 | 69 (noindex med vilje) |
+
+Mål med et bygg der `VERCEL_ENV=production`, ellers trekker noindex SEO-tallet ned på alle sider.
+
+Målt 02.12.2026 etter psykologi-endringene (samme oppsett): `/` 90 (93, 89, 90), `/en` 90, `/sv` 90, `/priser` 94, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
+
+Målt 02.12.2026 etter den nye merkevaren (Manrope og Inter i stedet for Bodoni og Jost, samme oppsett):
+- `/` 92 (92, 96, 92; en første kjøring mot kald server ga 45 og er målt på nytt);
+- `/en` 92;
+- `/sv` 93;
+- `/priser` 96;
+- `/demo/frisor` 93.
+
+Tilgjengelighet, beste praksis og SEO er uendret.

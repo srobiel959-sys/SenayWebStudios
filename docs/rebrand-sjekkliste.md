@@ -1,17 +1,16 @@
-# Rebrand til Frontdør – det du gjør utenfor koden
+# Rebrand til Frontdor – det du gjør utenfor koden
 
-Koden er klar på grenen `rebrand/frontdor`. Dette kan bare du gjøre. Ingenting her er gjort ennå.
+Koden er klar på grenen `feat/frontdor-norden` (navnet uten ø, hele Norden, fem språk). Dette kan bare du gjøre. Ingenting her er gjort ennå.
 
 ## Før pull requesten merges
-- [ ] **Kjøp domenene** `frontdor.no` og `frontdør.no` (for eksempel hos Domeneshop).
+- [ ] **Kjøp domenet** `frontdor.no` (for eksempel hos Domeneshop). Vurder også `frontdor.se`, `.dk` og `.fi`, som kan videresende til `frontdor.no/sv`, `/da` og `/fi`.
 - [ ] **Koble `frontdor.no` til Vercel-prosjektet:** Settings → Domains. Følg DNS-oppskriften Vercel viser.
-  `frontdør.no` kan videresende til `frontdor.no`.
 - [ ] **Sett opp e-postvideresending** for `post@frontdor.no` hos Domeneshop, til e-posten du leser.
 - [ ] **Sjekk** at https://frontdor.no viser forhåndsvisningen eller produksjonen. Nettsiden peker allerede
   dit (kanonisk adresse, sidekart, delingsbilder), så merge først når domenet virker.
 
 ## Firma
-- [ ] Registrer ENK «Frontdør Robiel» i Brønnøysundregistrene. Bekreft etternavnet.
+- [ ] Registrer ENK «Frontdor Robiel» i Brønnøysundregistrene. Bekreft navnet.
 - [ ] Legg inn juridisk navn og organisasjonsnummer i `src/content/brand.ts` (`legalName`, `orgNr`),
   eller send dem til Claude.
 
@@ -20,7 +19,7 @@ Koden er klar på grenen `rebrand/frontdor`. Dette kan bare du gjøre. Ingenting
 - [ ] **Stripe:** bedriftsnavn, navnet som vises på kortutskriften, og e-post.
 - [ ] **Instagram, Facebook og LinkedIn:** navn, brukernavn, profilbilde og forsidebilde
   (ligger klare i `brand-kit/social/`).
-- [ ] **Google Bedriftsprofil:** navn, nettside, logo og område (Askøy / Bergen).
+- [ ] **Google Bedriftsprofil:** navn, nettside, logo og område (Norge, Sverige, Danmark og Finland).
 - [ ] **GitHub:** repoet heter fortsatt `SenayWebStudios`. Bytt navn under Settings → Repository name,
   for eksempel til `frontdor`. GitHub videresender de gamle adressene.
 - [ ] **Vercel:** prosjektet heter fortsatt `senaywebstudios`. Bytt under Settings → General → Project Name.
@@ -28,4 +27,11 @@ Koden er klar på grenen `rebrand/frontdor`. Dette kan bare du gjøre. Ingenting
 
 ## Når domenet virker
 - [ ] Bekreft domenet i Google Search Console og send inn sidekartet (`https://frontdor.no/sitemap.xml`).
-- [ ] Del en lenke i WhatsApp eller Messenger og se at delingsbildet med Frontdør-logoen kommer opp.
+- [ ] Del en lenke i WhatsApp eller Messenger og se at delingsbildet med Frontdor-logoen kommer opp.
+
+## Fem språk
+- [ ] **Priser i lokal valuta:** bestem beløpene i svenske kroner, danske kroner og euro, og gi dem til Claude
+  (eller skriv dem i `priceTable` i `src/content/shared.ts`). Til da vises den norske prisen, merket «NOK».
+- [ ] **Slagord på de andre språkene:** godkjenn eller endre forslagene i `src/content/brand.ts`.
+- [ ] **Morsmålsleser:** få en svensk, en dansk og en finsk leser til å gå gjennom sidene før lansering.
+- [ ] **Samisk:** finn en oversetter når du vil ha nordsamisk med.

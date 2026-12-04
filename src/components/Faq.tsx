@@ -5,7 +5,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
     <div className="border-t border-line">
       {items.map((item) => (
         <details key={item.q} className="group border-b border-line">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl transition-colors duration-300 hover:text-accent sm:text-2xl [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl transition-colors duration-300 hover:text-navy sm:text-2xl [&::-webkit-details-marker]:hidden">
             {item.q}
             <span
               aria-hidden="true"

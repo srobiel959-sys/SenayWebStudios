@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { reveal, revealWithCss } from "@/lib/motion/engine";
 import "./demo-motion.css";
 
-// Bevegelse i eksempelsidene, på samme motor og med samme verdier som Frontdør-siden
+// Bevegelse i eksempelsidene, på samme motor og med samme verdier som Frontdor-siden
 // (src/lib/motion). Merk elementer i DemoSite med:
 //   data-motion="rise"     tones inn og glir opp
 //   data-motion="stagger"  barna kommer inn etter hverandre

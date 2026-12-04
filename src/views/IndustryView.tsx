@@ -54,7 +54,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
               <li key={need}>
                 <Reveal delay={(i % 2) * 90} className={`h-full`}>
                   <div className={`${card} flex h-full gap-3 p-6`}>
-                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-navy" />
                     <span className="font-medium">{need}</span>
                   </div>
                 </Reveal>
@@ -71,7 +71,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
               {t.exampleTitle}
             </h2>
           </Reveal>
-          <div className="mt-10 rounded-[1.75rem] border border-line bg-sand/70 p-1.5 shadow-[0_40px_100px_-50px_rgba(7,22,48,0.4)]">
+          <div className="mt-10 rounded-[1.75rem] border border-line bg-sand/70 p-1.5 shadow-[0_40px_100px_-50px_rgba(7,24,49,0.4)]">
             <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
               <ScaledPreview id={demo.slug}>
                 <DemoSite demo={demo} lang={lang} fictionalLabel={c.demos.fictional} />

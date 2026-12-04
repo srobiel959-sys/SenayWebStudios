@@ -5,7 +5,7 @@ import { CompareCards } from "./CompareCards";
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "./SectionHeading";
 
-// «Andre byråer» mot Frontdør, side om side.
+// «Andre byråer» mot Frontdor, side om side.
 
 export function AgencyCompare({ lang, c }: { lang: Lang; c: Content }) {
   const a = c.agencies;

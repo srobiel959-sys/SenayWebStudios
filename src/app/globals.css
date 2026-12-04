@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
-/* Lyst tema: hvit bakgrunn, mørkeblå tekst og knapper (samme blå som logoen).
-   - cream: sidebakgrunnen (hvit) – og hvit tekst på mørkeblå felt (text-cream)
-   - sand: annenhver seksjon og lyse flater
-   - navy: tekst, knapper og mørkeblå felt
-   - accent: diskret blå for tall, hakemerker og fremdrift */
+/* Frontdors farger: Deep Navy #071831 (hovedfarge), Pure White #FFFFFF (bakgrunn og kontrast)
+   og Silver Grey #A6A9B0 (aksent). Sølv har bare 2,3:1 mot hvitt, så det brukes på navy bunn
+   (7,5:1) og som pynt (streker, kanter), aldri som tekst eller viktige ikoner på hvitt.
+   - cream: sidebakgrunnen (hvit) – og hvit tekst på navy felt (text-cream)
+   - sand: annenhver seksjon og lyse flater (sølv 12 % på hvitt)
+   - navy: tekst, knapper, ikoner på hvitt og mørke felt
+   - silver: aksent på navy (tall, hakemerker, stegnummer) og dempet tekst der */
 @theme inline {
-  --color-navy: #071630;
-  --color-navy-soft: #13264a;
+  --color-navy: #071831;
+  --color-navy-soft: #1a2940;
   --color-cream: #ffffff;
-  --color-sand: #f4f6fa;
-  /* Dempet tekst: ≥ 4.5:1 mot hvitt/sand og mot navy (WCAG AA) */
-  --color-ink-muted: #46536b;
-  --color-cream-muted: #c3c9d4;
-  --color-line: #e3e8f0;
-  --color-accent: #1d4ed8;
-  --color-sky: #93c5fd;
+  --color-sand: #f4f5f6;
+  /* Dempet tekst: ≥ 4.5:1 mot hvitt/sand (7,7:1) og mot navy (7,5:1, WCAG AA) */
+  --color-ink-muted: #4f535b;
+  --color-cream-muted: #a6a9b0;
+  --color-line: #e9eaec;
+  --color-silver: #a6a9b0;
 
-  --font-display: var(--font-bodoni), "Bodoni Moda", Didot, Georgia, serif;
-  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-demo-serif: var(--font-bodoni), "Bodoni Moda", Didot, Georgia, serif;
 
   /* Felles kurve som Tailwind-klasse: ease-calm (se src/lib/motion/presets.ts). */
   --ease-calm: cubic-bezier(0.32, 0.72, 0, 1);
@@ -43,15 +45,32 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Skala på PC: eieren ønsket hele siden 20 % mindre (som zoom 80 %). Alt i rem følger rotskriften,
+   så skriv størrelser i rem, ikke px. Bare på store skjermer med mus: på mobil og nettbrett blir
+   brødteksten for liten, og iOS/iPadOS zoomer inn i skjemafelt med skrift under 16 px. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  html {
+    font-size: 80%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
-/* Bodoni med fastsatt optisk størrelse og litt mer vekt: tydelige streker som er
-   lette å lese, også i store overskrifter (standard gir svært tynne hårstreker). */
+/* Overskrifter i Manrope SemiBold med litt tettere sperring: rolig, arkitektonisk og lett å lese.
+   Samme familie som ordmerket (Manrope Medium), én vekt tyngre så overskriftene bærer. */
 .font-display {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* Eksempelbedrifter med serif-overskrifter (DemoSite): Bodoni med fastsatt optisk størrelse og
+   litt mer vekt, så hårstrekene ikke blir for tynne i store størrelser. */
+.font-demo-serif {
+  font-family: var(--font-demo-serif);
   font-weight: 500;
   font-optical-sizing: none;
   font-variation-settings: "opsz" 11;
@@ -308,7 +327,7 @@ body {
 
 /* Adressefeltet blinker kort når navnet endres (secondary action). */
 @keyframes url-flash {
-  0% { background-color: color-mix(in srgb, var(--color-accent) 18%, white); color: var(--color-accent); }
+  0% { background-color: color-mix(in srgb, var(--color-silver) 30%, white); color: var(--color-navy); }
   100% { background-color: var(--color-sand); }
 }
 .url-flash {

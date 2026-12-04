@@ -40,7 +40,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
                       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                         {item.includes.map((inc) => (
                           <li key={inc} className="flex gap-3">
-                            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-navy" />
                             {inc}
                           </li>
                         ))}

@@ -14,7 +14,7 @@ import { execSync } from "node:child_process";
 const npmRoot = process.env.NPM_ROOT ?? execSync("npm root -g").toString().trim();
 const { chromium, devices } = createRequire(npmRoot + "/")("playwright");
 const BASE = process.env.BASE ?? "http://localhost:3200";
-const pages = ["/", "/en", "/priser", "/tjenester", "/om", "/prosess", "/hvorfor", "/kontakt", "/demo/frisor", "/en/demo/restaurant", "/nettside-for/frisor"];
+const pages = ["/", "/en", "/priser", "/tjenester", "/om", "/prosess", "/hvorfor", "/kontakt", "/demo/frisor", "/en/demo/restaurant", "/nettside-for/frisor", "/sv", "/da/priser", "/fi/kotisivut/kafe", "/sv/demo/frisor"];
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 

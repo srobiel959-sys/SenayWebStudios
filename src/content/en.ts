@@ -1,7 +1,10 @@
 // English content. Same shape as no.ts (enforced by the Content type).
 
 import type { Content } from "./no";
-import { brand, draftDays, lighthouse, prices, pricesEn } from "./shared";
+import { brand, draftDays, lighthouse, money } from "./shared";
+
+// Prices written the English way: «NOK 4,599», «NOK 799/mo».
+const m = money("en");
 
 // "2026-11-15" → "15 November 2026"
 const measuredDate = new Date(`${lighthouse.measured}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -13,9 +16,9 @@ const measuredDate = new Date(`${lighthouse.measured}T12:00:00Z`).toLocaleDateSt
 
 export const en: Content = {
   site: {
-    tagline: brand.taglineEn,
+    tagline: brand.tagline.en,
     description:
-      `${brand.name} builds fast websites for businesses. We build your website for free. If you are happy, you pay NOK ${pricesEn.website} when it goes live and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
+      `${brand.name} builds fast websites for businesses across the Nordics. We build your website for free. If you are happy, you pay ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in.`,
     locale: "en_GB",
   },
 
@@ -40,7 +43,8 @@ export const en: Content = {
     closeMenu: "Close menu",
     requestQuote: "Get a free draft",
     requestQuoteShort: "Free draft",
-    switchLanguageLabel: "Switch to Norwegian",
+    language: "Language",
+    chooseLanguage: "Choose language",
     readMore: "Read more",
     getInTouch: "Get in touch",
     footerPages: "Pages",
@@ -58,16 +62,13 @@ export const en: Content = {
     whatsIncluded: "What's included",
     downside: "Downside",
     upside: "Upside",
-    kr: "NOK",
-    perMonthShort: "NOK/mo",
-    oneTime: "NOK",
     questions: "Questions",
     whatYouWonder: "Common questions",
   },
 
   meta: {
     // TODO: engelsk tittel er en oversettelse, ikke bekreftet av eieren.
-    home: { title: `${brand.name} – websites for businesses in Askøy and Bergen`, description: "" },
+    home: { title: `${brand.name} – websites for businesses across the Nordics`, description: "" },
     why: {
       title: "Why a website",
       description:
@@ -87,12 +88,12 @@ export const en: Content = {
     },
     pricing: {
       title: "Pricing",
-      description: `One package: NOK 0 to build your website, NOK ${pricesEn.website} when it goes live and NOK ${pricesEn.hosting}/mo for hosting and maintenance. No lock-in.`,
+      description: `One package: ${m.zero} to build your website, ${m.website} when it goes live and ${m.perMonth} for hosting and maintenance. No lock-in.`,
     },
     about: {
       title: "About",
       description:
-        `${brand.name} builds fast websites for businesses. You deal with the same person all the way.`,
+        `${brand.name} builds fast websites for businesses across the Nordics. You deal with the same person all the way.`,
     },
     contact: {
       title: "Contact",
@@ -108,6 +109,7 @@ export const en: Content = {
     primaryCta: "Get a free draft",
     secondaryCta: "See how it works",
     scrollHint: "Scroll down",
+    reassurance: `${m.zero} for the draft · Ready within ${draftDays} business days · No lock-in`,
   },
   builder: {
     nameLabel: "Business name",
@@ -126,8 +128,8 @@ export const en: Content = {
   industry: {
     eyebrow: "Websites for {bransje}",
     title: "Websites for {bransje}",
-    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: NOK ${pricesEn.website} at launch and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
-    metaDescription: `Websites for {bransje}: free draft within ${draftDays} business days, NOK ${pricesEn.website} at launch and NOK ${pricesEn.hosting}/mo. No lock-in, and you own the site.`,
+    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} at launch and ${m.perMonth} for hosting. No lock-in.`,
+    metaDescription: `Websites for {bransje}: free draft within ${draftDays} business days, ${m.website} at launch and ${m.perMonth}. No lock-in, and you own the site.`,
     primaryCta: "Get a free draft",
     needsTitle: "What your website should have",
     needsLead: "This is what customers look for when they find you on Google. We build it in from the start.",
@@ -148,7 +150,7 @@ export const en: Content = {
     },
   },
   proof: {
-    title: "The scores for this website",
+    title: "How fast is this page? We measured it.",
     lead: "We measure the websites we build with Google Lighthouse. This is how the page you are reading scores.",
     outOf: "out of 100",
     labels: { performance: "Performance", accessibility: "Accessibility", bestPractices: "Best practices", seo: "SEO" },
@@ -175,15 +177,22 @@ export const en: Content = {
   },
 
   statement: "When people need what you offer, they search first. What they find decides who they call.",
-  // TODO: engelsk slagord er ikke bestemt. Vises ikke på engelsk til det finnes.
-  slogan: null,
+  // TODO: engelsk slagord er ikke bestemt (se brand.ts). Vises ikke før det finnes.
+  slogan: brand.slogan.en,
+
+  personal: {
+    priceTitle: "What the website for {navn} costs",
+    ctaTitle: "Get a free draft of the website for {navn}",
+    progressLead: "You've already taken the first step.",
+    progressSteps: ["Sketch", "Free draft", "Live"],
+  },
 
   numbers: {
     title: "What it costs",
     items: [
-      { value: 0, suffix: "", prefix: "NOK ", label: "to build your website" },
-      { value: Number(prices.website.replace(/\s/g, "")), suffix: "", prefix: "NOK ", label: "when it goes live" },
-      { value: Number(prices.hosting), suffix: "/mo", prefix: "NOK ", label: "for hosting and changes" },
+      { value: 0, prefix: m.prefix, suffix: m.suffix, label: "to build your website" },
+      { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "when it goes live" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for hosting and changes" },
     ],
     note: "No lock-in. You own the website.",
     link: "See what's included",
@@ -191,7 +200,7 @@ export const en: Content = {
 
   demos: {
     title: "Example websites",
-    homeTitle: "Examples from 30 industries",
+    homeTitle: "Find your industry among 30 examples",
     homeLead: "The businesses are fictional. Your website is built from scratch.",
     lead: "Pick an industry. The businesses are fictional, and your website is built from scratch.",
     all: "All",
@@ -200,6 +209,7 @@ export const en: Content = {
     showing: "Showing the example for",
     fictional: "Example, fictional business",
     allExamples: "See all examples",
+    random: "Show me a random example",
     bannerText: `This is an example made by ${brand.name}. The business is fictional.`,
     bannerCta: "Want a website like this?",
     backToExamples: "← All examples",
@@ -223,14 +233,14 @@ export const en: Content = {
       label: "",
       title: `${brand.name}`,
       items: [
-        "NOK 0 to get started",
+        `${m.zero} to get started`,
         `First draft within ${draftDays} business days`,
         "You see the result before you pay",
         "No lock-in, no hidden fees",
         "You own the website, domain and content",
       ],
     },
-    note: `We build your website for free. You pay NOK ${pricesEn.website} only when it goes live, and then NOK ${pricesEn.hosting}/mo for hosting.`,
+    note: `We build your website for free. You pay ${m.website} only when it goes live, and then ${m.perMonth} for hosting.`,
     cta: "Get a free draft",
   },
 
@@ -344,7 +354,7 @@ export const en: Content = {
 
   pricing: {
     title: "What it costs",
-    lead: `We build your website for free. If you are happy, you pay NOK ${pricesEn.website} when it goes live, and then NOK ${pricesEn.hosting} a month for hosting and maintenance. No lock-in.`,
+    lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.hosting} a month for hosting and maintenance. No lock-in.`,
     packagesHeading: "The package",
     note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first.",
     faqTitle: "Questions about price",
@@ -355,8 +365,8 @@ export const en: Content = {
         "We build your website for free and take care of hosting afterwards.",
       steps: [
         { price: "0", label: "to build your website", note: "You see the result before you pay" },
-        { price: pricesEn.website, label: "when the website goes live", note: "One-off payment, only if you are happy" },
-        { price: pricesEn.hosting, label: "per month", note: "Hosting and maintenance · less than NOK 27 a day" },
+        { price: m.websiteNumber, label: "when the website goes live", note: "One-off payment, only if you are happy" },
+        { price: m.hostingNumber, label: "per month", note: `Hosting and maintenance · less than ${m.perDay} a day` },
       ],
       guarantee: {
         title: "You own the website",
@@ -382,10 +392,10 @@ export const en: Content = {
     faq: [
       {
         q: "How much does it cost?",
-        a: `It costs NOK 0 to have your website built. If you are happy and want it live, you pay NOK ${pricesEn.website} once, and then NOK ${pricesEn.hosting} a month for hosting and maintenance. No lock-in.`,
+        a: `It costs ${m.zero} to have your website built. If you are happy and want it live, you pay ${m.website} once, and then ${m.hosting} a month for hosting and maintenance. No lock-in.`,
       },
       {
-        q: `What do I get for NOK ${pricesEn.hosting} a month?`,
+        q: `What do I get for ${m.hosting} a month?`,
         a: "Hosting, security updates and the changes you need. Let us know and we'll take care of it.",
       },
       {
@@ -398,7 +408,7 @@ export const en: Content = {
       },
       {
         q: "Is there anything extra?",
-        a: `No. NOK ${pricesEn.website} when the site goes live and NOK ${pricesEn.hosting} a month. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it.`,
+        a: `No. ${m.website} when the site goes live and ${m.hosting} a month. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it.`,
       },
       {
         q: "Can I cancel?",
@@ -409,15 +419,15 @@ export const en: Content = {
 
   about: {
     title: `About ${brand.name}`,
-    sectionLabel: `About ${brand.name}`,
+    sectionLabel: "Who we are",
     paragraphs: [
-      `${brand.name} builds websites for businesses. A good website loads fast and says clearly what you offer. It rarely needs more.`,
+      `${brand.name} builds websites for businesses across the Nordics, in Norwegian, Swedish, Danish, Finnish and English. A good website loads fast and says clearly what you offer. It rarely needs more.`,
       "When you work with us, you talk directly to the person who designs and builds your site. When you ask something, the answer comes from the person doing the work.",
     ],
     valuesHeading: "How we work",
     values: [
       { title: "One contact", text: "You talk to the same person from the first conversation to launch, and afterwards." },
-      { title: "A known price", text: "NOK 0 to build your website, no lock-in and no hidden fees." },
+      { title: "A known price", text: `${m.zero} to build your website, no lock-in and no hidden fees.` },
       { title: "Measured quality", text: "We measure speed and accessibility on everything we build before it goes live." },
     ],
   },
@@ -477,7 +487,7 @@ export const en: Content = {
 
   cta: {
     title: "Get a free draft of your website",
-    lead: `NOK 0 to build it. NOK ${pricesEn.website} when it goes live, and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
+    lead: `${m.zero} to build it. ${m.website} when it goes live, and ${m.perMonth} for hosting. No lock-in.`,
     primary: "Get a free draft",
     secondary: "See what's included",
   },
@@ -531,7 +541,11 @@ export const en: Content = {
       },
       {
         title: "Your rights",
-        text: "You can request access to, correction of or deletion of the data we hold about you. If you believe we process your data unlawfully, you can complain to the Norwegian Data Protection Authority (Datatilsynet).",
+        text: "You can request access to, correction of or deletion of the data we hold about you. If you believe we process your data unlawfully, you can complain to the data protection authority in the country where you live, or to the Norwegian Data Protection Authority (Datatilsynet).",
+      },
+      {
+        title: "The name in the preview",
+        text: "If you type your business name in the preview on the home page, it is stored only in your browser until you close the tab, so we can show it again further down and fill in the contact form. It is not sent to us.",
       },
     ],
   },

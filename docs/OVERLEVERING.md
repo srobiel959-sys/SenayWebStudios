@@ -1,27 +1,28 @@
-# Overlevering – Frontdør
+# Overlevering – Frontdor
 
-Skrevet 1.12.2026, da Frontdør (tidligere «Senay Studio») flyttet til en egen Claude-konto og en egen GitHub-konto.
+Skrevet 1.12.2026, da byrået (først «Senay Studio», så «Frontdør») skulle flytte til en egen Claude-konto og en egen GitHub-konto.
+Oppdatert samme dag: eieren fortsetter foreløpig i den gamle kontoen. Navnet er nå **Frontdor** (uten ø), byrået leverer i hele Norden, og siden finnes på fem språk (grenen `feat/frontdor-norden`).
 Alt en ny Claude Code-økt trenger for å fortsette uten å spørre eieren, står her eller i filene det lenkes til.
 Reglene i `CLAUDE.md` gjelder alltid foran dette dokumentet.
 
 ## 1. Hva er bygget
 
-Nettsiden til Frontdør, et lite byrå på Askøy/Bergen som lager nettsider for bedrifter («Kundene dømmer deg ved døra.»).
+Nettsiden til Frontdor, et lite byrå som lager nettsider for bedrifter i hele Norden («Kundene dømmer deg ved døra.»).
 Siden selger tjenesten og viser 30 oppdiktede eksempelbedrifter som demoer.
 
 | Del | Hvor |
 |---|---|
 | Rammeverk | Next.js 16.4.6 (App Router), React 19.3.1, TypeScript, Tailwind CSS v4. Les `node_modules/next/dist/docs/` før du skriver Next-kode (se `AGENTS.md`) |
-| To språk | Norsk på `/`, engelsk på `/en`. Hver har sin egen rot-layout: `src/app/(no)` og `src/app/(en)` |
-| All tekst | `src/content/no.ts` og `en.ts` (samme oppbygning). Navn, domene, e-post og slagord: `src/content/brand.ts`. Priser og felles tall: `src/content/shared.ts` |
-| Sidene | `src/views/` (skrevet én gang, brukt på begge språk). `src/app/**/page.tsx` er tynne innganger med metadata |
+| Fem språk | Norsk på `/`, engelsk på `/en`, svensk på `/sv`, dansk på `/da`, finsk på `/fi`. Hver har sin egen rot-layout (`src/app/(no)`, `(en)`, `(sv)` …). Samisk kommer senere. Se «Språk» i `CLAUDE.md` |
+| All tekst | `src/content/<språk>.ts` (samme oppbygning), `demos.<språk>.ts` og `chat.<språk>.ts`. Navn, domene, e-post, tagline og slagord: `src/content/brand.ts`. Priser per språk og felles tall: `src/content/shared.ts` |
+| Sidene | `src/views/` (skrevet én gang, brukt på alle språk). `src/app/**/page.tsx` er tynne innganger med metadata; sv, da og fi deler `src/views/LocalRoute.tsx` |
 | Eksempelsidene | `src/content/demos.ts` (30 bransjer), `src/components/demo/` (`DemoSite`, galleri), bilder i `public/demo/` |
-| Bransjesider | `/nettside-for/[slug]` og `/en/website-for/[slug]`, laget for Google |
+| Bransjesider | `/nettside-for/[slug]`, `/en/website-for/[slug]`, `/sv/hemsida-for/[slug]`, `/da/hjemmeside-til/[slug]`, `/fi/kotisivut/[slug]`, laget for Google |
 | Chat-assistenten | Ferdige svar, ingen AI og ingen nøkkel: `src/content/chat-knowledge.ts`, `src/lib/chat-match.ts`, `src/components/ChatWidget.tsx` |
 | Kontaktskjema | `src/components/ContactForm.tsx`, sender til Formspree. Uten Formspree-ID åpner den e-postprogrammet |
 | Bevegelse | Felles system for siden og demoene: `src/lib/motion/`, `src/components/motion/` (regler i `CLAUDE.md`) |
 | Logo og merkevare | `src/components/Logo.tsx`, `public/brand/`, `brand-kit/` (regler i `brand-kit/README.md`) |
-| Delingsbilder | `public/og/frontdor-no.png` og `-en.png`, lagt på hver side av `src/lib/meta.ts` |
+| Delingsbilder | `public/og/frontdor-<språk>.png`, lagt på hver side av `src/lib/meta.ts` |
 | SEO | `src/lib/meta.ts`, `src/lib/schema.ts` (JSON-LD), `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts` |
 | Sikkerhetshoder | `next.config.ts` (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) |
 | Forhåndsvisningssperra | `src/proxy.ts`, `scripts/preview-link.mjs` (se del 7) |
@@ -31,7 +32,7 @@ Skript i `scripts/`:
 - `motion-check.mjs` tester bevegelsesreglene.
 - `preview-link.mjs` lager engangslenker.
 - `playwright-mcp.sh` starter nettleserverktøyet.
-- `brand/make-logo.py` og `brand-assets.mjs` lager logoen og alle filene som lages av den.
+- `brand/make-identity.py` og `brand-assets.mjs` lager logoen og alle filene som lages av den (`brand/make-logo.py` er den gamle logoen, bare arkiv).
 
 ## 2. Kom i gang og testing
 
@@ -61,11 +62,12 @@ Sist sjekket mot GitHub 29.11.2026. Etter det har ikke denne kontoen hatt tilgan
 | `main` | cd57293 | Produksjon på senaywebstudios.vercel.app. Har PR #1–#8. **Viser fortsatt det gamle navnet Senay Studio og den gamle logoen**, og er åpen for alle |
 | `feat/motion` | d8501d0 | Ferdig og testet, ingen PR, ikke gjennomgått av eieren. Ligger også i `feat/security` |
 | `feat/security` | 7bc7d1c | Ferdig og testet, ingen PR, ikke gjennomgått. Inneholder `feat/motion`: bevegelsessystemet, tettere videresending i `src/proxy.ts` og oppdaterte utviklerverktøy |
-| `rebrand/frontdor` | 77695bb | **Bare i overleverings-bundlen** (ikke på GitHub ennå). Ferdig og testet, ingen PR. Bygger på `feat/security`. Navnebyttet til Frontdør, ny logo, ikoner, delingsbilder, SEO og dokumentasjon |
-| `chore/overlevering` | (denne) | **Bare i overleverings-bundlen.** Dette dokumentet, ny topptekst i CLAUDE.md og ferdige PR-tekster. Bygger på `rebrand/frontdor` |
+| `rebrand/frontdor` | 77695bb | **Bare i overleverings-bundlen** (ikke på GitHub ennå). Ferdig og testet, ingen PR. Bygger på `feat/security`. Navnebyttet til «Frontdør», ny logo, ikoner, delingsbilder, SEO og dokumentasjon |
+| `chore/overlevering` | dd4bf7a | **Bare i overleverings-bundlen.** Dette dokumentet, ny topptekst i CLAUDE.md og ferdige PR-tekster. Bygger på `rebrand/frontdor` |
+| `feat/frontdor-norden` | (denne) | **Bare lokalt** (GitHub var ikke koblet til). Navnet Frontdor uten ø, «i hele Norden», svensk, dansk og finsk, språkvelger, priser per språk og nytt ordmerke. Bygger på `chore/overlevering` |
 | `feat/ai-chat` | a679370 | Merget (PR #6–#8). Kan slettes |
 | `feat/nettside`, `feat/salg-og-priser`, `feat/finpuss`, `feat/pakke-og-illustrasjoner`, `fix/sikkerhet` | – | Merget (PR #1–#5). Kan slettes |
-| `feat/ny-logo-senay-studio` | ce8dee5 | Ligger i `main` uten egen PR. Gammel logo, erstattet av Frontdør. Kan slettes |
+| `feat/ny-logo-senay-studio` | ce8dee5 | Ligger i `main` uten egen PR. Gammel logo, erstattet av Frontdor. Kan slettes |
 
 **Åpne PR-er:** ingen. PR #1–#8 er merget.
 
@@ -73,6 +75,7 @@ Sist sjekket mot GitHub 29.11.2026. Etter det har ikke denne kontoen hatt tilgan
 1. `feat/security` → `main` (bevegelse + sikkerhet; inneholder `feat/motion`).
 2. `rebrand/frontdor` → `main`, **først når frontdor.no virker**. Kanonisk adresse, sidekart og delingsbilder peker allerede dit.
 3. `chore/overlevering` → `main`, eller sammen med rebranden.
+4. `feat/frontdor-norden` → `main` (inneholder alt over). Enklest er å la denne erstatte PR 2 og 3.
 
 ### Få grenene opp på GitHub fra den nye kontoen
 Eieren har filen `frontdor-overlevering.bundle` (begge grenene). I en økt der GitHub er koblet til riktig konto:
@@ -83,8 +86,8 @@ git fetch origin feat/security                # bundlen forutsetter commit 7bc7d
 git fetch /sti/til/frontdor-overlevering.bundle rebrand/frontdor:rebrand/frontdor chore/overlevering:chore/overlevering
 git push -u origin rebrand/frontdor chore/overlevering
 # PR-er (gh porcelain virker ikke i skyøktene; bruk REST). Ikke merge.
-gh api -X POST repos/<eier>/<repo>/pulls -f title='Rebrand: Senay Studio → Frontdør' -f head=rebrand/frontdor -f base=main -F body=@docs/pr-tekster/rebrand-frontdor.md
-gh api -X POST repos/<eier>/<repo>/pulls -f title='Overlevering: Frontdør til egen konto' -f head=chore/overlevering -f base=rebrand/frontdor -F body=@docs/pr-tekster/overlevering.md
+gh api -X POST repos/<eier>/<repo>/pulls -f title='Rebrand: Senay Studio → Frontdor' -f head=rebrand/frontdor -f base=main -F body=@docs/pr-tekster/rebrand-frontdor.md
+gh api -X POST repos/<eier>/<repo>/pulls -f title='Overlevering: Frontdor til egen konto' -f head=chore/overlevering -f base=rebrand/frontdor -F body=@docs/pr-tekster/overlevering.md
 ```
 
 Overleverings-PR-en går mot `rebrand/frontdor`, så den bare viser dokumentene. Når rebranden er merget og grenen slettet, flytter GitHub den til `main`.
@@ -94,9 +97,9 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 
 **Eieren (utenfor koden).** Mer detaljer i `docs/rebrand-sjekkliste.md`.
 - **Domene og e-post:**
-  - kjøp frontdor.no (og frontdør.no) og koble frontdor.no i Vercel;
+  - kjøp frontdor.no og koble den i Vercel (frontdør.no trengs ikke lenger, siden navnet er uten ø);
   - e-postvideresending for post@frontdor.no.
-- **Firma:** registrer ENK «Frontdør Robiel», og legg juridisk navn og org.nr. i `src/content/brand.ts` (`legalName`, `orgNr`).
+- **Firma:** registrer ENK «Frontdor Robiel» (bekreft navnet), og legg juridisk navn og org.nr. i `src/content/brand.ts` (`legalName`, `orgNr`).
 - **Formspree:** lag skjema, og legg ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID`. I dag virker kontaktskjemaet i praksis ikke: ingen ID, og e-postadressen er ikke satt opp.
 - **Personvernsiden:** les den gjennom.
 - **Den åpne adressen:** bestem om senaywebstudios.vercel.app skal være åpen fram til lansering. Den viser det gamle navnet.
@@ -113,14 +116,16 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
   - Upstash Redis for engangslenker (del 7);
   - gratis nøkkel til Context7 og Pexels.
 
-**Kode (ingen påbegynt):**
-- Engelsk slagord finnes ikke, og vises ikke på `/en` (TODO i `en.ts` og `scripts/brand/make-logo.py`).
-- Engelsk tagline «Websites for businesses» og den engelske standardtittelen er forslag, ikke bekreftet.
+**Eieren må bestemme (koden er klar):**
+- **Priser i SEK, DKK og EUR:** skriv dem i `priceTable` i `src/content/shared.ts`. Til da viser sv, da og fi den norske prisen, merket «NOK».
+- **Slagord på engelsk, svensk, dansk og finsk:** forslagene står i `src/content/brand.ts` og vises ikke før de er godkjent.
+- **Tagline og standardtittel** på engelsk, svensk, dansk og finsk er forslag.
+- **Morsmålsleser:** svensk, dansk og finsk skal leses av en med språket som morsmål før lansering.
+- **Samisk:** strukturen er klar (se «Språk» i `CLAUDE.md`). Trenger en oversetter og `latin-ext` i fontene.
 
 ## 5. Kjente feil og svakheter
 - **picomatch** (GHSA-fc5q-39xc-vjpf, ReDoS) i eslint-verktøyene: ingen rettet versjon finnes. `npm audit --omit=dev` = 0, så det påvirker ikke nettsiden. Aldri `npm audit fix --force` uten å spørre.
 - **Lighthouse mobil** ligger på grensen, rundt 90, på `/` og `/en`. All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
-- **Dør-«ø» i ordmerket** er for liten under cirka 48 px. Menyen bruker derfor `plain` (vanlig «ø»).
 - **Forhåndsvisningssperra er bare testet lokalt** mot en etterligning av Upstash, aldri mot en ekte database.
 - **Informasjonskapselen heter nå `frontdor_preview`.** Gamle tilganger er ugyldige. Vakten er ikke slått på, så ingen merker det.
 - **I nedskalerte forhåndsvisninger** (bransjesidene, byggeren på forsiden) blir elementer som er klippet bort av rammen stående skjult. Det er ufarlig, siden de aldri sees.
@@ -176,7 +181,7 @@ KV_REST_API_URL=… KV_REST_API_TOKEN=… node scripts/preview-link.mjs https://
 | Vercel | Drift: `main` → produksjon, andre grener → forhåndsvisning | Prosjekt `senaywebstudios`, team srobiel959-7457s-projects. Får nytt navn |
 | Upstash Redis (via Vercel Storage) | Engangslenker | Ikke satt opp |
 | Formspree | Kontaktskjemaet | Skjema-ID mangler |
-| Google Fonts via `next/font` | Bodoni Moda og Jost | Lastes ned ved bygg og serveres fra siden selv, så besøkende kontakter aldri Google |
+| Google Fonts via `next/font` | Manrope og Inter (Bodoni Moda bare i serif-eksemplene) | Lastes ned ved bygg og serveres fra siden selv, så besøkende kontakter aldri Google |
 | Higgsfield | Har laget eksempelbildene | Originalene ligger i arkivet. Nesten tom for kreditter |
 | Pexels | Planlagt gratis bildekilde | Venter på nøkkel |
 
@@ -200,4 +205,4 @@ Ingen analyse, sporing eller informasjonskapsler for besøkende, og ingen AI i c
 
   Legg det i et privat repo: `git clone frontdor-arkiv.bundle frontdor-arkiv && cd frontdor-arkiv && git remote set-url origin <nytt privat repo> && git push -u origin arkiv`.
 - **`frontdor-overlevering.bundle`:** grenene `rebrand/frontdor` og `chore/overlevering` (del 3).
-- **Sidene på den gamle Claude-kontoen** (statusrapporten osv.) og en privat side «Frontdør-overføring» blir liggende der. Kopier av innholdet ligger i arkivet og i bundlen.
+- **Sidene på den gamle Claude-kontoen** (statusrapporten osv.) og en privat side «Frontdør-overføring» (gammelt navn) blir liggende der. Kopier av innholdet ligger i arkivet og i bundlen.

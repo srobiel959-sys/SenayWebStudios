@@ -3,12 +3,13 @@ import { getContent } from "@/content";
 import { brand, site } from "@/content/shared";
 import { alternates, href, type Lang, type PageKey } from "./routes";
 
-/** Delingsbildet (logoen i krem på mørkeblå, med slagordet) som vises når en lenke deles.
+/** Delingsbildet (logoen i hvitt på navy, med slagordet) som vises når en lenke deles.
     Ligger fast i public/og/, ett per språk (lages av scripts/brand-assets.mjs). Hver side må ta det
     med selv: en side som setter egne openGraph-data, overskriver det den arver, også bilder fra
     Next-konvensjonen opengraph-image. */
 export function shareImage(lang: Lang) {
-  const alt = lang === "no" ? `${site.name} – ${brand.slogan}` : `${site.name} – ${brand.taglineEn}`;
+  // Slagordet der det finnes, ellers taglinen (samme tekst som står på bildet).
+  const alt = `${site.name} – ${brand.slogan[lang] ?? brand.tagline[lang]}`;
   return { url: `/og/frontdor-${lang}.png`, width: 1200, height: 630, alt };
 }
 

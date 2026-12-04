@@ -1,28 +1,27 @@
 import Image from "next/image";
 import { brand } from "@/content/brand";
+import type { Lang } from "@/lib/routes";
+import { logoSizes } from "./logo-sizes.generated";
 
-// Frontdør-logoen. Filene ligger i /public/brand/ og lages av scripts/brand/make-logo.py
-// (se brand-kit/README.md for regler). All tekst i SVG-ene er former, så logoen trenger ingen font.
-// width/height under matcher filenes viewBox, så logoen aldri strekkes.
+// FRONTDOR-logoen: den geometriske døra og ordmerket i Manrope. Filene ligger i /public/brand/ og
+// lages av scripts/brand/make-identity.py (regler i brand-kit/README.md). All tekst i SVG-ene er
+// former, så logoen trenger ingen font. Målene kommer fra logo-sizes.generated.ts (samme skript),
+// så logoen aldri strekkes.
 //
-//   variant="horizontal"  ikon + ordmerke (menyen)          536.77 × 111.8
-//   variant="stacked"     ikon over ordmerke + tagline      421.2 × 315.43 (norsk eller engelsk tagline)
-//   variant="wordmark"    bare ordmerket                     413.2 × 95.3
-//   variant="icon"        bare døra                          96 × 96
+//   variant="compact"  symbol + FRONTDOR, uten tagline (menyen og små flater)
+//   variant="full"     symbol + FRONTDOR + taglinen på språket (lang): bunnen, Om oss, 404
+//   variant="symbol"   bare døra
 //
-// plain = vanlig «ø» i stedet for døra i ordmerket. Bruk den i små størrelser (under ca. 32 px høyde).
-// Filnavn: «-light» er til lys bakgrunn (mørkeblå logo), «-dark» til mørk bakgrunn (krem logo).
+// Filnavn: «-navy» er til lys bakgrunn, «-hvit» til mørk bakgrunn.
 
-type Variant = "horizontal" | "stacked" | "wordmark" | "icon";
+type Variant = "compact" | "full" | "symbol";
 
 type LogoProps = {
   variant?: Variant;
-  /** "dark" = mørkeblå logo (lys bakgrunn), "light" = krem logo (mørk bakgrunn). */
+  /** "dark" = navy logo (lys bakgrunn), "light" = hvit logo (mørk bakgrunn). */
   tone?: "dark" | "light";
-  /** Språket på taglinen i den stående logoen. */
-  lang?: "no" | "en";
-  /** Vanlig «ø» i ordmerket, til små størrelser. */
-  plain?: boolean;
+  /** Språket på taglinen i den fulle logoen. */
+  lang?: Lang;
   className?: string;
   /** Sett tom alt når logoen står i en lenke som allerede har tilgjengelig tekst, eller er pynt. */
   alt?: string;
@@ -31,41 +30,31 @@ type LogoProps = {
   loading?: "eager" | "lazy";
 };
 
-const sizes: Record<Variant, [number, number]> = {
-  horizontal: [536.77, 111.8],
-  stacked: [421.2, 315.43],
-  wordmark: [413.2, 95.3],
-  icon: [96, 96],
-};
-
-function file(variant: Variant, tone: "dark" | "light", lang: "no" | "en", plain: boolean) {
-  const background = tone === "dark" ? "light" : "dark";
+function file(variant: Variant, tone: "dark" | "light", lang: Lang) {
+  const color = tone === "dark" ? "navy" : "hvit";
   switch (variant) {
-    case "horizontal":
-      return `frontdor-lockup-horizontal${plain ? "-plain" : ""}-${background}.svg`;
-    case "stacked":
-      return `frontdor-lockup-stacked${lang === "en" ? "-en" : ""}-${background}.svg`;
-    case "wordmark":
-      return `frontdor-wordmark${plain ? "-plain" : ""}-${background}.svg`;
-    case "icon":
-      return `frontdor-icon-${background}.svg`;
+    case "compact":
+      return `frontdor-kompakt-${color}.svg`;
+    case "full":
+      return `frontdor-logo-${color}-${lang}.svg`;
+    case "symbol":
+      return `frontdor-symbol-${color}.svg`;
   }
 }
 
 export function Logo({
-  variant = "horizontal",
+  variant = "compact",
   tone = "dark",
   lang = "no",
-  plain = false,
   className = "h-8 w-auto",
   alt = brand.name,
   preload,
   loading,
 }: LogoProps) {
-  const [width, height] = sizes[variant];
+  const [width, height] = variant === "full" ? logoSizes.full[lang] : logoSizes[variant];
   return (
     <Image
-      src={`/brand/${file(variant, tone, lang, plain)}`}
+      src={`/brand/${file(variant, tone, lang)}`}
       alt={alt}
       width={width}
       height={height}

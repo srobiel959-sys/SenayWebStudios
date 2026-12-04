@@ -49,7 +49,7 @@ export function CompareCards({
         <ul className="relative mt-8 space-y-4 text-lg">
           {right.items.map((item) => (
             <li key={item} className="flex gap-3">
-              <CheckIcon className="mt-1.5 h-4 w-4 shrink-0 text-sky" />
+              <CheckIcon className="mt-1.5 h-4 w-4 shrink-0 text-silver" />
               <span>
                 <span className="sr-only">{upside}: </span>
                 {item}

@@ -16,7 +16,7 @@ const press = `transition-[background-color,color,translate,scale,box-shadow,bor
 const button = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3.5 font-medium ${press}`;
 
 /** Mørkeblå knapp med hvit tekst og en myk skygge. */
-const navyFill = "bg-navy text-cream shadow-[0_10px_24px_-12px_rgba(7,22,48,0.55)] hover:bg-navy-soft";
+const navyFill = "bg-navy text-cream shadow-[0_10px_24px_-12px_rgba(7,24,49,0.55)] hover:bg-navy-soft";
 
 export const btnPrimary = `${button} ${navyFill}`;
 export const btnSecondary = `${button} border border-navy/20 hover:border-navy/40 hover:bg-navy/5`;

@@ -10,11 +10,13 @@ import { ProcessLine } from "@/components/home/ProcessLine";
 import { WordReveal } from "@/components/home/WordReveal";
 import { ArrowIcon, CheckIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import { Logo } from "@/components/Logo";
 import { Reveal, Stagger } from "@/components/motion";
+import { PersonalText } from "@/components/personal/PersonalText";
+import { RandomDemoLink } from "@/components/personal/RandomDemoLink";
+import { demos } from "@/content/demos";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getContent } from "@/content";
-import { href, type Lang } from "@/lib/routes";
+import { demoHref, href, type Lang } from "@/lib/routes";
 import { businessSchema } from "@/lib/schema";
 import { container } from "@/lib/ui";
 
@@ -61,6 +63,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </div>
           <div className="hero-in hero-in-4 mt-7 w-full sm:mt-10">
             <LiveBuilder lang={lang} labels={c.builder} fictionalLabel={c.demos.fictional} contactPath={href(lang, "contact")} />
+            {/* Risikoen tas bort med en gang: det viktigste står i de to første skjermene, der det meste av oppmerksomheten er. */}
+            <p className="mt-4 text-sm text-ink-muted">{hero.reassurance}</p>
           </div>
         </div>
       </section>
@@ -69,23 +73,17 @@ export function HomeView({ lang }: { lang: Lang }) {
       <GoogleStory story={c.story} id="historien-tittel" />
 
       {/* 3. Utsagnet: ordene lyser opp */}
-      <section aria-label={c.why.eyebrow} className="py-20 sm:py-48">
+      <section aria-label={c.why.eyebrow} className="py-16 sm:py-32">
         <div className={container}>
           <WordReveal
             text={c.statement}
             className="mx-auto max-w-5xl text-balance text-center font-display text-[1.75rem] leading-[1.2] tracking-tight sm:text-6xl lg:text-7xl"
           />
-          {c.slogan ? (
-            <Reveal className="mt-10 flex flex-col items-center gap-4 sm:mt-16">
-              <Logo variant="icon" alt="" className="h-9 w-auto sm:h-11" />
-              <p className="text-center text-xs font-medium uppercase tracking-[0.2em] text-navy sm:text-sm">{c.slogan}</p>
-            </Reveal>
-          ) : null}
         </div>
       </section>
 
       {/* 4. Eksempler */}
-      <section id="eksempler" aria-labelledby="eksempler-tittel" className="scroll-mt-24 border-t border-line py-16 sm:py-36">
+      <section id="eksempler" aria-labelledby="eksempler-tittel" className="scroll-mt-24 border-t border-line py-14 sm:py-28">
         <div className={container}>
           <Reveal>
             <SectionHeading id="eksempler-tittel" title={c.demos.homeTitle} lead={c.demos.homeLead} />
@@ -93,22 +91,31 @@ export function HomeView({ lang }: { lang: Lang }) {
           <div className="mt-8 sm:mt-14">
             <DemoShowcase lang={lang} />
           </div>
-          <Link
-            href={href(lang, "demos")}
-            className="group mt-8 inline-flex min-h-11 items-center gap-2 font-medium underline decoration-navy/25 underline-offset-8 transition-colors duration-150 hover:decoration-navy"
-          >
-            {c.demos.allExamples}
-            <ArrowIcon className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
+            <Link
+              href={href(lang, "demos")}
+              className="group inline-flex min-h-11 items-center gap-2 font-medium underline decoration-navy/25 underline-offset-8 transition-colors duration-150 hover:decoration-navy"
+            >
+              {c.demos.allExamples}
+              <ArrowIcon className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
+            </Link>
+            {/* Et lite overraskelsesmoment: hvilken bransje kommer? */}
+            <RandomDemoLink
+              hrefs={demos.map((d) => demoHref(lang, d.slug))}
+              className="inline-flex min-h-11 items-center gap-2 text-ink-muted underline decoration-silver underline-offset-8 transition-colors duration-150 hover:text-navy hover:decoration-navy"
+            >
+              {c.demos.random}
+            </RandomDemoLink>
+          </div>
         </div>
       </section>
 
       {/* 5. Prisen: «0 kr» som blikkfang på mørk bunn, resten teller opp */}
-      <section aria-labelledby="pris-tittel" className="relative overflow-hidden bg-navy py-16 text-cream sm:py-40">
+      <section aria-labelledby="pris-tittel" className="relative overflow-hidden bg-navy py-14 text-cream sm:py-28">
         <div className={`${container} relative grid items-center gap-10 sm:gap-14 lg:grid-cols-12`}>
           <Reveal className="lg:col-span-7">
             <h2 id="pris-tittel" className="font-display text-3xl tracking-tight sm:text-4xl">
-              {numbers.title}
+              <PersonalText template={c.personal.priceTitle} fallback={numbers.title} />
             </h2>
             <p className="mt-4 whitespace-nowrap font-display text-[4.5rem] leading-[0.9] tracking-tight sm:mt-6 sm:text-[11rem] sm:leading-[0.85] lg:text-[13rem]">
               <CountUp value={numbers.items[0].value} prefix={numbers.items[0].prefix} suffix={numbers.items[0].suffix} lang={lang} />
@@ -127,7 +134,7 @@ export function HomeView({ lang }: { lang: Lang }) {
             ))}
             <div>
               <p className="flex items-center gap-2.5 pt-2 text-cream-muted">
-                <CheckIcon className="h-4 w-4 shrink-0 text-sky" />
+                <CheckIcon className="h-4 w-4 shrink-0 text-silver" />
                 {numbers.note}
               </p>
               <Link
@@ -146,7 +153,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       <LighthouseScores proof={c.proof} />
 
       {/* 6. Prosessen langs en linje som fylles opp */}
-      <section aria-labelledby="prosess-tittel" className="border-t border-line py-16 sm:py-40">
+      <section aria-labelledby="prosess-tittel" className="border-t border-line py-14 sm:py-28">
         <div className={`${container} grid gap-10 sm:gap-16 lg:grid-cols-12`}>
           <Reveal className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
             <SectionHeading id="prosess-tittel" title={c.process.title} lead={c.process.lead} />
@@ -157,8 +164,8 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* 7. Avslutning */}
-      <CtaBand lang={lang} c={c} />
+      {/* 7. Avslutning: logoen og slagordet (der det finnes) over oppfordringen, så navnet sitter igjen */}
+      <CtaBand lang={lang} c={c} signature={{ slogan: c.slogan }} />
     </>
   );
 }

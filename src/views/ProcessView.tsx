@@ -18,7 +18,7 @@ export function ProcessView({ lang }: { lang: Lang }) {
             <li key={step.title} className="relative grid gap-6 pb-16 last:pb-0 md:grid-cols-12 md:gap-10">
               <div className="flex items-start gap-6 md:col-span-4">
                 <div className="relative flex flex-col items-center self-stretch">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy font-display text-xl text-cream shadow-[0_10px_24px_-10px_rgba(7,22,48,0.5)]">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy font-display text-xl text-cream shadow-[0_10px_24px_-10px_rgba(7,24,49,0.5)]">
                     {i + 1}
                   </span>
                   {i < process.steps.length - 1 ? <span aria-hidden="true" className="mt-2 w-px flex-1 bg-gradient-to-b from-navy/30 to-line" /> : null}
@@ -41,7 +41,7 @@ export function ProcessView({ lang }: { lang: Lang }) {
                     <dd className="mt-2">{step.you}</dd>
                   </div>
                   <div className="bg-sand p-6">
-                    <dt className="text-sm font-medium text-accent">{c.ui.we}</dt>
+                    <dt className="text-sm font-medium text-navy">{c.ui.we}</dt>
                     <dd className="mt-2">{step.we}</dd>
                   </div>
                 </dl>

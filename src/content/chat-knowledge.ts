@@ -1,8 +1,11 @@
 import type { Lang, PageKey } from "@/lib/routes";
+import { chatDa } from "./chat.da";
+import { chatFi } from "./chat.fi";
+import { chatSv } from "./chat.sv";
 import { demos } from "./demos";
 import { en } from "./en";
 import { no } from "./no";
-import { draftDays, prices, pricesEn, site } from "./shared";
+import { draftDays, money, site } from "./shared";
 
 // Kunnskapsbasen til chat-assistenten. Ingen AI: spørsmålet matches mot
 // nøkkelordene under (se src/lib/chat-match.ts), og beste emne gir svaret.
@@ -11,26 +14,47 @@ import { draftDays, prices, pricesEn, site } from "./shared";
 // - Ord på 4+ bokstaver matcher også bøyninger («domen» → domene, domenet).
 // - Ved likt antall poeng vinner emnet som står først i lista. Derfor står
 //   konkrete emner (domene, hosting …) før pris, og småprat helt til slutt.
-// - Fakta om Frontdør hentes fra innholdet på sidene, så de alltid stemmer.
+// - Fakta om Frontdor hentes fra innholdet på sidene, så de alltid stemmer.
 //   Lov aldri noe her som ikke står på nettsiden.
+// - Denne filen har norsk og engelsk. Svar og nøkkelord på svensk, dansk og finsk ligger i
+//   chat.sv.ts, chat.da.ts og chat.fi.ts, ett innslag per emne (TypeScript sjekker at ingen mangler).
 
-export type Topic = {
-  id: string;
+/** Alle emnene. Et nytt emne må også få svar i chat.<språk>.ts. */
+export type TopicId =
+  | "fallback" | "why" | "social" | "domain" | "businessEmail" | "hosting" | "https" | "seo" | "businessProfile"
+  | "mobile" | "speed" | "security" | "accessibility" | "content" | "brand" | "design" | "privacy" | "analytics"
+  | "booking" | "languages" | "diy" | "monthly" | "price" | "included" | "lockIn" | "ownership" | "notHappy" | "shop"
+  | "time" | "process" | "needFromMe" | "changes" | "start" | "demos" | "services" | "about" | "greeting" | "thanks" | "human";
+
+type BaseLang = "no" | "en";
+
+type BaseTopic = {
+  id: TopicId;
   strong: string[];
   weak?: string[];
-  answer: Record<Lang, string>;
+  answer: Record<BaseLang, string>;
   links?: PageKey[];
+  followUps?: Record<BaseLang, string[]>;
+};
+
+/** Ett emne på ett av de andre språkene: svaret, eventuelle oppfølgingsspørsmål og ekstra nøkkelord. */
+export type LocalTopic = { answer: string; followUps?: string[]; strong?: string[]; weak?: string[] };
+
+export type Topic = Omit<BaseTopic, "answer" | "followUps"> & {
+  answer: Record<Lang, string>;
   followUps?: Record<Lang, string[]>;
 };
 
-const W = prices.website;
-const M = prices.hosting;
-const WE = pricesEn.website;
-const ME = pricesEn.hosting;
+const mn = money("no");
+const me = money("en");
+const W = mn.website;
+const M = mn.hosting;
+const WE = me.website;
+const ME = me.hosting;
 const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 const demoLabels = demos.flatMap((d) => [d.label.no.toLowerCase(), d.label.en.toLowerCase()]);
 
-export const fallback: Topic = {
+const baseFallback: BaseTopic = {
   id: "fallback",
   strong: [],
   answer: {
@@ -44,7 +68,7 @@ export const fallback: Topic = {
   },
 };
 
-export const topics: Topic[] = [
+const baseTopics: BaseTopic[] = [
   // ------------------------------------------------------------- Generelt om nettsider
   {
     id: "why",
@@ -70,8 +94,8 @@ export const topics: Topic[] = [
     strong: ["domene", "domenet", "domener", "domain", "domains", "nettadresse", "web address", "url"],
     weak: ["kjøpe", "buy", "adresse", "address", "registrere", "register", "koste", "pris", "cost", "price", "eget", "egen", "own", "trenger", "need"],
     answer: {
-      no: "Domenet er adressen til nettsiden, for eksempel dinbedrift.no. Et .no-domene koster vanligvis et par hundre kroner i året hos en domeneleverandør. Hos oss eier du domenet selv. Har du ikke ett ennå, hjelper vi deg med å skaffe det.",
-      en: "The domain is your website's address, for example yourbusiness.no. A .no domain usually costs a couple of hundred kroner a year from a domain registrar. With us you own the domain yourself. If you don't have one yet, we'll help you get it.",
+      no: "Domenet er adressen til nettsiden, for eksempel dinbedrift.no. Et .no-domene koster vanligvis noen hundre kroner i året hos en domeneleverandør. Hos oss eier du domenet selv. Har du ikke ett ennå, hjelper vi deg med å skaffe det.",
+      en: "The domain is your website's address, for example yourbusiness.no or yourbusiness.se. A domain usually costs a small yearly fee from a domain registrar. With us you own the domain yourself. If you don't have one yet, we'll help you get it.",
     },
     followUps: {
       no: ["Hva er hosting?", "Kan jeg få e-post på domenet?"],
@@ -91,8 +115,8 @@ export const topics: Topic[] = [
     id: "hosting",
     strong: ["hosting", "host", "webhotell", "server", "servere", "web host", "nede", "oppetid", "uptime", "downtime"],
     answer: {
-      no: `Hosting er der nettsiden «bor» på internett, så den er tilgjengelig for alle. Hos oss er hosting og drift inkludert i ${M} kr i måneden. Du trenger ikke tenke på det.`,
-      en: `Hosting is where your website "lives" on the internet so everyone can reach it. With us, hosting and maintenance are included in NOK ${ME} a month. You don't need to think about it.`,
+      no: `Hosting er der nettsiden «bor» på internett, så den er tilgjengelig for alle. Hos oss er hosting og drift inkludert i ${M} i måneden. Du trenger ikke tenke på det.`,
+      en: `Hosting is where your website "lives" on the internet so everyone can reach it. With us, hosting and maintenance are included in ${ME} a month. You don't need to think about it.`,
     },
     links: ["pricing"],
   },
@@ -109,8 +133,8 @@ export const topics: Topic[] = [
     strong: ["seo", "søkemotor", "søkemotoroptimalisering", "google", "rangering", "rangere", "synlig", "synlighet", "search engine", "search", "rank", "ranking", "visible", "visibility", "søkeresultat", "toppen"],
     weak: ["finne", "find", "found", "søk", "søke"],
     answer: {
-      no: "For å bli funnet på Google trenger du en rask nettside med riktig struktur, gode titler og tekst som bruker ordene kundene dine søker på, for eksempel «frisør Bergen». Grunnleggende søkemotoroptimalisering er inkludert hos oss. Lag også en gratis Google-bedriftsprofil, og be fornøyde kunder om omtaler.",
-      en: "To be found on Google you need a fast website with the right structure, good titles and text that uses the words your customers search for, like \"hairdresser Bergen\". Basic SEO is included. Also create a free Google Business Profile and ask happy customers for reviews.",
+      no: "For å bli funnet på Google trenger du en rask nettside med riktig struktur, gode titler og tekst som bruker ordene kundene dine søker på, for eksempel «frisør» og navnet på byen din. Grunnleggende søkemotoroptimalisering er inkludert hos oss. Lag også en gratis Google-bedriftsprofil, og be fornøyde kunder om omtaler.",
+      en: "To be found on Google you need a fast website with the right structure, good titles and text that uses the words your customers search for, like \"hairdresser\" and the name of your town. Basic SEO is included. Also create a free Google Business Profile and ask happy customers for reviews.",
     },
     links: ["services"],
     followUps: {
@@ -218,8 +242,8 @@ export const topics: Topic[] = [
     id: "languages",
     strong: ["språk", "engelsk", "flerspråklig", "oversette", "oversettelse", "language", "languages", "english", "norwegian", "translate", "multilingual"],
     answer: {
-      no: "En nettside kan godt ha flere språk. Denne har både norsk og engelsk. Ønsker du flere språk på din side, si fra, så tar vi det med i forslaget.",
-      en: "A website can easily have several languages. This one has both Norwegian and English. If you'd like more languages on your site, let us know and we'll include it in the proposal.",
+      no: "En nettside kan godt ha flere språk. Denne finnes på norsk, engelsk, svensk, dansk og finsk. Ønsker du flere språk på din side, si fra, så tar vi det med i forslaget.",
+      en: "A website can easily have several languages. This one is in Norwegian, English, Swedish, Danish and Finnish. If you'd like more languages on your site, let us know and we'll include it in the proposal.",
     },
     links: ["contact"],
   },
@@ -228,18 +252,18 @@ export const topics: Topic[] = [
     strong: ["wix", "wordpress", "squarespace", "webflow", "lage selv", "selv lage", "gjøre det selv", "diy", "builder", "byrå", "byråer", "agency", "agencies"],
     weak: ["forskjell", "forskjellen", "difference", "andre", "others"],
     answer: {
-      no: `Du kan lage en nettside selv med Wix eller WordPress, men det tar tid, og du må selv holde den oppdatert og synlig. Byråer tar ofte mange tusen kroner før du har sett noe. Hos oss koster det 0 kr å få den laget, ${W} kr når den går live og ${M} kr i måneden, og vi tar oss av driften.`,
-      en: `You can build a website yourself with Wix or WordPress, but it takes time, and you have to keep it updated and visible yourself. Agencies often charge thousands before you've seen anything. With us it costs NOK 0 to build, NOK ${WE} when it goes live and NOK ${ME} a month, and we handle the hosting.`,
+      no: `Du kan lage en nettside selv med Wix eller WordPress, men det tar tid, og du må selv holde den oppdatert og synlig. Byråer tar ofte mange tusen kroner før du har sett noe. Hos oss koster det ${mn.zero} å få den laget, ${W} når den går live og ${M} i måneden, og vi tar oss av driften.`,
+      en: `You can build a website yourself with Wix or WordPress, but it takes time, and you have to keep it updated and visible yourself. Agencies often charge thousands before you've seen anything. With us it costs ${me.zero} to build, ${WE} when it goes live and ${ME} a month, and we handle the hosting.`,
     },
     links: ["why"],
   },
   // ------------------------------------------------------------- Pris og vilkår
   {
     id: "monthly",
-    strong: ["måned", "månedlig", "mnd", "month", "monthly", "799", "drift", "vedlikehold", "maintenance", "abonnement", "subscription"],
+    strong: ["måned", "månedlig", "mnd", "month", "monthly", "799", String(mn.hostingAmount), "drift", "vedlikehold", "maintenance", "abonnement", "subscription"],
     answer: {
-      no: `For ${M} kr i måneden får du hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det. Det er under 27 kr om dagen, og ingen binding.`,
-      en: `For NOK ${ME} a month you get hosting, security updates and the changes you need. Tell us, and we'll fix it. No lock-in.`,
+      no: `For ${M} i måneden får du hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det. Det er under ${mn.perDay} om dagen, og ingen binding.`,
+      en: `For ${ME} a month you get hosting, security updates and the changes you need. Tell us, and we'll fix it. No lock-in.`,
     },
     links: ["pricing"],
     followUps: {
@@ -249,16 +273,16 @@ export const topics: Topic[] = [
   },
   {
     id: "price",
-    strong: ["pris", "priser", "koste", "koster", "kostnad", "kostnader", "price", "prices", "pricing", "cost", "costs", "betale", "pay", "billig", "dyr", "dyrt", "cheap", "expensive", "4599"],
+    strong: ["pris", "priser", "koste", "koster", "kostnad", "kostnader", "price", "prices", "pricing", "cost", "costs", "betale", "pay", "billig", "dyr", "dyrt", "cheap", "expensive", "4599", String(mn.websiteAmount)],
     weak: ["kr", "kroner", "nok", "penger", "money"],
     answer: {
-      no: `Det koster 0 kr å få laget nettsiden, og du ser resultatet før du betaler noe. Er du fornøyd, betaler du ${W} kr én gang når den går live, og deretter ${M} kr i måneden for drift og vedlikehold. Ingen binding.`,
-      en: `It costs NOK 0 to get your website built, and you see the result before you pay anything. If you're happy, you pay NOK ${WE} once when it goes live, then NOK ${ME} a month for hosting and maintenance. No lock-in.`,
+      no: `Det koster ${mn.zero} å få laget nettsiden, og du ser resultatet før du betaler noe. Er du fornøyd, betaler du ${W} én gang når den går live, og deretter ${M} i måneden for drift og vedlikehold. Ingen binding.`,
+      en: `It costs ${me.zero} to get your website built, and you see the result before you pay anything. If you're happy, you pay ${WE} once when it goes live, then ${ME} a month for hosting and maintenance. No lock-in.`,
     },
     links: ["pricing"],
     followUps: {
-      no: ["Hva er inkludert?", `Hva får jeg for ${M} kr i måneden?`, "Kan jeg si opp?"],
-      en: ["What's included?", `What do I get for NOK ${ME} a month?`, "Can I cancel?"],
+      no: ["Hva er inkludert?", `Hva får jeg for ${M} i måneden?`, "Kan jeg si opp?"],
+      en: ["What's included?", `What do I get for ${ME} a month?`, "Can I cancel?"],
     },
   },
   {
@@ -305,7 +329,7 @@ export const topics: Topic[] = [
   {
     id: "shop",
     strong: ["nettbutikk", "netthandel", "nettbutikken", "ehandel", "e-handel", "webshop", "shop", "online store", "ecommerce", "selge på nett", "sell online", "checkout"],
-    weak: ["selge", "sell", "butikk", "store", "betaling", "payment", "vipps"],
+    weak: ["selge", "sell", "butikk", "store", "betaling", "payment", "vipps", "swish", "mobilepay"],
     answer: {
       no: "Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det. Send oss en melding om hva du trenger.",
       en: "If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it. Send us a message about what you need.",
@@ -386,7 +410,7 @@ export const topics: Topic[] = [
   },
   {
     id: "about",
-    strong: ["hvem er dere", "om dere", "who are you", "about you", "frontdør", "frontdor"],
+    strong: ["hvem er dere", "om dere", "who are you", "about you", "frontdor", "front door"],
     weak: ["studio", "dere", "you"],
     answer: {
       no: no.about.paragraphs.join(" "),
@@ -429,3 +453,28 @@ export const topics: Topic[] = [
   },
 
 ];
+
+// ------------------------------------------------------------- Alle språkene samlet
+
+const local: Record<Exclude<Lang, BaseLang>, Record<TopicId, LocalTopic>> = { sv: chatSv, da: chatDa, fi: chatFi };
+const localLangs = Object.keys(local) as Exclude<Lang, BaseLang>[];
+const unique = (words: string[]) => [...new Set(words.map((w) => w.toLowerCase()))];
+
+function withLocal(topic: BaseTopic): Topic {
+  const extra = localLangs.map((l) => local[l][topic.id]);
+  return {
+    ...topic,
+    strong: unique([...topic.strong, ...extra.flatMap((e) => e.strong ?? [])]),
+    weak: unique([...(topic.weak ?? []), ...extra.flatMap((e) => e.weak ?? [])]),
+    answer: { ...topic.answer, sv: local.sv[topic.id].answer, da: local.da[topic.id].answer, fi: local.fi[topic.id].answer },
+    followUps: topic.followUps && {
+      ...topic.followUps,
+      sv: local.sv[topic.id].followUps ?? [],
+      da: local.da[topic.id].followUps ?? [],
+      fi: local.fi[topic.id].followUps ?? [],
+    },
+  };
+}
+
+export const fallback: Topic = withLocal(baseFallback);
+export const topics: Topic[] = baseTopics.map(withLocal);

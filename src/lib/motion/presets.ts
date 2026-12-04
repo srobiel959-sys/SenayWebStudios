@@ -1,4 +1,4 @@
-// Felles bevegelse for Frontdør-siden og eksempelsidene.
+// Felles bevegelse for Frontdor-siden og eksempelsidene.
 //
 // Én kurve, tre varigheter og to avstander. De samme verdiene finnes som CSS-variabler
 // i globals.css (--motion-ease, --motion-fast/base/slow, --motion-distance), så CSS-animasjoner
