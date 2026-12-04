@@ -5,11 +5,26 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content";
 import { href, langInfo, navKeys, switcherLangs, translatePath, type Lang } from "@/lib/routes";
-import { ease } from "@/lib/ui";
+import { ease, easeIn } from "@/lib/ui";
 import { Logo } from "./Logo";
 
 // Flytende «glasspille»-meny. På mobil åpnes en meny over hele skjermen der
 // lenkene glir inn etter hverandre, og hamburgeren blir til et kryss.
+// Tidene (prinsippene i docs/ux-revisjon.md): overlegget 200 ms, punktene 250 ms med 25 ms
+// mellom hvert og alt ferdig innen 300 ms. Lukking: 150 ms, alt samtidig, med easeIn.
+// Bare CSS-overganger, så et nytt klikk midt i snur bevegelsen med en gang.
+
+const ITEM_STEP = 25;
+const ITEM_MS = 250;
+const MENU_TOTAL = 300;
+const CLOSE_MS = 150;
+
+/** Tidene for punkt nr. i: forsinket 25 ms per punkt, men alltid ferdig innen 300 ms. */
+function itemTiming(open: boolean, i: number) {
+  if (!open) return { transitionDelay: "0ms", transitionDuration: `${CLOSE_MS}ms` };
+  const delay = i * ITEM_STEP;
+  return { transitionDelay: `${delay}ms`, transitionDuration: `${Math.min(ITEM_MS, MENU_TOTAL - delay)}ms` };
+}
 
 function isActive(pathname: string, target: string) {
   return pathname === target || pathname.startsWith(`${target}/`);
@@ -21,6 +36,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
   const close = () => setOpen(false);
   const [langOpen, setLangOpen] = useState(false);
   const langBox = useRef<HTMLDivElement>(null);
+  const langButton = useRef<HTMLButtonElement>(null);
   const items = navKeys.map((key) => ({ key, href: href(lang, key), label: nav[key] }));
   const mobileItems = [...items, { key: "contact", href: href(lang, "contact"), label: nav.contact }];
 
@@ -44,7 +60,10 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
   useEffect(() => {
     if (!langOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setLangOpen(false);
+      if (event.key !== "Escape") return;
+      // Står fokus i listen, går det tilbake til knappen (ellers havner det på body når listen blir inert).
+      if (langBox.current?.contains(document.activeElement)) langButton.current?.focus();
+      setLangOpen(false);
     };
     const onPointer = (event: PointerEvent) => {
       if (!langBox.current?.contains(event.target as Node)) setLangOpen(false);
@@ -58,7 +77,8 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
   }, [langOpen]);
 
   return (
-    <header className={`sticky top-0 px-3 pt-3 sm:px-5 sm:pt-4 ${open ? "z-[60]" : "z-40"}`}>
+    // Ved lukking holdes z-60 til overlegget er tonet ut, så chatknappen ikke blinker over det.
+    <header className={`sticky top-0 px-3 pt-3 sm:px-5 sm:pt-4 ${open ? "z-[60]" : "z-40 [transition:z-index_0s_150ms]"}`}>
       <div className="relative z-10 mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-white/80 pl-5 pr-2 sm:gap-6 shadow-[0_12px_40px_-20px_rgba(7,24,49,0.35)] backdrop-blur-xl sm:h-16 sm:pl-7">
         <Link href={href(lang, "home")} aria-label={ui.homeLabel} onClick={close} className="inline-flex min-h-11 shrink-0 items-center">
           <Logo variant="compact" alt="" preload className="h-8 w-auto shrink-0 sm:h-10" />
@@ -90,6 +110,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
               så knappen og menyknappen får plass. Uten JavaScript finnes de samme lenkene nederst på siden. */}
           <div ref={langBox} className="relative hidden sm:block">
             <button
+              ref={langButton}
               type="button"
               aria-expanded={langOpen}
               aria-controls="sprakvalg"
@@ -106,8 +127,9 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
               id="sprakvalg"
               aria-label={ui.chooseLanguage}
               inert={!langOpen}
-              className={`absolute right-0 top-full mt-2 min-w-40 overflow-hidden rounded-2xl border border-line bg-white py-1.5 shadow-[0_18px_50px_-20px_rgba(7,24,49,0.35)] transition-opacity duration-200 ease-calm motion-reduce:transition-none ${
-                langOpen ? "opacity-100" : "pointer-events-none opacity-0"
+              // Listen vokser ut fra knappen (øverst til høyre): opasitet og 97 % → 100 % på 160 ms.
+              className={`absolute right-0 top-full mt-2 min-w-40 origin-top-right overflow-hidden rounded-2xl border border-line bg-white py-1.5 shadow-[0_18px_50px_-20px_rgba(7,24,49,0.35)] transition-[opacity,scale] duration-[160ms] motion-reduce:transition-none ${
+                langOpen ? `scale-100 opacity-100 ${ease}` : `pointer-events-none scale-[0.97] opacity-0 ${easeIn}`
               }`}
             >
               {switcherLangs(lang).map((l) => (
@@ -148,11 +170,11 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
             <span className="sr-only">{open ? ui.closeMenu : ui.openMenu}</span>
             <span
               aria-hidden="true"
-              className={`absolute h-px w-5 bg-current transition-transform duration-500 ${ease} ${open ? "rotate-45" : "-translate-y-1"}`}
+              className={`absolute h-px w-5 bg-current transition-[rotate,translate] duration-[250ms] motion-reduce:transition-none ${ease} ${open ? "rotate-45" : "-translate-y-1"}`}
             />
             <span
               aria-hidden="true"
-              className={`absolute h-px w-5 bg-current transition-transform duration-500 ${ease} ${open ? "-rotate-45" : "translate-y-1"}`}
+              className={`absolute h-px w-5 bg-current transition-[rotate,translate] duration-[250ms] motion-reduce:transition-none ${ease} ${open ? "-rotate-45" : "translate-y-1"}`}
             />
           </button>
         </div>
@@ -163,8 +185,8 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
         id="mobilmeny"
         aria-label={ui.mobileMenu}
         inert={!open}
-        className={`fixed inset-0 bg-white/95 px-6 pt-28 backdrop-blur-2xl transition-opacity duration-500 xl:hidden ${ease} ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 bg-white/95 px-6 pt-28 backdrop-blur-2xl transition-opacity motion-reduce:transition-none xl:hidden ${
+          open ? `opacity-100 duration-200 ${ease}` : `pointer-events-none opacity-0 duration-150 ${easeIn}`
         }`}
       >
         <ul className="mx-auto flex max-w-xl flex-col">
@@ -173,10 +195,10 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
             return (
               <li
                 key={item.key}
-                className={`border-b border-line transition-[opacity,translate] duration-700 ${ease} ${
-                  open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                className={`border-b border-line transition-[opacity,translate] motion-reduce:translate-y-0 motion-reduce:transition-none ${
+                  open ? `translate-y-0 opacity-100 ${ease}` : `translate-y-3 opacity-0 ${easeIn}`
                 }`}
-                style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
+                style={itemTiming(open, i)}
               >
                 <Link
                   href={item.href}
@@ -195,8 +217,8 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
         </ul>
         <ul
           aria-label={ui.chooseLanguage}
-          className={`mx-auto mt-8 flex max-w-xl flex-wrap gap-2 transition-opacity duration-700 motion-reduce:transition-none ${ease} ${open ? "opacity-100" : "opacity-0"}`}
-          style={{ transitionDelay: open ? `${80 + mobileItems.length * 45}ms` : "0ms" }}
+          className={`mx-auto mt-8 flex max-w-xl flex-wrap gap-2 transition-opacity motion-reduce:transition-none ${open ? `opacity-100 ${ease}` : `opacity-0 ${easeIn}`}`}
+          style={itemTiming(open, mobileItems.length)}
         >
           {switcherLangs(lang).map((l) => (
             <li key={l}>
