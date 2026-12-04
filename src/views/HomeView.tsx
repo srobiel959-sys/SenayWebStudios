@@ -27,7 +27,7 @@ function RisingWords({ text, start = 0 }: { text: string; start?: number }) {
   return words.map((word, i) => (
     <Fragment key={i}>
       <span className="word-mask">
-        <span className="word-rise" style={{ animationDelay: `${(start + i) * 70}ms` }}>
+        <span className="word-rise" style={{ animationDelay: `${(start + i) * 60}ms` }}>
           {word}
         </span>
       </span>

@@ -140,7 +140,8 @@ body {
   }
 }
 
-/* Toppen av hver side tones inn ved lasting. */
+/* Toppen av siden tones inn ved første sidevisning i økta: 400 ms, 60 ms mellom hvert ledd.
+   Etter det står den ferdig med en gang (data-intro settes av skriptet i RootShell.tsx). */
 @keyframes hero-in {
   from {
     /* 0.01 i stedet for 0, så nettleseren regner teksten som synlig med en gang (raskere LCP). */
@@ -153,16 +154,20 @@ body {
   }
 }
 .hero-in {
-  animation: hero-in 700ms var(--motion-ease) both;
+  animation: hero-in var(--motion-base) var(--motion-ease) both;
 }
 .hero-in-2 {
-  animation-delay: 80ms;
+  animation-delay: 60ms;
 }
 .hero-in-3 {
-  animation-delay: 160ms;
+  animation-delay: 120ms;
 }
 .hero-in-4 {
-  animation-delay: 240ms;
+  animation-delay: 180ms;
+}
+html[data-intro="done"] .hero-in,
+html[data-intro="done"] .word-rise {
+  animation: none;
 }
 
 /* Forsiden: ordene i overskriften reiser seg ett og ett bak en usynlig maske. */
@@ -185,7 +190,7 @@ body {
 }
 .word-rise {
   display: inline-block;
-  animation: word-rise 900ms var(--motion-ease) both;
+  animation: word-rise var(--motion-base) var(--motion-ease) both;
 }
 
 /* Scroll-hint i heroen: en lysstripe som glir nedover. */
