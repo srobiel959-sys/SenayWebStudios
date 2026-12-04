@@ -3,6 +3,7 @@
 Skrevet 1.12.2026, da byrået (først «Senay Studio», så «Frontdør») skulle flytte til en egen Claude-konto og en egen GitHub-konto.
 Oppdatert samme dag: eieren fortsetter foreløpig i den gamle kontoen. Navnet er nå **Frontdor** (uten ø) (grenen `feat/frontdor-norden`).
 Oppdatert 4.12.2026: **lansering i Norge** (grenen `feat/lokal-lansering`). Budskapet er «Nettsider for bedrifter i hele Norge», lanseringsspråkene er norsk og engelsk, og svensk, dansk og finsk er bygget, men skjult. Prisene er endelige: 4 599 kr når siden går live + 799 kr/mnd, ingen binding.
+Oppdatert 4.12.2026: **UX- og animasjonsfinpuss** (grenen `feat/ux-motion`). Alle animasjoner er gått gjennom mot 19 prinsipper (`docs/ux-revisjon.md`) og holdt innenfor faste grenser (se «Bevegelse» i `CLAUDE.md`). Menyen har fire punkter, kontaktskjemaet ender i et takk-panel, og opptak før og etter ligger i `docs/screenshots/ux-motion/`.
 Alt en ny Claude Code-økt trenger for å fortsette uten å spørre eieren, står her eller i filene det lenkes til.
 Reglene i `CLAUDE.md` gjelder alltid foran dette dokumentet.
 
@@ -52,7 +53,7 @@ node scripts/motion-check.mjs    # bevegelse: uten JS, redusert bevegelse, alt s
   - språkskanning (`norsk`).
 
   De forventer en server på port 3200 og Playwright installert globalt: `NPM_ROOT=$(npm root -g) node <skript>`.
-- **Lighthouse (mobil):** ta median av minst tre kjøringer. Én kjøring svinger ±3–4 poeng. Forsiden og `/en` ligger rundt 90 (89–93).
+- **Lighthouse (mobil):** ta median av minst tre kjøringer. Én kjøring svinger ±3–4 poeng. Forsiden og `/en` ligger rundt 92 (målt 4.12.2026: `/` 92, `/en` 92, `/priser` 96, `/demo/frisor` 93).
 
 ## 3. Grener og pull requests
 
@@ -66,12 +67,13 @@ Sist sjekket mot GitHub 29.11.2026. Etter det har ikke denne kontoen hatt tilgan
 | `rebrand/frontdor` | 77695bb | **Bare i overleverings-bundlen** (ikke på GitHub ennå). Ferdig og testet, ingen PR. Bygger på `feat/security`. Navnebyttet til «Frontdør», ny logo, ikoner, delingsbilder, SEO og dokumentasjon |
 | `chore/overlevering` | dd4bf7a | **Bare i overleverings-bundlen.** Dette dokumentet, ny topptekst i CLAUDE.md og ferdige PR-tekster. Bygger på `rebrand/frontdor` |
 | `feat/frontdor-norden` | a247252 | På GitHub, PR #9 mot `main` (ikke merget). Navnet Frontdor uten ø, svensk, dansk og finsk, språkvelger, priser per språk, den offisielle logoen, Manrope og Inter, og ærlig psykologi. Bygger på `chore/overlevering` |
-| `feat/lokal-lansering` | (denne) | PR mot `feat/frontdor-norden` (ikke merget). Lansering i Norge: «i hele Norge», bare norsk og engelsk synlig, ingen andre valutaer, eksempler merket, like priser. Se `docs/pr-tekster/lokal-lansering.md` |
+| `feat/lokal-lansering` | 16bf8dc | PR #10 mot `feat/frontdor-norden` (ikke merget). Lansering i Norge: «i hele Norge», bare norsk og engelsk synlig, ingen andre valutaer, eksempler merket, like priser. Se `docs/pr-tekster/lokal-lansering.md` |
+| `feat/ux-motion` | (denne) | PR mot `feat/lokal-lansering` (ikke merget). UX- og animasjonsfinpuss: kortere og roligere overganger, hero bare første gang, meny med fire punkter, FAQ med høydeovergang, takk-panel, 44 px trykkflater og synlig fokusring. Se `docs/pr-tekster/ux-motion.md` |
 | `feat/ai-chat` | a679370 | Merget (PR #6–#8). Kan slettes |
 | `feat/nettside`, `feat/salg-og-priser`, `feat/finpuss`, `feat/pakke-og-illustrasjoner`, `fix/sikkerhet` | – | Merget (PR #1–#5). Kan slettes |
 | `feat/ny-logo-senay-studio` | ce8dee5 | Ligger i `main` uten egen PR. Gammel logo, erstattet av Frontdor. Kan slettes |
 
-**Åpne PR-er:** PR #9 (`feat/frontdor-norden` → `main`) og PR-en for `feat/lokal-lansering` (→ `feat/frontdor-norden`). PR #1–#8 er merget.
+**Åpne PR-er:** PR #9 (`feat/frontdor-norden` → `main`), PR #10 (`feat/lokal-lansering` → `feat/frontdor-norden`) og PR-en for `feat/ux-motion` (→ `feat/lokal-lansering`). PR #1–#8 er merget.
 
 **Anbefalt merge-rekkefølge** (merge alltid først når eieren har sagt et klart ja; `main` går rett i produksjon):
 1. `feat/security` → `main` (bevegelse + sikkerhet; inneholder `feat/motion`).
@@ -79,6 +81,7 @@ Sist sjekket mot GitHub 29.11.2026. Etter det har ikke denne kontoen hatt tilgan
 3. `chore/overlevering` → `main`, eller sammen med rebranden.
 4. `feat/frontdor-norden` → `main` (inneholder alt over). Enklest er å la denne erstatte PR 2 og 3.
 5. `feat/lokal-lansering` → `feat/frontdor-norden` før punkt 4, så alt går samlet til `main`.
+6. `feat/ux-motion` → `feat/lokal-lansering` før punkt 5.
 
 ### Få grenene opp på GitHub fra den nye kontoen
 Eieren har filen `frontdor-overlevering.bundle` (begge grenene). I en økt der GitHub er koblet til riktig konto:
@@ -129,7 +132,9 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 
 ## 5. Kjente feil og svakheter
 - **picomatch** (GHSA-fc5q-39xc-vjpf, ReDoS) i eslint-verktøyene: ingen rettet versjon finnes. `npm audit --omit=dev` = 0, så det påvirker ikke nettsiden. Aldri `npm audit fix --force` uten å spørre.
-- **Lighthouse mobil** ligger på grensen, rundt 90, på `/` og `/en`. All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
+- **Lighthouse mobil** ligger like over grensen, rundt 92, på `/` og `/en`. All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
+- **FAQ-animasjonen** bruker `::details-content`, som Chromium støtter. Safari og Firefox uten støtte åpner og lukker straks, uten animasjon (ingen feil).
+- **Utenfor merkevarefargene:** Google-historien på forsiden har en blå markering (#3b82f6) og en mørk gradient på telefonrammen, og eksempelsidene har en grønn «åpent»-prikk. Ikke endret i UX-finpussen (oppgaven gjaldt bevegelse, ikke farger). Eieren bør bestemme om de skal bli navy/sølv.
 - **Forhåndsvisningssperra er bare testet lokalt** mot en etterligning av Upstash, aldri mot en ekte database.
 - **Informasjonskapselen heter nå `frontdor_preview`.** Gamle tilganger er ugyldige. Vakten er ikke slått på, så ingen merker det.
 - **I nedskalerte forhåndsvisninger** (bransjesidene, byggeren på forsiden) blir elementer som er klippet bort av rammen stående skjult. Det er ufarlig, siden de aldri sees.

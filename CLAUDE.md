@@ -61,6 +61,8 @@ Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `d
 - **Trygghet i de to første skjermene:** de fleste ser mest på toppen (NN/g). Linjen under byggeren tar bort risikoen: 0 kr for utkastet, klart innen tre virkedager, ingen binding.
 - **Nysgjerrighet som lukkes med en gang:** overskrifter som stiller et spørsmål og svarer i samme seksjon («Hvor rask er denne siden? Vi målte den.»). Aldri klikkagn.
 - **Lite overraskelsesmoment:** «Vis meg et tilfeldig eksempel» (`RandomDemoLink`).
+- **Få valg (Hick):** menyen har fire punkter (`menuKeys` i `routes.ts`: Eksempler · Tjenester · Priser · Om oss) og «Gratis utkast». Hvorfor og Prosess er seksjoner på forsiden (`#hvorfor`, `#prosess`) og lenkes fra bunnen. Den siste seksjonen før bunnen (`CtaBand`) har én knapp, og byggeren ender i én knapp: «Få dette som gratis utkast».
+- **En god slutt (peak-end):** når Formspree har tatt imot meldingen, byttes skjemaet med et takk-panel: en navy hake som tegner seg, «Takk, {fornavn}!» og tre steg (Senay tar kontakt innen 1 virkedag, gratis utkast innen 3 virkedager, du bestemmer selv om siden skal gå live). Fokus flyttes til overskriften. Uten Formspree-ID åpnes e-postprogrammet, og linjen sier ærlig at meldingen ikke er sendt før man trykker Send der.
 - **Forbudt:**
   - falsk knapphet eller hast (nedtellinger, «bare 2 plasser igjen» som ikke er sant);
   - oppdiktede anmeldelser eller tall;
@@ -107,7 +109,7 @@ Ett felles system for Frontdor-siden og alle eksempelsidene. Biblioteket er **Mo
 
 | Fil | Innhold |
 |---|---|
-| `src/lib/motion/presets.ts` | `EASE`, `DURATION` (0.2 / 0.4 / 0.6 s), `DISTANCE` (24 px PC, 12 px mobil), `STAGGER` (0.08 s), presetene `fade`, `slideUp`, `scale` |
+| `src/lib/motion/presets.ts` | `EASE`, `DURATION` (0.2 / 0.4 / 0.5 s), `DISTANCE` (24 px PC, 12 px mobil), `STAGGER` (0.08 s), presetene `fade`, `slideUp`, `scale` |
 | `src/app/globals.css` | De samme verdiene som CSS-variabler (`--motion-ease`, `--motion-fast/base/slow`, `--motion-distance`), Tailwind-klassen `ease-calm`, det skjulte utgangspunktet (`[data-motion-pending]`), sideovergangene og reglene for redusert bevegelse |
 | `src/lib/motion/engine.ts` | `reveal()` og `revealWithCss()` – motoren. Henter `motion/mini` (3 kB) først når siden er ferdig lastet |
 | `src/lib/motion/parallax.ts` | `parallax()` med `scroll` fra hovedpakken. Lastes bare med `import()` på store skjermer |
@@ -120,7 +122,7 @@ Ett felles system for Frontdor-siden og alle eksempelsidene. Biblioteket er **Mo
 ```tsx
 import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 
-// Tones inn når det scrolles til syne (standard: slideUp, 600 ms).
+// Tones inn når det scrolles til syne (standard: slideUp, 500 ms).
 <Reveal>…</Reveal>
 <Reveal preset="fade" delay={120} className="lg:col-span-7">…</Reveal>
 
@@ -138,9 +140,29 @@ import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 ```
 
 - **Toppen av siden** (det første man ser) animeres med CSS, ikke med JavaScript: `.hero-in` + `.hero-in-2/3/4`, `.word-rise` (forsiden), `.dm-rise` + `.dm-d1–d4` (eksempelsidene). De starter på opasitet 0.01, aldri 0, så nettleseren regner innholdet som synlig med en gang (LCP).
+- **Hero bare ved første visning i økta:** et lite fast skript i `<head>` (`RootShell`) setter `html[data-intro="done"]` når `sessionStorage['frontdor:intro']` finnes. Da står `.hero-in` og `.word-rise` stille. Første gang settes attributtet 700 ms etter `DOMContentLoaded`, så animasjonen (400 ms, 60 ms mellom leddene) får spille ferdig.
 - **Egen kode:** `useEffect(() => reveal(el, { preset: "scale" }), [])`. Funksjonen returnerer oppryddingen selv.
-- **Sideoverganger** er automatiske for alle lenker (React `<ViewTransition>`). Den gamle siden tones ut på 200 ms, og den nye tones inn og glir 12 px opp på 400 ms. Nettlesere uten støtte bytter side som vanlig.
-- **Små overganger** i Tailwind: `transition-… duration-200 ease-calm`. Felles knappeklasser står i `src/lib/ui.ts`.
+- **Sideoverganger** er automatiske for alle lenker (React `<ViewTransition>`). Bare opasitet: den gamle siden tones ut på 150 ms, den nye inn på 220 ms, uten forsinkelse og uten forskyvning. Nettlesere uten støtte bytter side som vanlig.
+- **Små overganger** i Tailwind: `transition-… duration-200 ease-calm`. Felles knappeklasser står i `src/lib/ui.ts`:
+  - `press`: løft ved hover og 97 % ved trykk, 200 ms. Alle knapper bruker den (eller `btnPrimary`/`btnArrow`/`btnCompact`, som har den innebygd);
+  - `pressFlat`: bare 97 % ved trykk, til knapper i scrollbokser der løftet ville bli klippet;
+  - `pressStates`: bare tilstandene, når overgangslisten må skrives selv (chatknappen);
+  - `ease` (inn) og `easeIn` (ut): det som lukkes, går raskere og med `easeIn`.
+- **Mobilmenyen** (`Header.tsx`): overlegget 200 ms, punktene 25 ms etter hverandre og ferdige innen 300 ms (`itemTiming`), lukking 150 ms samtidig med `easeIn`. Bare CSS-overganger, så den kan avbrytes midt i.
+- **Språkmenyen:** `origin-top-right`, opasitet og `scale` 0.97 → 1 på 160 ms. Esc gir fokus tilbake til knappen.
+- **FAQ** (`Faq.tsx`): vanlig `<details>`, så tastatur og skjermleser er som før. Høyden animeres i CSS med `::details-content` (grid-rader 0fr → 1fr og `content-visibility` med `allow-discrete`, 250 ms). Nettlesere uten støtte åpner og lukker straks.
+- **Løkker** (pulsen, lysstripen og illustrasjonene i eksemplene) står på pause utenfor skjermen (`data-paused` fra `DemoMotion`). Markører blinker et fast antall ganger og blir stående.
+
+### Grensene
+
+| Hva | Grense |
+|---|---|
+| Klikk, hover, menyer, faner, trekkspill | ≤ 300 ms (`--motion-fast` 200 ms er standard) |
+| Hero og store flater (Reveal, takk-panelet, byggeren) | ≤ 500 ms (`--motion-slow`) |
+| Det som brukes ofte (menyer, knapper, sidebytte) | ingen forsinkelse før det starter |
+| Løkker | ingen evige løkker utenom eksempelsidenes scener, og de står på pause utenfor skjermen |
+
+Bevisste unntak: Ken Burns i eksempelbildene (1,6 s, stemning i de oppdiktede sidene), byggeforløpet i byggeren (3 × 420 ms, en fortelling og ikke én overgang) og chatvinduet (380 ms, stor flate).
 
 ### Reglene (må holdes)
 
@@ -198,3 +220,5 @@ Målt 02.12.2026 etter den nye merkevaren (Manrope og Inter i stedet for Bodoni 
 Tilgjengelighet, beste praksis og SEO er uendret.
 
 Målt 04.12.2026 etter lanseringen i Norge (bare norsk og engelsk, ny H1, samme oppsett): `/` 93 (91, 93, 93), `/en` 93, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
+
+Målt 04.12.2026 etter UX- og animasjonsfinpussen (samme oppsett): `/` 92 (92, 92, 92), `/en` 92, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
