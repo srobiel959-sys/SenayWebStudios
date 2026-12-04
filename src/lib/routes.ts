@@ -5,8 +5,22 @@
 
 export type Lang = "no" | "en" | "sv" | "da" | "fi";
 
-/** Rekkefølgen i språkvelgeren. */
+/** Alle språkene som bygges (ruting, translatePath). Rekkefølgen i språkvelgeren. */
 export const langs: Lang[] = ["no", "en", "sv", "da", "fi"];
+
+/** Lanseringsspråkene: de eneste i språkvelgeren, sidekartet og hreflang, og de eneste Google får indeksere.
+    Svensk, dansk og finsk er bygget, men skjult (noindex, ingen lenker) til det finnes kunder der og en
+    morsmålsleser har gått gjennom teksten. Legg et språk til her når det skal vises. */
+export const publicLangs: Lang[] = ["no", "en"];
+
+export function isPublicLang(lang: Lang) {
+  return publicLangs.includes(lang);
+}
+
+/** Språkene i språkvelgeren på en side: lanseringsspråkene, og et skjult språk bare når man allerede står på det. */
+export function switcherLangs(current: Lang): Lang[] {
+  return isPublicLang(current) ? publicLangs : [...publicLangs, current];
+}
 
 type LangInfo = {
   /** <html lang>. */
@@ -90,10 +104,10 @@ export function langFromPath(pathname: string): Lang {
 /** Alle sider med språkversjoner, til sitemap og hreflang. */
 export const allPageKeys = Object.keys(paths) as PageKey[];
 
-/** hreflang → adresse for alle språkene, pluss x-default (norsk). */
+/** hreflang → adresse for lanseringsspråkene, pluss x-default (norsk). Skjulte språk er ikke med. */
 function languageMap(path: (lang: Lang) => string, prefix = "") {
   const out: Record<string, string> = {};
-  for (const l of langs) out[langInfo[l].hreflang] = `${prefix}${path(l)}`;
+  for (const l of publicLangs) out[langInfo[l].hreflang] = `${prefix}${path(l)}`;
   out["x-default"] = `${prefix}${path("no")}`;
   return out;
 }

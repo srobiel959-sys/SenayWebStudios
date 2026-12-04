@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { langInfo, langs, translatePath, type Lang } from "@/lib/routes";
+import { langInfo, switcherLangs, translatePath, type Lang } from "@/lib/routes";
 
 // Språklenkene nederst på siden: samme side på hvert språk. Virker også uten JavaScript,
 // fordi lenkene lages på serveren med adressen til siden som vises.
@@ -11,7 +11,7 @@ export function LanguageLinks({ lang, label }: { lang: Lang; label: string }) {
   const pathname = usePathname();
   return (
     <nav aria-label={label} className="-my-3 flex flex-wrap items-center gap-x-4">
-      {langs.map((l) => (
+      {switcherLangs(lang).map((l) => (
         <Link
           key={l}
           href={translatePath(pathname, l)}

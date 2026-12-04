@@ -1,5 +1,5 @@
 import { fallback, topics, type Topic } from "@/content/chat-knowledge";
-import type { Lang } from "@/lib/routes";
+import { isPublicLang, publicLangs, type Lang } from "@/lib/routes";
 
 // Finner det emnet i kunnskapsbasen som passer best til spørsmålet.
 // Ren tekstmatching i nettleseren – ingen AI og ingen nettverkskall.
@@ -90,10 +90,13 @@ const markers: Record<Lang, Set<string>> = {
   da: new Set(["hvad", "jer", "brug", "hjemmeside", "hjemmesiden", "hjemmesider", "mig", "noget", "behøver", "hvem", "ikke"]),
   fi: new Set(["mitä", "miten", "kuinka", "paljonko", "onko", "minä", "minun", "kotisivut", "kotisivujen", "maksaa", "maksavat", "tarvitsen", "voinko", "mikä", "olen", "teillä", "mitkä", "missä"]),
 };
-/** Språket i spørsmålet, med sidens språk som standard. */
+/** Språket i spørsmålet, med sidens språk som standard.
+    På norske og engelske sider gjenkjennes bare lanseringsspråkene, så assistenten aldri svarer på
+    svensk, dansk eller finsk og lenker til de skjulte sidene (se publicLangs i routes.ts). */
 export function detectLang(question: string, pageLang: Lang): Lang {
   const words = normalize(question).trim().split(" ");
-  const hits = (Object.keys(markers) as Lang[]).map((l) => [l, words.filter((w) => markers[l].has(w)).length] as const);
+  const candidates = isPublicLang(pageLang) ? publicLangs : [...publicLangs, pageLang];
+  const hits = candidates.map((l) => [l, words.filter((w) => markers[l].has(w)).length] as const);
   const best = Math.max(...hits.map(([, n]) => n));
   // Uavgjort, eller sidens språk er blant de beste: behold sidens språk.
   if (best === 0 || hits.some(([l, n]) => l === pageLang && n === best)) return pageLang;

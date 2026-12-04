@@ -8,6 +8,7 @@ import type { Lang } from "@/lib/routes";
 import { saveSketch } from "@/lib/sketch";
 import { btnArrow } from "@/lib/ui";
 import { DemoSite } from "../demo/DemoSite";
+import { PreviewBar } from "../demo/PreviewBar";
 import { ScaledPreview } from "../demo/ScaledPreview";
 import { ArrowCircle } from "../Icons";
 
@@ -50,11 +51,14 @@ export function LiveBuilder({
   lang,
   labels,
   fictionalLabel,
+  exampleBadge,
   contactPath,
 }: {
   lang: Lang;
   labels: Labels;
   fictionalLabel: string;
+  /** «Eksempel» i nettleserlinja. */
+  exampleBadge: string;
   contactPath: string;
 }) {
   const [name, setName] = useState("");
@@ -161,21 +165,16 @@ export function LiveBuilder({
           className="build-frame relative rounded-[1.75rem] border border-line bg-sand/70 p-1.5 text-left shadow-[0_50px_120px_-50px_rgba(7,24,49,0.45)]"
         >
           <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
-            <div className="flex items-center gap-3 border-b border-line px-4 py-3" aria-hidden="true">
-              <span className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
-              </span>
+            <PreviewBar badge={exampleBadge}>
               {/* Adressefeltet blinker kort hver gang navnet endres (secondary action). */}
               <span
                 key={name ? domainFor(name, lang) : "tom"}
+                aria-hidden="true"
                 className={`min-w-0 flex-1 truncate rounded-full bg-sand px-3 py-1 text-center text-xs text-ink-muted ${name ? "url-flash" : ""}`}
               >
                 {domainFor(name, lang)}
               </span>
-              <span className="w-[2.625rem]" />
-            </div>
+            </PreviewBar>
             {/* Pose til pose: hvert byggesteg gir forhåndsvisningen en egen positur (globals.css). */}
             <div className="build-stage" data-stage={building ? stage : undefined}>
               <ScaledPreview id={`${slug}-${run}`}>

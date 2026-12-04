@@ -1,19 +1,20 @@
 # Overlevering – Frontdor
 
 Skrevet 1.12.2026, da byrået (først «Senay Studio», så «Frontdør») skulle flytte til en egen Claude-konto og en egen GitHub-konto.
-Oppdatert samme dag: eieren fortsetter foreløpig i den gamle kontoen. Navnet er nå **Frontdor** (uten ø), byrået leverer i hele Norden, og siden finnes på fem språk (grenen `feat/frontdor-norden`).
+Oppdatert samme dag: eieren fortsetter foreløpig i den gamle kontoen. Navnet er nå **Frontdor** (uten ø) (grenen `feat/frontdor-norden`).
+Oppdatert 4.12.2026: **lansering i Norge** (grenen `feat/lokal-lansering`). Budskapet er «Nettsider for bedrifter i hele Norge», lanseringsspråkene er norsk og engelsk, og svensk, dansk og finsk er bygget, men skjult. Prisene er endelige: 4 599 kr når siden går live + 799 kr/mnd, ingen binding.
 Alt en ny Claude Code-økt trenger for å fortsette uten å spørre eieren, står her eller i filene det lenkes til.
 Reglene i `CLAUDE.md` gjelder alltid foran dette dokumentet.
 
 ## 1. Hva er bygget
 
-Nettsiden til Frontdor, et lite byrå som lager nettsider for bedrifter i hele Norden («Kundene dømmer deg ved døra.»).
+Nettsiden til Frontdor, et lite byrå som lager nettsider for bedrifter i hele Norge («Kundene dømmer deg ved døra.»).
 Siden selger tjenesten og viser 30 oppdiktede eksempelbedrifter som demoer.
 
 | Del | Hvor |
 |---|---|
 | Rammeverk | Next.js 16.4.6 (App Router), React 19.3.1, TypeScript, Tailwind CSS v4. Les `node_modules/next/dist/docs/` før du skriver Next-kode (se `AGENTS.md`) |
-| Fem språk | Norsk på `/`, engelsk på `/en`, svensk på `/sv`, dansk på `/da`, finsk på `/fi`. Hver har sin egen rot-layout (`src/app/(no)`, `(en)`, `(sv)` …). Samisk kommer senere. Se «Språk» i `CLAUDE.md` |
+| Språk | Lanseringsspråk: norsk på `/` og engelsk på `/en`. Svensk (`/sv`), dansk (`/da`) og finsk (`/fi`) er bygget, men skjult med `publicLangs` i `src/lib/routes.ts` (noindex, ikke i sidekart, hreflang eller språkvelger). Hvert språk har sin egen rot-layout (`src/app/(no)`, `(en)`, `(sv)` …). Se «Språk» i `CLAUDE.md` |
 | All tekst | `src/content/<språk>.ts` (samme oppbygning), `demos.<språk>.ts` og `chat.<språk>.ts`. Navn, domene, e-post, tagline og slagord: `src/content/brand.ts`. Priser per språk og felles tall: `src/content/shared.ts` |
 | Sidene | `src/views/` (skrevet én gang, brukt på alle språk). `src/app/**/page.tsx` er tynne innganger med metadata; sv, da og fi deler `src/views/LocalRoute.tsx` |
 | Eksempelsidene | `src/content/demos.ts` (30 bransjer), `src/components/demo/` (`DemoSite`, galleri), bilder i `public/demo/` |
@@ -64,18 +65,20 @@ Sist sjekket mot GitHub 29.11.2026. Etter det har ikke denne kontoen hatt tilgan
 | `feat/security` | 7bc7d1c | Ferdig og testet, ingen PR, ikke gjennomgått. Inneholder `feat/motion`: bevegelsessystemet, tettere videresending i `src/proxy.ts` og oppdaterte utviklerverktøy |
 | `rebrand/frontdor` | 77695bb | **Bare i overleverings-bundlen** (ikke på GitHub ennå). Ferdig og testet, ingen PR. Bygger på `feat/security`. Navnebyttet til «Frontdør», ny logo, ikoner, delingsbilder, SEO og dokumentasjon |
 | `chore/overlevering` | dd4bf7a | **Bare i overleverings-bundlen.** Dette dokumentet, ny topptekst i CLAUDE.md og ferdige PR-tekster. Bygger på `rebrand/frontdor` |
-| `feat/frontdor-norden` | (denne) | **Bare lokalt** (GitHub var ikke koblet til). Navnet Frontdor uten ø, «i hele Norden», svensk, dansk og finsk, språkvelger, priser per språk og nytt ordmerke. Bygger på `chore/overlevering` |
+| `feat/frontdor-norden` | a247252 | På GitHub, PR #9 mot `main` (ikke merget). Navnet Frontdor uten ø, svensk, dansk og finsk, språkvelger, priser per språk, den offisielle logoen, Manrope og Inter, og ærlig psykologi. Bygger på `chore/overlevering` |
+| `feat/lokal-lansering` | (denne) | PR mot `feat/frontdor-norden` (ikke merget). Lansering i Norge: «i hele Norge», bare norsk og engelsk synlig, ingen andre valutaer, eksempler merket, like priser. Se `docs/pr-tekster/lokal-lansering.md` |
 | `feat/ai-chat` | a679370 | Merget (PR #6–#8). Kan slettes |
 | `feat/nettside`, `feat/salg-og-priser`, `feat/finpuss`, `feat/pakke-og-illustrasjoner`, `fix/sikkerhet` | – | Merget (PR #1–#5). Kan slettes |
 | `feat/ny-logo-senay-studio` | ce8dee5 | Ligger i `main` uten egen PR. Gammel logo, erstattet av Frontdor. Kan slettes |
 
-**Åpne PR-er:** ingen. PR #1–#8 er merget.
+**Åpne PR-er:** PR #9 (`feat/frontdor-norden` → `main`) og PR-en for `feat/lokal-lansering` (→ `feat/frontdor-norden`). PR #1–#8 er merget.
 
 **Anbefalt merge-rekkefølge** (merge alltid først når eieren har sagt et klart ja; `main` går rett i produksjon):
 1. `feat/security` → `main` (bevegelse + sikkerhet; inneholder `feat/motion`).
 2. `rebrand/frontdor` → `main`, **først når frontdor.no virker**. Kanonisk adresse, sidekart og delingsbilder peker allerede dit.
 3. `chore/overlevering` → `main`, eller sammen med rebranden.
 4. `feat/frontdor-norden` → `main` (inneholder alt over). Enklest er å la denne erstatte PR 2 og 3.
+5. `feat/lokal-lansering` → `feat/frontdor-norden` før punkt 4, så alt går samlet til `main`.
 
 ### Få grenene opp på GitHub fra den nye kontoen
 Eieren har filen `frontdor-overlevering.bundle` (begge grenene). I en økt der GitHub er koblet til riktig konto:
@@ -117,10 +120,11 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
   - gratis nøkkel til Context7 og Pexels.
 
 **Eieren må bestemme (koden er klar):**
-- **Priser i SEK, DKK og EUR:** skriv dem i `priceTable` i `src/content/shared.ts`. Til da viser sv, da og fi den norske prisen, merket «NOK».
+- **Adresse og telefon** i JSON-LD (`src/lib/schema.ts`): legges inn når de er bestemt.
+- **Svensk, dansk og finsk vises igjen** når det finnes kunder der og en morsmålsleser: legg språket i `publicLangs`, skriv om teksten til det lokale budskapet og legg inn priser i SEK, DKK og EUR i `priceTable` i `src/content/shared.ts`.
 - **Slagord på engelsk, svensk, dansk og finsk:** forslagene står i `src/content/brand.ts` og vises ikke før de er godkjent.
 - **Tagline og standardtittel** på engelsk, svensk, dansk og finsk er forslag.
-- **Morsmålsleser:** svensk, dansk og finsk skal leses av en med språket som morsmål før lansering.
+- **Morsmålsleser:** svensk, dansk og finsk skal leses av en med språket som morsmål før de vises.
 - **Samisk:** strukturen er klar (se «Språk» i `CLAUDE.md`). Trenger en oversetter og `latin-ext` i fontene.
 
 ## 5. Kjente feil og svakheter

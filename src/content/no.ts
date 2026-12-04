@@ -10,7 +10,7 @@ export const no = {
   site: {
     tagline: brand.tagline.no,
     description:
-      `${brand.name} lager raske nettsider for bedrifter i hele Norden. Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding.`,
+      `${brand.name} lager raske nettsider for bedrifter ${brand.area.no}. Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding.`,
     locale: "nb_NO",
   },
 
@@ -59,7 +59,7 @@ export const no = {
   },
 
   meta: {
-    home: { title: `${brand.name} – nettsider for bedrifter i hele Norden`, description: "" },
+    home: { title: `${brand.name} – nettsider for bedrifter ${brand.area.no}`, description: "" },
     why: {
       title: "Hvorfor nettside",
       description:
@@ -85,7 +85,7 @@ export const no = {
     about: {
       title: "Om oss",
       description:
-        `${brand.name} lager raske nettsider for bedrifter i hele Norden. Du har samme kontaktperson hele veien.`,
+        `${brand.name} lager raske nettsider for bedrifter ${brand.area.no}. Du har samme kontaktperson hele veien.`,
     },
     contact: {
       title: "Kontakt",
@@ -98,8 +98,9 @@ export const no = {
   // Forside
   // -------------------------------------------------------------------------
   hero: {
-    title: "Kundene googler deg.",
-    titleAccent: "Hva finner de?",
+    // H1 er taglinen. Spørsmålet står som en mindre linje under (ikke en overskrift).
+    title: brand.tagline.no,
+    question: "Kundene googler deg. Hva finner de?",
     lead: "Skriv inn navnet på bedriften din og se hvordan nettsiden kan bli.",
     primaryCta: "Få et gratis utkast",
     secondaryCta: "Se hvordan det fungerer",
@@ -125,8 +126,8 @@ export const no = {
   industry: {
     eyebrow: "Nettside for {bransje}",
     title: "Nettside for {bransje}",
-    lead: `Vi lager nettsiden gratis. Du får et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${m.website} ved lansering og ${m.perMonth} for drift. Ingen binding.`,
-    metaDescription: `Nettside for {bransje}: gratis utkast innen ${draftDays} virkedager, ${m.website} ved lansering og ${m.perMonth}. Ingen binding, og du eier siden.`,
+    lead: `Vi lager nettsiden gratis. Du får et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding.`,
+    metaDescription: `Nettside for {bransje}: gratis utkast innen ${draftDays} virkedager, ${m.website} når den går live og ${m.perMonth}. Ingen binding, og du eier siden.`,
     primaryCta: "Få et gratis utkast",
     needsTitle: "Dette bør nettsiden din ha",
     needsLead: "Dette ser kundene etter når de finner deg på Google. Vi bygger det inn fra start.",
@@ -211,6 +212,8 @@ export const no = {
     choose: "Velg bransje",
     showing: "Viser eksempel for",
     fictional: "Eksempel, oppdiktet bedrift",
+    /** Merket i nettleserlinja over hver forhåndsvisning. */
+    badge: "Eksempel",
     allExamples: "Se alle eksempler",
     random: "Vis meg et tilfeldig eksempel",
     bannerText: `Dette er et eksempel laget av ${brand.name}. Bedriften er oppdiktet.`,
@@ -372,7 +375,7 @@ export const no = {
   // -------------------------------------------------------------------------
   pricing: {
     title: "Hva det koster",
-    lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live, og deretter ${m.hosting} i måneden for drift og vedlikehold. Ingen binding.`,
+    lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding.`,
     packagesHeading: "Pakken",
     note: "Er du ikke fornøyd, betaler du ingenting. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først.",
     faqTitle: "Spørsmål om pris",
@@ -384,7 +387,7 @@ export const no = {
       steps: [
         { price: "0", label: "for å lage nettsiden", note: "Du ser resultatet før du betaler" },
         { price: m.websiteNumber, label: "når nettsiden går live", note: "Engangsbeløp, bare hvis du er fornøyd" },
-        { price: m.hostingNumber, label: "per måned", note: `Drift og vedlikehold · under ${m.perDay} om dagen` },
+        { price: m.hostingNumber, label: "per måned", note: "Drift og vedlikehold · ingen binding" },
       ],
       guarantee: {
         title: "Du eier nettsiden",
@@ -411,10 +414,10 @@ export const no = {
     faq: [
       {
         q: "Hva koster det?",
-        a: `Det koster ${m.zero} å få laget nettsiden. Er du fornøyd og vil ha den ut live, betaler du ${m.website} én gang, og deretter ${m.hosting} i måneden for drift og vedlikehold. Ingen binding.`,
+        a: `Det koster ${m.zero} å få laget nettsiden. Er du fornøyd og vil ha den ut live, betaler du ${m.website} én gang, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding.`,
       },
       {
-        q: `Hva får jeg for ${m.hosting} i måneden?`,
+        q: `Hva får jeg for ${m.perMonth}?`,
         a: "Hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det.",
       },
       {
@@ -427,7 +430,7 @@ export const no = {
       },
       {
         q: "Kommer det noe i tillegg?",
-        a: `Nei. ${m.website} når siden går live og ${m.hosting} i måneden. Det er alt. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det.`,
+        a: `Nei. ${m.website} når siden går live og ${m.perMonth}. Det er alt. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det.`,
       },
       {
         q: "Kan jeg si opp?",
@@ -443,7 +446,7 @@ export const no = {
     title: `Om ${brand.name}`,
     sectionLabel: "Hvem vi er",
     paragraphs: [
-      `${brand.name} lager nettsider for bedrifter i hele Norden, på norsk, svensk, dansk, finsk og engelsk. En god nettside laster raskt og sier tydelig hva du tilbyr. Mer trenger den sjelden.`,
+      `${brand.name} lager nettsider for bedrifter ${brand.area.no}. En god nettside laster raskt og sier tydelig hva du tilbyr. Mer trenger den sjelden.`,
       "Når du jobber med oss, snakker du direkte med den som designer og bygger siden din. Spør du om noe, får du svar fra den som faktisk gjør jobben.",
     ],
     valuesHeading: "Slik jobber vi",

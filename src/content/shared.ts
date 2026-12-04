@@ -26,8 +26,8 @@ export const draftDays = 3;
 /** Målte Lighthouse-tall for forsiden (mobil). Mål på nytt før tallene endres – vis aldri gjettede tall. */
 export const lighthouse = {
   // Lighthouse 13.5, mobil, median av tre kjøringer mot et produksjonsbygg (VERCEL_ENV=production).
-  measured: "2026-12-02",
-  scores: { performance: 92, accessibility: 100, bestPractices: 100, seo: 100 },
+  measured: "2026-12-04",
+  scores: { performance: 93, accessibility: 100, bestPractices: 100, seo: 100 },
 };
 
 // ---------------------------------------------------------------------------- Priser

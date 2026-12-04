@@ -39,7 +39,6 @@ function RisingWords({ text, start = 0 }: { text: string; start?: number }) {
 export function HomeView({ lang }: { lang: Lang }) {
   const c = getContent(lang);
   const { hero, numbers } = c;
-  const titleWords = hero.title.split(" ").length;
 
   return (
     <>
@@ -54,15 +53,16 @@ export function HomeView({ lang }: { lang: Lang }) {
               id="hero-tittel"
               className="max-w-6xl text-balance font-display text-[2.5rem] leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.9rem]"
             >
-              <RisingWords text={hero.title} />{" "}
-              <span className="block text-ink-muted">
-                <RisingWords text={hero.titleAccent} start={titleWords + 1} />
-              </span>
+              <RisingWords text={hero.title} />
             </h1>
+            {/* Spørsmålet som skapte nysgjerrigheten står igjen, men som en mindre linje: H1 er hva vi gjør. */}
+            <p className="hero-in hero-in-2 mt-4 text-balance font-display text-2xl leading-tight tracking-tight text-ink-muted sm:mt-6 sm:text-4xl lg:text-5xl">
+              {hero.question}
+            </p>
             <p className="hero-in hero-in-3 mt-5 max-w-xl text-balance text-base leading-relaxed text-ink-muted sm:mt-8 sm:text-xl">{hero.lead}</p>
           </div>
           <div className="hero-in hero-in-4 mt-7 w-full sm:mt-10">
-            <LiveBuilder lang={lang} labels={c.builder} fictionalLabel={c.demos.fictional} contactPath={href(lang, "contact")} />
+            <LiveBuilder lang={lang} labels={c.builder} fictionalLabel={c.demos.fictional} exampleBadge={c.demos.badge} contactPath={href(lang, "contact")} />
             {/* Risikoen tas bort med en gang: det viktigste står i de to første skjermene, der det meste av oppmerksomheten er. */}
             <p className="mt-4 text-sm text-ink-muted">{hero.reassurance}</p>
           </div>

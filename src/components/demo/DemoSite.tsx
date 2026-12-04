@@ -386,8 +386,9 @@ export function DemoSite({
             <ul data-motion="stagger" className="divide-y divide-[var(--d-fg)]/10 border-y border-[var(--d-fg)]/10">
               {demo.services.map((s) => (
                 <li key={s.name} className="flex items-baseline justify-between gap-6 py-5 @3xl:py-6">
-                  <span className="text-xl @3xl:text-2xl">{s.name}</span>
-                  <span className="shrink-0 text-[var(--d-muted)]">{s.price}</span>
+                  <span className="min-w-0 text-xl @3xl:text-2xl">{s.name}</span>
+                  {/* Lange priser («from NOK 1,490/month») brytes over to linjer i stedet for å presse siden bredere på 320 px. */}
+                  <span className="max-w-[50%] shrink-0 text-right text-[var(--d-muted)]">{s.price}</span>
                 </li>
               ))}
             </ul>

@@ -34,9 +34,14 @@ export const brand = {
     da: null,
     fi: null,
   } satisfies Record<Lang, string | null> as Record<Lang, string | null>,
-  location: "Hele Norden",
-  /** Landene vi leverer til, som ISO-koder (til strukturerte data). */
-  countries: ["NO", "SE", "DK", "FI"],
+  /** Området vi leverer i: hele Norge (eieren bestemte det 04.12.2026, etter en kort runde med bare Askøy, Sotra og Bergen).
+      Skriv aldri «hele Norden» på de offentlige sidene. Svensk, dansk og finsk er skjult (se publicLangs i routes.ts)
+      og beholder sin egen tekst til de skal vises. */
+  location: "Hele Norge",
+  /** Området i løpende tekst («nettsider for bedrifter i hele Norge»). */
+  area: { no: "i hele Norge", en: "across Norway" },
+  /** Området i strukturerte data (JSON-LD areaServed). */
+  areasServed: [{ "@type": "Country", name: "Norway", identifier: "NO" }],
   /** Frontdors farger: Deep Navy (hovedfarge), Pure White (bakgrunn og kontrast) og Silver Grey (aksent). */
   colors: { navy: "#071831", white: "#FFFFFF", silver: "#A6A9B0" },
 };
