@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { brand } from "@/content/brand";
 
 // Engangslenker til forhåndsvisningene.
 //
@@ -16,7 +17,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Vakten slår seg først på når databasen er koblet til. Til da beskytter Vercel Authentication
 // forhåndsvisningene som før, så eieren ser dem bare ved å logge inn på Vercel.
 
-const COOKIE = "senay_preview";
+const COOKIE = "frontdor_preview";
 const PARAM = "access";
 const CONSUME_PATH = "/preview-access";
 const ACCESS_SECONDS = 24 * 60 * 60;
@@ -104,9 +105,28 @@ async function validPass(value: string | undefined) {
 
 const validId = (id: string) => /^[a-f0-9]{32}$/.test(id);
 
-/** Bare stier på samme nettsted, aldri «//annet-nettsted». */
+// Omvendt skråstrek og kontrolltegn (tab, linjeskift, \r …) hvor som helst i stien.
+const UNSAFE_PATH = /[\\\u0000-\u001f\u007f]/;
+
+/**
+ * Bare stier på samme nettsted. «next» kommer fra et skjema og kan være laget av hvem som helst.
+ * URL-parseren fjerner tab og linjeskift og gjør «\» om til «/», så «/\t/evil.com» eller
+ * «/\evil.com» blir til «//evil.com» – en lenke til et annet nettsted (open redirect).
+ * Derfor avvises slike tegn overalt, ikke bare i starten.
+ */
 function safePath(path: string) {
-  return path.startsWith("/") && !path.startsWith("//") && !path.startsWith("/\\") ? path : "/";
+  return path.startsWith("/") && !path.startsWith("//") && !UNSAFE_PATH.test(path) ? path : "/";
+}
+
+/** Adressen det sendes videre til. Sjekkes også etter at den er satt sammen: annet origin gir «/». */
+function sameOriginUrl(path: string, request: NextRequest) {
+  const fallback = new URL("/", request.nextUrl.origin);
+  try {
+    const url = new URL(safePath(path), request.url);
+    return url.origin === request.nextUrl.origin ? url : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 // ---------------------------------------------------------------- Sidene som vises før tilgang
@@ -154,27 +174,27 @@ function gatePage(state: GateState, status: number, form?: { id: string; next: s
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${escape(en[0])} · Senay Studio</title>
+<title>${escape(en[0])} · ${escape(brand.name)}</title>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #f4f6fa; color: #071630; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { width: 100%; max-width: 520px; background: #fff; border: 1px solid #e3e8f0; border-radius: 24px; padding: 36px 28px; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #f4f5f6; color: #071831; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { width: 100%; max-width: 520px; background: #fff; border: 1px solid #e9eaec; border-radius: 24px; padding: 36px 28px; }
   .brand { font: 22px/1 Georgia, "Times New Roman", serif; letter-spacing: .01em; margin: 0 0 28px; }
   h1 { font: 30px/1.15 Georgia, "Times New Roman", serif; margin: 0; }
-  p { margin: 12px 0 0; color: #46536b; }
-  .no { margin-top: 28px; padding-top: 22px; border-top: 1px solid #e3e8f0; }
-  .no h2 { font: 20px/1.25 Georgia, "Times New Roman", serif; margin: 0; color: #071630; }
+  p { margin: 12px 0 0; color: #4f535b; }
+  .no { margin-top: 28px; padding-top: 22px; border-top: 1px solid #e9eaec; }
+  .no h2 { font: 20px/1.25 Georgia, "Times New Roman", serif; margin: 0; color: #071831; }
   form { margin-top: 28px; }
-  button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: #071630; color: #fff; font: 600 16px/1.2 system-ui, sans-serif; padding: 14px 22px; cursor: pointer; }
-  button:hover { background: #13264a; }
-  button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+  button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: #071831; color: #fff; font: 600 16px/1.2 system-ui, sans-serif; padding: 14px 22px; cursor: pointer; }
+  button:hover { background: #1a2940; }
+  button:focus-visible { outline: 3px solid #071831; outline-offset: 3px; }
   button span { font-weight: 400; opacity: .8; }
 </style>
 </head>
 <body>
 <main>
-  <p class="brand">Senay Studio</p>
+  <p class="brand">${escape(brand.name)}</p>
   <h1>${escape(en[0])}</h1>
   <p>${escape(en[1])}</p>
   ${button}
@@ -210,8 +230,8 @@ export async function proxy(request: NextRequest) {
     if (request.method !== "POST") return NextResponse.redirect(new URL("/", request.url), 303);
     const form = await request.formData().catch(() => null);
     const id = String(form?.get(PARAM) ?? "");
-    const next = safePath(String(form?.get("next") ?? "/"));
-    if (hasAccess) return NextResponse.redirect(new URL(next, request.url), 303);
+    const next = sameOriginUrl(String(form?.get("next") ?? "/"), request);
+    if (hasAccess) return NextResponse.redirect(next, 303);
     if (!validId(id)) return gatePage("used", 410);
     if (!redisConfig()) return gatePage("setup", 503);
 
@@ -227,7 +247,7 @@ export async function proxy(request: NextRequest) {
     const expires = Math.floor(Date.now() / 1000) + ACCESS_SECONDS;
     const pass = await createPass(id, expires);
     if (!pass) return gatePage("setup", 503);
-    const response = NextResponse.redirect(new URL(next, request.url), 303);
+    const response = NextResponse.redirect(next, 303);
     response.cookies.set(COOKIE, pass, {
       httpOnly: true,
       secure: url.protocol === "https:",

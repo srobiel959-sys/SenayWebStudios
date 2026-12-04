@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/content";
 import { site } from "@/content/shared";
+import { readSketch } from "@/lib/sketch";
 import { btnArrow } from "@/lib/ui";
 import { ArrowCircle, CheckIcon } from "./Icons";
 
@@ -38,8 +39,10 @@ export function ContactForm({ labels, prefillMessage }: { labels: Content["conta
   // Kommer kunden fra «Din nettside, live» på forsiden, fylles bedrift og melding ut.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const company = (params.get("bedrift") ?? "").trim().slice(0, maxLength.bedrift);
-    const industry = (params.get("bransje") ?? "").trim().slice(0, 60);
+    // Uten adresseparametre: skissen fra forsiden, hvis den finnes (lagret bare i nettleseren).
+    const sketch = readSketch();
+    const company = (params.get("bedrift") ?? sketch?.name ?? "").trim().slice(0, maxLength.bedrift);
+    const industry = (params.get("bransje") ?? sketch?.industry ?? "").trim().slice(0, 60);
     const form = formRef.current;
     if (!form) return;
     const companyField = form.elements.namedItem("bedrift");

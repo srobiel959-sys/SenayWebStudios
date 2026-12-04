@@ -177,7 +177,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           inert={tucked || undefined}
-          className={`fixed bottom-4 right-4 z-50 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-navy font-medium text-cream shadow-[0_12px_30px_-12px_rgba(7,22,48,0.6)] ring-1 ring-white/20 transition-[background-color,transform,opacity] duration-300 hover:-translate-y-0.5 hover:bg-navy-soft motion-reduce:hover:translate-y-0 sm:bottom-6 sm:right-6 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 ${
+          className={`fixed bottom-4 right-4 z-50 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-navy font-medium text-cream shadow-[0_12px_30px_-12px_rgba(7,24,49,0.6)] ring-1 ring-white/20 transition-[background-color,transform,opacity] duration-300 hover:-translate-y-0.5 hover:bg-navy-soft motion-reduce:hover:translate-y-0 sm:bottom-6 sm:right-6 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 ${
             tucked ? "max-sm:translate-y-20 max-sm:opacity-0" : ""
           }`}
         >
@@ -196,7 +196,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
           onKeyDown={(event) => {
             if (event.key === "Escape") close();
           }}
-          className="chat-open fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-line bg-white shadow-[0_30px_80px_-20px_rgba(7,22,48,0.4)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[min(640px,calc(100dvh-3rem))] sm:w-[400px] sm:rounded-3xl"
+          className="chat-open fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-line bg-white shadow-[0_30px_80px_-20px_rgba(7,24,49,0.4)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:rounded-3xl"
         >
           <div className="relative flex items-start justify-between gap-4 overflow-hidden bg-navy px-5 py-4 text-cream">
             <div className="relative">

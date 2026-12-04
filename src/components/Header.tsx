@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content";
-import { href, navKeys, translatePath, type Lang } from "@/lib/routes";
-import { ease, spring } from "@/lib/ui";
+import { href, langInfo, langs, navKeys, translatePath, type Lang } from "@/lib/routes";
+import { ease } from "@/lib/ui";
 import { Logo } from "./Logo";
 
 // Flytende «glasspille»-meny. På mobil åpnes en meny over hele skjermen der
@@ -19,8 +19,8 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const other: Lang = lang === "no" ? "en" : "no";
-  const switchHref = translatePath(pathname, other);
+  const [langOpen, setLangOpen] = useState(false);
+  const langBox = useRef<HTMLDivElement>(null);
   const items = navKeys.map((key) => ({ key, href: href(lang, key), label: nav[key] }));
   const mobileItems = [...items, { key: "contact", href: href(lang, "contact"), label: nav.contact }];
 
@@ -40,11 +40,28 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
     };
   }, [open]);
 
+  // Språkvelgeren lukkes med Esc og ved klikk utenfor.
+  useEffect(() => {
+    if (!langOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLangOpen(false);
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!langBox.current?.contains(event.target as Node)) setLangOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [langOpen]);
+
   return (
     <header className={`sticky top-0 px-3 pt-3 sm:px-5 sm:pt-4 ${open ? "z-[60]" : "z-40"}`}>
-      <div className="relative z-10 mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-white/80 pl-5 pr-2 sm:gap-6 shadow-[0_12px_40px_-20px_rgba(7,22,48,0.35)] backdrop-blur-xl sm:h-16 sm:pl-7">
+      <div className="relative z-10 mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-white/80 pl-5 pr-2 sm:gap-6 shadow-[0_12px_40px_-20px_rgba(7,24,49,0.35)] backdrop-blur-xl sm:h-16 sm:pl-7">
         <Link href={href(lang, "home")} aria-label={ui.homeLabel} onClick={close} className="inline-flex min-h-11 shrink-0 items-center">
-          <Logo alt="" preload className="h-6 w-auto shrink-0 sm:h-7" />
+          <Logo variant="compact" alt="" preload className="h-8 w-auto shrink-0 sm:h-10" />
         </Link>
 
         <nav aria-label={ui.mainMenu} className="hidden xl:block">
@@ -69,20 +86,54 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href={switchHref}
-            hrefLang={other === "no" ? "nb" : "en"}
-            className="relative inline-flex h-9 items-center rounded-full border border-line px-3 text-xs font-medium uppercase tracking-wider text-ink-muted transition-colors duration-150 after:absolute after:-inset-1 after:content-[''] hover:border-navy/30 hover:text-navy"
-          >
-            {other === "no" ? "NO" : "EN"}
-            <span className="sr-only">
-              {" "}
-              – {ui.switchLanguageLabel}
-            </span>
-          </Link>
+          {/* Språkvelgeren: samme side på et annet språk. På mobil ligger språkene i menyen i stedet,
+              så knappen og menyknappen får plass. Uten JavaScript finnes de samme lenkene nederst på siden. */}
+          <div ref={langBox} className="relative hidden sm:block">
+            <button
+              type="button"
+              aria-expanded={langOpen}
+              aria-controls="sprakvalg"
+              onClick={() => setLangOpen((v) => !v)}
+              className="relative inline-flex h-9 items-center gap-1 rounded-full border border-line pl-3 pr-2 text-xs font-medium uppercase tracking-wider text-ink-muted transition-colors duration-200 ease-calm after:absolute after:-inset-1 after:content-[''] hover:border-navy/30 hover:text-navy"
+            >
+              {langInfo[lang].short}
+              <span className="sr-only"> – {ui.chooseLanguage}</span>
+              <svg viewBox="0 0 12 12" aria-hidden="true" className={`h-3 w-3 transition-transform duration-200 ease-calm motion-reduce:transition-none ${langOpen ? "rotate-180" : ""}`}>
+                <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <ul
+              id="sprakvalg"
+              aria-label={ui.chooseLanguage}
+              inert={!langOpen}
+              className={`absolute right-0 top-full mt-2 min-w-40 overflow-hidden rounded-2xl border border-line bg-white py-1.5 shadow-[0_18px_50px_-20px_rgba(7,24,49,0.35)] transition-opacity duration-200 ease-calm motion-reduce:transition-none ${
+                langOpen ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              {langs.map((l) => (
+                <li key={l}>
+                  <Link
+                    href={translatePath(pathname, l)}
+                    hrefLang={langInfo[l].hreflang}
+                    lang={langInfo[l].html}
+                    aria-current={l === lang ? "true" : undefined}
+                    onClick={() => setLangOpen(false)}
+                    className={`flex min-h-11 items-center justify-between gap-4 px-4 text-sm transition-colors duration-200 ease-calm hover:bg-navy/[0.04] ${
+                      l === lang ? "font-medium text-navy" : "text-ink-muted hover:text-navy"
+                    }`}
+                  >
+                    {langInfo[l].label}
+                    <span aria-hidden="true" className="text-xs uppercase tracking-wider text-ink-muted">
+                      {langInfo[l].short}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <Link
             href={href(lang, "contact")}
-            className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-navy px-4 text-sm font-medium text-cream transition-[background-color,scale] duration-200 ${spring} hover:bg-navy-soft active:scale-[0.96] max-[389px]:hidden sm:px-5`}
+            className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-navy px-4 text-sm font-medium text-cream transition-[background-color,scale] duration-200 ${ease} hover:bg-navy-soft active:scale-[0.97] max-[389px]:hidden sm:px-5`}
           >
             <span className="sm:hidden">{ui.requestQuoteShort}</span>
             <span className="hidden sm:inline">{ui.requestQuote}</span>
@@ -141,6 +192,28 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
               </li>
             );
           })}
+        </ul>
+        <ul
+          aria-label={ui.chooseLanguage}
+          className={`mx-auto mt-8 flex max-w-xl flex-wrap gap-2 transition-opacity duration-700 motion-reduce:transition-none ${ease} ${open ? "opacity-100" : "opacity-0"}`}
+          style={{ transitionDelay: open ? `${80 + mobileItems.length * 45}ms` : "0ms" }}
+        >
+          {langs.map((l) => (
+            <li key={l}>
+              <Link
+                href={translatePath(pathname, l)}
+                hrefLang={langInfo[l].hreflang}
+                lang={langInfo[l].html}
+                aria-current={l === lang ? "true" : undefined}
+                onClick={close}
+                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm ${
+                  l === lang ? "border-navy bg-navy text-cream" : "border-line text-ink-muted"
+                }`}
+              >
+                {langInfo[l].label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>

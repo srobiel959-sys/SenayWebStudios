@@ -1,18 +1,22 @@
 // Eksempelnettsider for demo-galleriet. ALLE bedriftene er oppdiktet.
-// Denne filen har det norske innholdet. Den engelske teksten ligger i demos.en.ts,
-// og localizeDemo() slår dem sammen når siden vises på engelsk.
+// Denne filen har det norske innholdet. Teksten på de andre språkene ligger i demos.<språk>.ts,
+// og localizeDemo() slår dem sammen når siden vises på det språket.
 
+import type { Lang } from "@/lib/routes";
+import { demoDa } from "./demos.da";
 import { demoEn } from "./demos.en";
+import { demoFi } from "./demos.fi";
+import { demoSv } from "./demos.sv";
 
 export type DemoGroup = "beauty" | "health" | "food" | "trades" | "services" | "retail";
 
-export const demoGroups: { key: DemoGroup; no: string; en: string }[] = [
-  { key: "beauty", no: "Skjønnhet", en: "Beauty" },
-  { key: "health", no: "Helse og trening", en: "Health and fitness" },
-  { key: "food", no: "Mat og drikke", en: "Food and drink" },
-  { key: "trades", no: "Håndverk", en: "Trades" },
-  { key: "services", no: "Tjenester", en: "Services" },
-  { key: "retail", no: "Butikk", en: "Retail" },
+export const demoGroups: ({ key: DemoGroup } & Record<Lang, string>)[] = [
+  { key: "beauty", no: "Skjønnhet", en: "Beauty", sv: "Skönhet", da: "Skønhed", fi: "Kauneus" },
+  { key: "health", no: "Helse og trening", en: "Health and fitness", sv: "Hälsa och träning", da: "Sundhed og træning", fi: "Terveys ja liikunta" },
+  { key: "food", no: "Mat og drikke", en: "Food and drink", sv: "Mat och dryck", da: "Mad og drikke", fi: "Ruoka ja juoma" },
+  { key: "trades", no: "Håndverk", en: "Trades", sv: "Hantverk", da: "Håndværk", fi: "Rakentaminen ja korjaus" },
+  { key: "services", no: "Tjenester", en: "Services", sv: "Tjänster", da: "Service og rådgivning", fi: "Palvelut" },
+  { key: "retail", no: "Butikk", en: "Retail", sv: "Butik", da: "Butik", fi: "Kaupat" },
 ];
 
 export type DemoTheme = {
@@ -28,7 +32,8 @@ export type DemoTheme = {
 export type Demo = {
   slug: string;
   group: DemoGroup;
-  label: { no: string; en: string };
+  /** Bransjen på hvert språk («Frisør», «Hair salon» …). */
+  label: Record<Lang, string>;
   name: string;
   tagline: string;
   title: string;
@@ -81,7 +86,7 @@ export const demos: Demo[] = [
   {
     slug: "frisor",
     group: "beauty",
-    label: { no: "Frisør", en: "Hair salon" },
+    label: { no: "Frisør", en: "Hair salon", sv: "Frisör", da: "Frisør", fi: "Kampaamo" },
     name: "Salong Lykke",
     tagline: "Frisør i sentrum",
     title: "Klipp og farge hos frisører som tar seg tid.",
@@ -102,7 +107,7 @@ export const demos: Demo[] = [
   {
     slug: "barber",
     group: "beauty",
-    label: { no: "Barbershop", en: "Barbershop" },
+    label: { no: "Barbershop", en: "Barbershop", sv: "Barberare", da: "Barber", fi: "Parturi" },
     name: "Nord Barbers",
     tagline: "Barbershop",
     title: "Herreklipp og skjegg, uten hastverk.",
@@ -123,7 +128,7 @@ export const demos: Demo[] = [
   {
     slug: "neglsalong",
     group: "beauty",
-    label: { no: "Neglsalong", en: "Nail salon" },
+    label: { no: "Neglsalong", en: "Nail salon", sv: "Nagelsalong", da: "Neglesalon", fi: "Kynsistudio" },
     name: "Studio Pastell",
     tagline: "Negler og vipper",
     title: "Negler som holder i ukevis.",
@@ -144,7 +149,7 @@ export const demos: Demo[] = [
   {
     slug: "hudpleie",
     group: "beauty",
-    label: { no: "Hudpleie", en: "Skincare clinic" },
+    label: { no: "Hudpleie", en: "Skincare clinic", sv: "Hudvård", da: "Hudpleje", fi: "Ihonhoito" },
     name: "Hudklinikken Aura",
     tagline: "Hudpleie og ansiktsbehandlinger",
     title: "Behandlinger tilpasset huden din.",
@@ -165,7 +170,7 @@ export const demos: Demo[] = [
   {
     slug: "massasje",
     group: "beauty",
-    label: { no: "Massasje", en: "Massage" },
+    label: { no: "Massasje", en: "Massage", sv: "Massage", da: "Massage", fi: "Hieronta" },
     name: "Ro Massasje",
     tagline: "Massasje og velvære",
     title: "En time for deg selv.",
@@ -188,7 +193,7 @@ export const demos: Demo[] = [
   {
     slug: "tannlege",
     group: "health",
-    label: { no: "Tannlege", en: "Dentist" },
+    label: { no: "Tannlege", en: "Dentist", sv: "Tandläkare", da: "Tandlæge", fi: "Hammaslääkäri" },
     name: "Smil Tannklinikk",
     tagline: "Tannlege og tannpleie",
     title: "Tannlege for deg som gruer deg litt.",
@@ -209,7 +214,7 @@ export const demos: Demo[] = [
   {
     slug: "fysioterapeut",
     group: "health",
-    label: { no: "Fysioterapeut", en: "Physiotherapist" },
+    label: { no: "Fysioterapeut", en: "Physiotherapist", sv: "Fysioterapeut", da: "Fysioterapeut", fi: "Fysioterapeutti" },
     name: "Bevegelse Fysio",
     tagline: "Fysioterapi og rehabilitering",
     title: "Tilbake til det du liker å gjøre.",
@@ -230,7 +235,7 @@ export const demos: Demo[] = [
   {
     slug: "veterinaer",
     group: "health",
-    label: { no: "Veterinær", en: "Vet" },
+    label: { no: "Veterinær", en: "Vet", sv: "Veterinär", da: "Dyrlæge", fi: "Eläinlääkäri" },
     name: "Poter Dyreklinikk",
     tagline: "Veterinær for hund og katt",
     title: "Vi tar oss tid til dyret ditt.",
@@ -251,7 +256,7 @@ export const demos: Demo[] = [
   {
     slug: "treningssenter",
     group: "health",
-    label: { no: "Treningssenter / PT", en: "Gym / PT" },
+    label: { no: "Treningssenter / PT", en: "Gym / PT", sv: "Gym / PT", da: "Fitnesscenter / PT", fi: "Kuntosali / PT" },
     name: "Kraft Studio",
     tagline: "Trening og personlig trener",
     title: "Bli sterkere, uke for uke.",
@@ -272,7 +277,7 @@ export const demos: Demo[] = [
   {
     slug: "yoga",
     group: "health",
-    label: { no: "Yoga", en: "Yoga studio" },
+    label: { no: "Yoga", en: "Yoga studio", sv: "Yoga", da: "Yoga", fi: "Jooga" },
     name: "Pust Yoga",
     tagline: "Yoga og meditasjon",
     title: "Rolige timer i et lyst studio.",
@@ -295,7 +300,7 @@ export const demos: Demo[] = [
   {
     slug: "kafe",
     group: "food",
-    label: { no: "Kafé", en: "Café" },
+    label: { no: "Kafé", en: "Café", sv: "Kafé", da: "Café", fi: "Kahvila" },
     name: "Kaffebrenneriet Hav",
     tagline: "Kaffebar og bakst",
     title: "Kaffe vi brenner selv, og bakst rett fra ovnen.",
@@ -316,7 +321,7 @@ export const demos: Demo[] = [
   {
     slug: "restaurant",
     group: "food",
-    label: { no: "Restaurant", en: "Restaurant" },
+    label: { no: "Restaurant", en: "Restaurant", sv: "Restaurang", da: "Restaurant", fi: "Ravintola" },
     name: "Brygga Bistro",
     tagline: "Bistro ved sjøen",
     title: "Fisk og skalldyr fra brygga, på menyen samme dag.",
@@ -337,7 +342,7 @@ export const demos: Demo[] = [
   {
     slug: "bakeri",
     group: "food",
-    label: { no: "Bakeri", en: "Bakery" },
+    label: { no: "Bakeri", en: "Bakery", sv: "Bageri", da: "Bageri", fi: "Leipomo" },
     name: "Morgenbrød Bakeri",
     tagline: "Håndverksbakeri",
     title: "Brødet er varmt når du kommer.",
@@ -358,7 +363,7 @@ export const demos: Demo[] = [
   {
     slug: "pizzeria",
     group: "food",
-    label: { no: "Pizzeria", en: "Pizzeria" },
+    label: { no: "Pizzeria", en: "Pizzeria", sv: "Pizzeria", da: "Pizzeria", fi: "Pizzeria" },
     name: "Forno Pizzeria",
     tagline: "Steinovnsbakt pizza",
     title: "Napolitansk pizza, rett fra steinovnen.",
@@ -379,7 +384,7 @@ export const demos: Demo[] = [
   {
     slug: "catering",
     group: "food",
-    label: { no: "Catering", en: "Catering" },
+    label: { no: "Catering", en: "Catering", sv: "Catering", da: "Catering", fi: "Pitopalvelu" },
     name: "Fest og Fat Catering",
     tagline: "Catering for firma og selskap",
     title: "Vi lager maten, så du kan være vert.",
@@ -402,7 +407,7 @@ export const demos: Demo[] = [
   {
     slug: "elektriker",
     group: "trades",
-    label: { no: "Elektriker", en: "Electrician" },
+    label: { no: "Elektriker", en: "Electrician", sv: "Elektriker", da: "Elektriker", fi: "Sähköasentaja" },
     name: "Lynrask Elektro",
     tagline: "Autorisert elektriker",
     title: "Elektriker som møter opp til avtalt tid.",
@@ -423,7 +428,7 @@ export const demos: Demo[] = [
   {
     slug: "rorlegger",
     group: "trades",
-    label: { no: "Rørlegger", en: "Plumber" },
+    label: { no: "Rørlegger", en: "Plumber", sv: "Rörmokare", da: "VVS-installatør", fi: "Putkiasentaja" },
     name: "Rørteknikk Vest",
     tagline: "Rørlegger",
     title: "Lekkasje? Vi er på vei.",
@@ -444,7 +449,7 @@ export const demos: Demo[] = [
   {
     slug: "tomrer",
     group: "trades",
-    label: { no: "Tømrer / snekker", en: "Carpenter / joiner" },
+    label: { no: "Tømrer / snekker", en: "Carpenter / joiner", sv: "Snickare", da: "Tømrer / snedker", fi: "Kirvesmies / puuseppä" },
     name: "Laftet Bygg",
     tagline: "Tømrer og snekker",
     title: "Tilbygg, terrasse og kjøkken, bygget av egne fagfolk.",
@@ -465,7 +470,7 @@ export const demos: Demo[] = [
   {
     slug: "maler",
     group: "trades",
-    label: { no: "Maler", en: "Painter" },
+    label: { no: "Maler", en: "Painter", sv: "Målare", da: "Maler", fi: "Maalari" },
     name: "Fargerik Maling",
     tagline: "Malermester",
     title: "Ferdig malt, uten flekker.",
@@ -486,7 +491,7 @@ export const demos: Demo[] = [
   {
     slug: "taktekker",
     group: "trades",
-    label: { no: "Taktekker", en: "Roofer" },
+    label: { no: "Taktekker", en: "Roofer", sv: "Takläggare", da: "Tagdækker", fi: "Kattoasentaja" },
     name: "Tett Tak",
     tagline: "Taktekking og takrenner",
     title: "Et tak du slipper å tenke på.",
@@ -507,7 +512,7 @@ export const demos: Demo[] = [
   {
     slug: "anleggsgartner",
     group: "trades",
-    label: { no: "Anleggsgartner", en: "Landscape gardener" },
+    label: { no: "Anleggsgartner", en: "Landscape gardener", sv: "Trädgårdsanläggare", da: "Anlægsgartner", fi: "Viherrakentaja" },
     name: "Grønn Hage",
     tagline: "Anleggsgartner",
     title: "Vi bygger hagen fra grunnen av.",
@@ -528,7 +533,7 @@ export const demos: Demo[] = [
   {
     slug: "murer",
     group: "trades",
-    label: { no: "Murer", en: "Bricklayer / tiler" },
+    label: { no: "Murer", en: "Bricklayer / tiler", sv: "Murare / plattsättare", da: "Murer / flisemontør", fi: "Muurari / laatoittaja" },
     name: "Mur og Flis",
     tagline: "Murer og flislegger",
     title: "Flislegging og mur med rette fuger.",
@@ -551,7 +556,7 @@ export const demos: Demo[] = [
   {
     slug: "regnskap",
     group: "services",
-    label: { no: "Regnskapsfører", en: "Accountant" },
+    label: { no: "Regnskapsfører", en: "Accountant", sv: "Redovisningsbyrå", da: "Bogholder", fi: "Tilitoimisto" },
     name: "Balanse Regnskap",
     tagline: "Autorisert regnskapsfører",
     title: "Vi tar regnskapet, så du kan drive bedriften.",
@@ -572,7 +577,7 @@ export const demos: Demo[] = [
   {
     slug: "advokat",
     group: "services",
-    label: { no: "Advokat", en: "Lawyer" },
+    label: { no: "Advokat", en: "Lawyer", sv: "Advokat", da: "Advokat", fi: "Asianajaja" },
     name: "Holm og Dahl Advokater",
     tagline: "Advokatfirma",
     title: "Juridisk hjelp du forstår.",
@@ -593,7 +598,7 @@ export const demos: Demo[] = [
   {
     slug: "fotograf",
     group: "services",
-    label: { no: "Fotograf", en: "Photographer" },
+    label: { no: "Fotograf", en: "Photographer", sv: "Fotograf", da: "Fotograf", fi: "Valokuvaaja" },
     name: "Lys Fotostudio",
     tagline: "Fotograf",
     title: "Portretter, bryllup og bedriftsbilder.",
@@ -614,7 +619,7 @@ export const demos: Demo[] = [
   {
     slug: "renhold",
     group: "services",
-    label: { no: "Renhold", en: "Cleaning" },
+    label: { no: "Renhold", en: "Cleaning", sv: "Städning", da: "Rengøring", fi: "Siivous" },
     name: "Skinn Renhold",
     tagline: "Renhold for hjem og bedrift",
     title: "Kom hjem til et rent hus.",
@@ -635,7 +640,7 @@ export const demos: Demo[] = [
   {
     slug: "bilverksted",
     group: "services",
-    label: { no: "Bilverksted", en: "Garage" },
+    label: { no: "Bilverksted", en: "Garage", sv: "Bilverkstad", da: "Autoværksted", fi: "Autokorjaamo" },
     name: "Motorgarasjen",
     tagline: "Bilverksted og EU-kontroll",
     title: "Verksted for alle bilmerker, også elbil.",
@@ -656,7 +661,7 @@ export const demos: Demo[] = [
   {
     slug: "trafikkskole",
     group: "services",
-    label: { no: "Trafikkskole", en: "Driving school" },
+    label: { no: "Trafikkskole", en: "Driving school", sv: "Trafikskola", da: "Køreskole", fi: "Autokoulu" },
     name: "Grønt Lys Trafikkskole",
     tagline: "Trafikkskole",
     title: "Førerkortet, uten stress.",
@@ -679,7 +684,7 @@ export const demos: Demo[] = [
   {
     slug: "blomsterbutikk",
     group: "retail",
-    label: { no: "Blomsterbutikk", en: "Florist" },
+    label: { no: "Blomsterbutikk", en: "Florist", sv: "Blomsterbutik", da: "Blomsterbutik", fi: "Kukkakauppa" },
     name: "Blomsterhagen",
     tagline: "Blomsterbutikk",
     title: "Buketter bundet for hånd, levert samme dag.",
@@ -700,7 +705,7 @@ export const demos: Demo[] = [
   {
     slug: "klesbutikk",
     group: "retail",
-    label: { no: "Klesbutikk", en: "Clothing shop" },
+    label: { no: "Klesbutikk", en: "Clothing shop", sv: "Klädbutik", da: "Tøjbutik", fi: "Vaateliike" },
     name: "Atelier Nord",
     tagline: "Klær og tilbehør",
     title: "Klær du bruker i mange år.",
@@ -723,23 +728,30 @@ export const demos: Demo[] = [
 /** Teksten som oversettes: alt en besøkende leser på eksempelsiden. */
 export type DemoText = Pick<Demo, "name" | "tagline" | "title" | "text" | "cta" | "services" | "about" | "hours">;
 
-type DemoLang = "no" | "en";
+/** Oversatt tekst per språk (norsk er grunnteksten i denne filen). */
+const translations: Record<Exclude<Lang, "no">, Record<string, DemoText & { plural: string }>> = {
+  en: demoEn,
+  sv: demoSv,
+  da: demoDa,
+  fi: demoFi,
+};
 
-/** Eksemplet på valgt språk. Norsk er grunnteksten, engelsk hentes fra demos.en.ts. */
-export function localizeDemo(demo: Demo, lang: DemoLang): Demo {
-  const text = lang === "en" ? demoEn[demo.slug] : undefined;
+/** Eksemplet på valgt språk. Norsk er grunnteksten, de andre språkene hentes fra demos.<språk>.ts. */
+export function localizeDemo(demo: Demo, lang: Lang): Demo {
+  const text = lang === "no" ? undefined : translations[lang][demo.slug];
   if (!text) return demo;
   return { ...demo, name: text.name, tagline: text.tagline, title: text.title, text: text.text, cta: text.cta, services: text.services, about: text.about, hours: text.hours };
 }
 
-export function getDemo(slug: string, lang: DemoLang = "no") {
+export function getDemo(slug: string, lang: Lang = "no") {
   const demo = demos.find((d) => d.slug === slug);
   return demo ? localizeDemo(demo, lang) : undefined;
 }
 
-/** Bransjen slik den står inne i en setning: «Nettside for frisør» / «Websites for hair salons». */
-export function industryPhrase(demo: Demo, lang: DemoLang) {
-  if (lang === "en") return demoEn[demo.slug]?.plural ?? demo.label.en.toLowerCase();
+/** Bransjen slik den står inne i en setning: «Nettside for frisør» / «Websites for hair salons» /
+    «Kotisivut kampaamoille». */
+export function industryPhrase(demo: Demo, lang: Lang) {
   // «Frisør» → «frisør», men «Treningssenter / PT» beholder «PT».
-  return demo.label.no.charAt(0).toLowerCase() + demo.label.no.slice(1);
+  if (lang === "no") return demo.label.no.charAt(0).toLowerCase() + demo.label.no.slice(1);
+  return translations[lang][demo.slug]?.plural ?? demo.label[lang].toLowerCase();
 }

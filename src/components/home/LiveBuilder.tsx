@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/content";
 import { demoGroups, demos, industryPhrase, localizeDemo } from "@/content/demos";
 import type { Lang } from "@/lib/routes";
+import { saveSketch } from "@/lib/sketch";
 import { btnArrow } from "@/lib/ui";
 import { DemoSite } from "../demo/DemoSite";
 import { ScaledPreview } from "../demo/ScaledPreview";
@@ -18,6 +19,15 @@ const MAX_NAME = 40;
 /** Tid per byggesteg. */
 const STEP_MS = 420;
 
+/** Toppdomene og «din bedrift» i adressefeltet, per språk. */
+const address: Record<Lang, { tld: string; fallback: string }> = {
+  no: { tld: "no", fallback: "dinbedrift" },
+  en: { tld: "no", fallback: "yourbusiness" },
+  sv: { tld: "se", fallback: "dittforetag" },
+  da: { tld: "dk", fallback: "ditfirma" },
+  fi: { tld: "fi", fallback: "yrityksesi" },
+};
+
 /** «Bjørn Rør AS» → «bjornror.no»: brukes i adressefeltet i forhåndsvisningen. */
 export function domainFor(name: string, lang: Lang = "no") {
   const base = name
@@ -27,10 +37,11 @@ export function domainFor(name: string, lang: Lang = "no") {
     .replace(/å/g, "a")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/\b(as|asa|ans|da|enk)\b/g, "")
+    // Selskapsformer: norske (AS, ENK …), svenske (AB, HB), danske (ApS, A/S, IVS) og finske (Oy, Tmi, Ky).
+    .replace(/\b(as|asa|ans|da|enk|ab|hb|kb|aps|ivs|oy|oyj|tmi|ky|ay)\b/g, "")
     .replace(/[^a-z0-9]/g, "")
     .slice(0, 30);
-  return `${base || (lang === "en" ? "yourbusiness" : "dinbedrift")}.no`;
+  return `${base || address[lang].fallback}.${address[lang].tld}`;
 }
 
 type Labels = Content["builder"];
@@ -79,6 +90,8 @@ export function LiveBuilder({
   function build(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     timers.current.forEach(clearTimeout);
+    // Huskes i nettleseren, så navnet kan vises igjen lenger ned og i kontaktskjemaet (src/lib/sketch.ts).
+    saveSketch({ name, industry: industryPhrase(chosen, lang), lang });
     setRun((r) => r + 1);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -95,7 +108,7 @@ export function LiveBuilder({
     <div className="w-full">
       <form
         onSubmit={build}
-        className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-[1.75rem] border border-line bg-white p-2 text-left shadow-[0_24px_60px_-30px_rgba(7,22,48,0.35)] sm:flex-row sm:items-center sm:rounded-full"
+        className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-[1.75rem] border border-line bg-white p-2 text-left shadow-[0_24px_60px_-30px_rgba(7,24,49,0.35)] sm:flex-row sm:items-center sm:rounded-full"
       >
         <label htmlFor={`${ids}-navn`} className="px-5 pt-2 text-xs font-medium text-ink-muted sm:sr-only">
           {labels.nameLabel}
@@ -145,7 +158,7 @@ export function LiveBuilder({
         </p>
         <div
           data-active={active ? "" : undefined}
-          className="build-frame relative rounded-[1.75rem] border border-line bg-sand/70 p-1.5 text-left shadow-[0_50px_120px_-50px_rgba(7,22,48,0.45)]"
+          className="build-frame relative rounded-[1.75rem] border border-line bg-sand/70 p-1.5 text-left shadow-[0_50px_120px_-50px_rgba(7,24,49,0.45)]"
         >
           <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
             <div className="flex items-center gap-3 border-b border-line px-4 py-3" aria-hidden="true">
@@ -190,7 +203,7 @@ export function LiveBuilder({
                 </ol>
               ) : (
                 <div
-                  className="build-done flex flex-col items-center gap-4 rounded-[1.5rem] border border-line bg-white/95 p-5 text-center shadow-[0_24px_60px_-24px_rgba(7,22,48,0.45)] backdrop-blur sm:flex-row sm:justify-between sm:text-left"
+                  className="build-done flex flex-col items-center gap-4 rounded-[1.5rem] border border-line bg-white/95 p-5 text-center shadow-[0_24px_60px_-24px_rgba(7,24,49,0.45)] backdrop-blur sm:flex-row sm:justify-between sm:text-left"
                 >
                   <p className="text-balance">
                     <span className="font-medium">{labels.doneTitle}</span>{" "}

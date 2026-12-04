@@ -81,17 +81,24 @@ function score(topic: Topic, text: string, words: string[]) {
   return total;
 }
 
-const englishWords = new Set(["what", "how", "the", "do", "does", "is", "are", "my", "you", "your", "can", "website", "need", "cost", "much", "who", "why", "and", "get", "an", "it"]);
-const norwegianWords = new Set(["hva", "hvordan", "er", "jeg", "du", "dere", "det", "kan", "trenger", "koster", "nettside", "nettsiden", "hvem", "hvorfor", "og", "på", "en", "et", "med", "har", "meg"]);
-
+// Ord som nesten bare finnes på ett av språkene. Ord som er like på norsk, svensk og dansk
+// («jeg», «er», «og») er utelatt, så sidens språk vinner når spørsmålet kunne vært begge.
+const markers: Record<Lang, Set<string>> = {
+  en: new Set(["what", "how", "the", "do", "does", "is", "are", "my", "you", "your", "can", "website", "need", "cost", "much", "who", "why", "and", "get", "an", "it"]),
+  no: new Set(["hva", "trenger", "meg", "dere", "nettside", "nettsiden", "nettsider", "hvem", "noe", "ikke"]),
+  sv: new Set(["vad", "hur", "jag", "är", "behöver", "hemsida", "hemsidan", "hemsidor", "varför", "vem", "inte", "och", "ni", "kostar", "mig", "något"]),
+  da: new Set(["hvad", "jer", "brug", "hjemmeside", "hjemmesiden", "hjemmesider", "mig", "noget", "behøver", "hvem", "ikke"]),
+  fi: new Set(["mitä", "miten", "kuinka", "paljonko", "onko", "minä", "minun", "kotisivut", "kotisivujen", "maksaa", "maksavat", "tarvitsen", "voinko", "mikä", "olen", "teillä", "mitkä", "missä"]),
+};
 /** Språket i spørsmålet, med sidens språk som standard. */
 export function detectLang(question: string, pageLang: Lang): Lang {
   const words = normalize(question).trim().split(" ");
-  const enHits = words.filter((w) => englishWords.has(w)).length;
-  const noHits = words.filter((w) => norwegianWords.has(w)).length;
-  if (enHits > noHits) return "en";
-  if (noHits > enHits) return "no";
-  return pageLang;
+  const hits = (Object.keys(markers) as Lang[]).map((l) => [l, words.filter((w) => markers[l].has(w)).length] as const);
+  const best = Math.max(...hits.map(([, n]) => n));
+  // Uavgjort, eller sidens språk er blant de beste: behold sidens språk.
+  if (best === 0 || hits.some(([l, n]) => l === pageLang && n === best)) return pageLang;
+  const winners = hits.filter(([, n]) => n === best);
+  return winners.length === 1 ? winners[0][0] : pageLang;
 }
 
 export function findTopic(question: string): Topic {

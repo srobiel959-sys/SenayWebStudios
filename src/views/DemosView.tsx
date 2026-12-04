@@ -37,7 +37,7 @@ export function DemosView({ lang }: { lang: Lang }) {
                         <li key={d.slug}>
                           <Link
                             href={industryHref(lang, d.slug)}
-                            className="group flex items-center justify-between gap-4 py-3 transition-colors hover:text-accent"
+                            className="group flex items-center justify-between gap-4 py-3 transition-colors hover:text-navy"
                           >
                             <span>
                               <span className="font-medium">{d.label[lang]}</span>
@@ -45,7 +45,7 @@ export function DemosView({ lang }: { lang: Lang }) {
                             </span>
                             <span
                               aria-hidden="true"
-                              className="text-ink-muted transition-[translate,color] group-hover:translate-x-1 group-hover:text-accent"
+                              className="text-ink-muted transition-[translate,color] group-hover:translate-x-1 group-hover:text-navy"
                             >
                               →
                             </span>

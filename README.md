@@ -1,6 +1,7 @@
-# Senay Studio
+# Frontdor
 
-Nettsiden til [senaystudio.no](https://senaystudio.no) – Next.js (App Router), TypeScript og Tailwind CSS, klar for Vercel.
+Nettsiden til Frontdor ([frontdor.no](https://frontdor.no), ikke koblet til ennå) – Next.js (App Router), TypeScript og Tailwind CSS, klar for Vercel.
+Navn, domene, e-post og slagord står ett sted: `src/content/brand.ts`.
 
 ## Kom i gang
 
@@ -13,13 +14,14 @@ npm run build
 
 ## Struktur
 
-- **To språk:** norsk på `/`, engelsk på `/en`. Hvert språk har sin egen rot-layout (`src/app/(no)` og `src/app/(en)`), så `<html lang>` alltid er riktig.
-- `src/content/no.ts` og `src/content/en.ts` – **all tekst**, med samme oppbygning. `src/content/shared.ts` – e-post, org.nr. og priser.
+- **Fem språk:** norsk på `/`, engelsk på `/en`, svensk på `/sv`, dansk på `/da` og finsk på `/fi`. Hvert språk har sin egen rot-layout (`src/app/(no)`, `src/app/(en)`, `src/app/(sv)` …), så `<html lang>` alltid er riktig. Se «Språk» i CLAUDE.md.
+- `src/content/<språk>.ts` (no, en, sv, da, fi) – **all tekst**, med samme oppbygning (typen `Content`). `src/content/brand.ts` – navn, domene, e-post, org.nr., tagline og slagord per språk. `src/content/shared.ts` – priser per språk (`priceTable`, `money()`) og felles tall.
 - `src/content/demos.ts` – de 30 eksempelbedriftene (alle oppdiktet) i demo-galleriet.
-- `src/views/` – sidene, skrevet én gang og brukt på begge språk. `src/app/(no|en)/…/page.tsx` er tynne innganger med metadata.
-- `src/lib/routes.ts` – adressene på begge språk og språkvelgeren.
-- `src/components/` – felles deler: `Header`, `Footer`, `PageHero`, `PricingCards`, `AgencyCompare`, `Faq`, `CtaBand`, `Reveal`, og `demo/` (galleri og eksempelnettside).
-- `public/brand/` – logofilene. Navy #071630 · Krem #FAF8F5.
+- `src/views/` – sidene, skrevet én gang og brukt på alle språk. `src/app/(no|en)/…/page.tsx` er tynne innganger med metadata; sv, da og fi bruker én felles rute (`src/views/LocalRoute.tsx`).
+- `src/lib/routes.ts` – språkene, adressene på hvert språk og språkvelgeren (`translatePath`).
+- `src/components/` – felles deler: `Header`, `Footer`, `PageHero`, `PricingCards`, `AgencyCompare`, `Faq`, `CtaBand`, `motion/` (felles bevegelse, se CLAUDE.md) og `demo/` (galleri og eksempelnettside).
+- `public/brand/` – logofilene til nettsiden. `brand-kit/` – hele logopakken med regler (`brand-kit/README.md`), bilder til sosiale medier og kildene. Deep Navy #071831 · Pure White #FFFFFF · Silver Grey #A6A9B0.
+- Logoen lages av `scripts/brand/make-identity.py` (SVG) og `scripts/brand-assets.mjs` (PNG, favicon, delingsbilder). Regler i `brand-kit/README.md`.
 
 ## Bilder til eksempelsidene
 
@@ -35,7 +37,7 @@ Legg bildene i `public/demo/` med disse navnene, så kobles de til automatisk ve
 
 «Spør oss»-boblen nederst til høyre er en chat-assistent med ferdige svar – ingen AI, ingen API-nøkkel og ingen kostnad. Alt skjer i nettleseren, og ingenting lagres.
 
-- `src/content/chat-knowledge.ts` – emnene: nøkkelord og svar på norsk og engelsk. Svar om pris, prosess og innhold hentes fra resten av `src/content/`, så de alltid stemmer med sidene. Legg til et emne her for å lære assistenten noe nytt.
+- `src/content/chat-knowledge.ts` – emnene: nøkkelord og svar på norsk og engelsk; svensk, dansk og finsk ligger i `chat.<språk>.ts`. Svar om pris, prosess og innhold hentes fra resten av `src/content/`, så de alltid stemmer med sidene. Legg til et emne her for å lære assistenten noe nytt.
 - `src/lib/chat-match.ts` – finner emnet som passer best (tåler bøyninger og én skrivefeil). Finner den ingenting, henviser den til kontaktsiden.
 - `src/components/ChatWidget.tsx` – chatvinduet.
 
@@ -45,7 +47,7 @@ Henvendelser sendes til [Formspree](https://formspree.io), som videresender dem 
 
 ## Bransjesider
 
-`/nettside-for/[slug]` (engelsk: `/en/website-for/[slug]`) er én side per bransje i `src/content/demos.ts`, laget for å bli funnet på Google. Teksten ligger i `industry` i `src/content/no.ts` og `en.ts`, og `{bransje}` byttes ut med bransjenavnet. Hastighetstallene på forsiden ligger i `lighthouse` i `src/content/shared.ts` – mål på nytt før du endrer dem.
+`/nettside-for/[slug]` (engelsk `/en/website-for/[slug]`, svensk `/sv/hemsida-for/[slug]`, dansk `/da/hjemmeside-til/[slug]`, finsk `/fi/kotisivut/[slug]`) er én side per bransje i `src/content/demos.ts`, laget for å bli funnet på Google. Teksten ligger i `industry` i `src/content/<språk>.ts`, og `{bransje}` byttes ut med bransjenavnet. Hastighetstallene på forsiden ligger i `lighthouse` i `src/content/shared.ts` – mål på nytt før du endrer dem.
 
 ## Sikkerhet
 
@@ -79,10 +81,10 @@ Verdiene finner du under Storage → databasen → `.env.local`. Vil du trekke t
 
 ## Før lansering
 
-- [ ] Bekreft e-postadresse (`site.email`) og legg inn org.nr. (`site.orgNr`) i `src/content/shared.ts`
+- [ ] Bekreft juridisk navn og legg inn org.nr. (`legalName`, `orgNr`) i `src/content/brand.ts`
 - [ ] Les gjennom personvernsiden (`src/app/personvern/page.tsx`)
 - [ ] Lag et skjema på [formspree.io](https://formspree.io) og legg skjema-ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID` (se «Kontaktskjema»)
-- [ ] Koble domenet `senaystudio.no` i Vercel
+- [ ] Koble domenet `frontdor.no` i Vercel (se `docs/rebrand-sjekkliste.md`)
 
 ## Deploy
 

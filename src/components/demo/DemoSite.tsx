@@ -61,6 +61,30 @@ const perks: Record<Lang, Record<DemoGroup, Perk[]>> = {
     services: [["user", "One regular contact"], ["tag", "Price before we start"], ["clock", "Reply within one day"], ["chat", "Explained without jargon"]],
     retail: [["sparkle", "New arrivals every week"], ["gift", "Gift cards"], ["bag", "30-day returns"], ["pin", "Central location"]],
   },
+  sv: {
+    beauty: [["calendar", "Boka tid på nätet"], ["gift", "Presentkort"], ["tag", "Betala med Swish"], ["pin", "Centralt läge"]],
+    health: [["clock", "Kort väntetid"], ["calendar", "Boka tid på nätet"], ["shield", "Utbildad personal"], ["pin", "Parkering vid dörren"]],
+    food: [["leaf", "Färska råvaror"], ["bag", "Take away"], ["clipboard", "Allergener märkta i menyn"], ["pin", "Centralt läge"]],
+    trades: [["clipboard", "Kostnadsfritt hembesök"], ["tag", "Fast pris"], ["shield", "Certifierade hantverkare"], ["clock", "Svar inom en dag"]],
+    services: [["user", "Fast kontaktperson"], ["tag", "Pris innan vi börjar"], ["clock", "Svar inom en dag"], ["chat", "Förklarat utan facktermer"]],
+    retail: [["sparkle", "Nyheter varje vecka"], ["gift", "Presentkort"], ["bag", "30 dagars öppet köp"], ["pin", "Centralt läge"]],
+  },
+  da: {
+    beauty: [["calendar", "Book tid online"], ["gift", "Gavekort"], ["tag", "Betal med MobilePay"], ["pin", "Centralt i byen"]],
+    health: [["clock", "Kort ventetid"], ["calendar", "Book tid online"], ["shield", "Uddannet personale"], ["pin", "Parkering ved døren"]],
+    food: [["leaf", "Friske råvarer"], ["bag", "Takeaway"], ["clipboard", "Allergener markeret på menuen"], ["pin", "Centralt i byen"]],
+    trades: [["clipboard", "Gratis besigtigelse"], ["tag", "Fast pris"], ["shield", "Autoriserede håndværkere"], ["clock", "Svar inden for en dag"]],
+    services: [["user", "Fast kontaktperson"], ["tag", "Pris, før vi går i gang"], ["clock", "Svar inden for en dag"], ["chat", "Forklaret uden fagudtryk"]],
+    retail: [["sparkle", "Nyheder hver uge"], ["gift", "Gavekort"], ["bag", "30 dages returret"], ["pin", "Centralt i byen"]],
+  },
+  fi: {
+    beauty: [["calendar", "Ajanvaraus netissä"], ["gift", "Lahjakortit"], ["tag", "Maksa MobilePaylla"], ["pin", "Keskeisellä paikalla"]],
+    health: [["clock", "Lyhyt jonotusaika"], ["calendar", "Ajanvaraus netissä"], ["shield", "Koulutetut ammattilaiset"], ["pin", "Pysäköinti oven edessä"]],
+    food: [["leaf", "Tuoreet raaka-aineet"], ["bag", "Noutoruoka"], ["clipboard", "Allergeenit merkitty listaan"], ["pin", "Keskeisellä paikalla"]],
+    trades: [["clipboard", "Maksuton kartoitus"], ["tag", "Kiinteä hinta"], ["shield", "Pätevät ammattilaiset"], ["clock", "Vastaus päivän sisällä"]],
+    services: [["user", "Oma yhteyshenkilö"], ["tag", "Hinta ennen aloitusta"], ["clock", "Vastaus päivän sisällä"], ["chat", "Selitetty ilman ammattisanastoa"]],
+    retail: [["sparkle", "Uutuuksia joka viikko"], ["gift", "Lahjakortit"], ["bag", "30 päivän palautusoikeus"], ["pin", "Keskeisellä paikalla"]],
+  },
 };
 
 // Den faste teksten i malen, på begge språk.
@@ -85,6 +109,36 @@ const ui = {
     welcome: "Welcome to",
     call: "Call us",
   },
+  sv: {
+    nav: ["Hem", "Tjänster", "Om oss", "Kontakt"],
+    seeServices: "Se våra tjänster",
+    hours: "Öppettider",
+    open: "Öppet",
+    services: "Tjänster och priser",
+    about: "Om oss",
+    welcome: "Välkommen till",
+    call: "Ring oss",
+  },
+  da: {
+    nav: ["Forside", "Ydelser", "Om os", "Kontakt"],
+    seeServices: "Se vores ydelser",
+    hours: "Åbningstider",
+    open: "Åbent",
+    services: "Ydelser og priser",
+    about: "Om os",
+    welcome: "Velkommen til",
+    call: "Ring til os",
+  },
+  fi: {
+    nav: ["Etusivu", "Palvelut", "Meistä", "Yhteystiedot"],
+    seeServices: "Katso palvelumme",
+    hours: "Aukioloajat",
+    open: "Avoinna",
+    services: "Palvelut ja hinnat",
+    about: "Meistä",
+    welcome: "Tervetuloa:",
+    call: "Soita meille",
+  },
 } satisfies Record<Lang, unknown>;
 
 function Perks({ group, lang }: { group: DemoGroup; lang: Lang }) {
@@ -95,7 +149,8 @@ function Perks({ group, lang }: { group: DemoGroup; lang: Lang }) {
           <svg viewBox="0 0 24 24" className="dm-draw h-6 w-6 shrink-0 text-[var(--d-primary)]" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d={icons[icon]} pathLength={1} />
           </svg>
-          {label}
+          {/* Lange ord (finsk «ammattisanastoa») deles heller enn å presse siden bredere på 320 px. */}
+          <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{label}</span>
         </li>
       ))}
     </ul>
@@ -105,7 +160,7 @@ function Perks({ group, lang }: { group: DemoGroup; lang: Lang }) {
 /** Kort «åpent»-linje under knappene: rask info for lokale kunder. */
 function OpenLine({ hours, lang, light = false, className = "" }: { hours: string[]; lang: Lang; light?: boolean; className?: string }) {
   const line = hours[0] ?? "";
-  // «Åpent tir–fre 09–18» / «Open Tue–Fri 9 am–6 pm». På engelsk beholder ukedagene stor bokstav.
+  // «Åpent tir–fre 09–18» / «Open Tue–Fri 9 am–6 pm» / «Öppet tis–fre 09–18». På engelsk beholder ukedagene stor bokstav.
   const first = lang === "en" ? line.replace(/^(By|Every)\b/, (word) => word.toLowerCase()) : line.charAt(0).toLowerCase() + line.slice(1);
   return (
     <p className={`mt-6 flex items-center gap-2.5 text-sm ${light ? "opacity-85" : "text-[var(--d-muted)]"} ${className}`}>
@@ -117,7 +172,9 @@ function OpenLine({ hours, lang, light = false, className = "" }: { hours: strin
 
 /** Deler «Tir–fre 09–18» / «Tue–Fri 9 am–6 pm» i dag og tid, så de kan stå i hver sin kolonne. */
 function splitHours(line: string): [string, string] {
-  const match = line.match(/^(.*?)\s+((?:\d|stengt|etter avtale|closed|by appointment).*)$/i);
+  const match = line.match(
+    /^(.*?)\s+((?:\d|stengt|etter avtale|closed|by appointment|stängt|enligt överenskommelse|lukket|efter aftale|suljettu|sopimuksen mukaan).*)$/i,
+  );
   return match ? [match[1], match[2]] : [line, ""];
 }
 
@@ -185,6 +242,7 @@ export function DemoSite({
   lang,
   fictionalLabel,
   caret = false,
+  preloadHero = false,
 }: {
   /** Eksemplet, allerede på riktig språk (se localizeDemo i content/demos.ts). */
   demo: Demo;
@@ -192,6 +250,8 @@ export function DemoSite({
   fictionalLabel: string;
   /** Viser en blinkende skrivemarkør etter navnet (brukes i «Din nettside, live»). */
   caret?: boolean;
+  /** Last toppbildet med en gang. Bare når eksempelet er selve siden (det største elementet, LCP). */
+  preloadHero?: boolean;
 }) {
   const { theme } = demo;
   const t = ui[lang];
@@ -205,7 +265,7 @@ export function DemoSite({
     "--d-accent": theme.accent,
   } as CSSProperties;
 
-  const heading = demo.font === "serif" ? "font-display" : "font-sans font-semibold tracking-tight";
+  const heading = demo.font === "serif" ? "font-demo-serif" : "font-sans font-semibold tracking-tight";
   const photos = demoPhotos[demo.slug] ?? {};
   const photo = photos.hero;
   // Skyggen over fotoet får den mørkeste fargen i paletten, så hver side beholder sin egen tone.
@@ -241,7 +301,7 @@ export function DemoSite({
               className="relative isolate flex min-h-[32rem] flex-col justify-end overflow-hidden rounded-[1.75rem] text-white @3xl:min-h-[40rem] @3xl:rounded-[2.25rem]"
               style={{ backgroundColor: shade }}
             >
-              <Image src={photo} alt="" fill sizes="(min-width: 1024px) 90vw, 100vw" className="dm-kenburns -z-20 object-cover" />
+              <Image src={photo} alt="" fill preload={preloadHero} sizes="(min-width: 1024px) 90vw, 100vw" className="dm-kenburns -z-20 object-cover" />
               {/* På smale skjermer ligger teksten over hele bildet, så skyggen dekker mer der. */}
               <div
                 className="absolute inset-0 -z-10 @3xl:hidden"

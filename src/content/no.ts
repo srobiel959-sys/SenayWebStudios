@@ -1,13 +1,16 @@
-// Norsk innhold. Den engelske filen (en.ts) har nøyaktig samme oppbygning.
+// Norsk innhold. De andre språkene (en.ts, sv.ts, da.ts, fi.ts) har nøyaktig samme oppbygning (typen Content).
 // Felter merket «TODO» må bekreftes før lansering.
 
-import { draftDays, lighthouse, prices } from "./shared";
+import { brand, draftDays, lighthouse, money } from "./shared";
+
+// Prisene skrevet på norsk: «4 599 kr», «799 kr/mnd».
+const m = money("no");
 
 export const no = {
   site: {
-    tagline: "Nettsider for små og store bedrifter",
+    tagline: brand.tagline.no,
     description:
-      "Senay Studio lager raske nettsider for bedrifter. Vi lager nettsiden gratis. Er du fornøyd, betaler du 4 599 kr når den går live og 799 kr/mnd for drift. Ingen binding.",
+      `${brand.name} lager raske nettsider for bedrifter i hele Norden. Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding.`,
     locale: "nb_NO",
   },
 
@@ -25,14 +28,15 @@ export const no = {
 
   ui: {
     skipToContent: "Hopp til innhold",
-    homeLabel: "Senay Studio, til forsiden",
+    homeLabel: `${brand.name}, til forsiden`,
     mainMenu: "Hovedmeny",
     mobileMenu: "Mobilmeny",
     openMenu: "Åpne meny",
     closeMenu: "Lukk meny",
     requestQuote: "Få et gratis utkast",
     requestQuoteShort: "Gratis utkast",
-    switchLanguageLabel: "Bytt til engelsk",
+    language: "Språk",
+    chooseLanguage: "Velg språk",
     readMore: "Les mer",
     getInTouch: "Ta kontakt",
     footerPages: "Sider",
@@ -50,15 +54,12 @@ export const no = {
     whatsIncluded: "Hva som er inkludert",
     downside: "Ulempe",
     upside: "Fordel",
-    kr: "kr",
-    perMonthShort: "kr/mnd",
-    oneTime: "kr",
     questions: "Spørsmål",
     whatYouWonder: "Vanlige spørsmål",
   },
 
   meta: {
-    home: { title: "Senay Studio – Nettsider for små og store bedrifter", description: "" },
+    home: { title: `${brand.name} – nettsider for bedrifter i hele Norden`, description: "" },
     why: {
       title: "Hvorfor nettside",
       description:
@@ -79,18 +80,18 @@ export const no = {
     },
     pricing: {
       title: "Priser",
-      description: `Én pakke: 0 kr for å lage nettsiden, ${prices.website} kr når den går live og ${prices.hosting} kr/mnd for drift og vedlikehold. Ingen binding.`,
+      description: `Én pakke: ${m.zero} for å lage nettsiden, ${m.website} når den går live og ${m.perMonth} for drift og vedlikehold. Ingen binding.`,
     },
     about: {
       title: "Om oss",
       description:
-        "Senay Studio lager raske nettsider for bedrifter. Du har samme kontaktperson hele veien.",
+        `${brand.name} lager raske nettsider for bedrifter i hele Norden. Du har samme kontaktperson hele veien.`,
     },
     contact: {
       title: "Kontakt",
       description: "Fortell kort om bedriften din, så tar vi kontakt om ny nettside.",
     },
-    privacy: { title: "Personvern", description: "Slik behandler Senay Studio personopplysninger." },
+    privacy: { title: "Personvern", description: `Slik behandler ${brand.name} personopplysninger.` },
   },
 
   // -------------------------------------------------------------------------
@@ -103,6 +104,7 @@ export const no = {
     primaryCta: "Få et gratis utkast",
     secondaryCta: "Se hvordan det fungerer",
     scrollHint: "Rull ned",
+    reassurance: `${m.zero} for utkastet · Klart innen ${draftDays} virkedager · Ingen binding`,
   },
   // «Din nettside, live» øverst på forsiden.
   builder: {
@@ -123,8 +125,8 @@ export const no = {
   industry: {
     eyebrow: "Nettside for {bransje}",
     title: "Nettside for {bransje}",
-    lead: `Vi lager nettsiden gratis. Du får et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${prices.website} kr ved lansering og ${prices.hosting} kr/mnd for drift. Ingen binding.`,
-    metaDescription: `Nettside for {bransje}: gratis utkast innen ${draftDays} virkedager, ${prices.website} kr ved lansering og ${prices.hosting} kr/mnd. Ingen binding, og du eier siden.`,
+    lead: `Vi lager nettsiden gratis. Du får et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${m.website} ved lansering og ${m.perMonth} for drift. Ingen binding.`,
+    metaDescription: `Nettside for {bransje}: gratis utkast innen ${draftDays} virkedager, ${m.website} ved lansering og ${m.perMonth}. Ingen binding, og du eier siden.`,
     primaryCta: "Få et gratis utkast",
     needsTitle: "Dette bør nettsiden din ha",
     needsLead: "Dette ser kundene etter når de finner deg på Google. Vi bygger det inn fra start.",
@@ -146,7 +148,7 @@ export const no = {
   },
   // Målte tall fra Google Lighthouse (se lighthouse i shared.ts).
   proof: {
-    title: "Tallene for denne nettsiden",
+    title: "Hvor rask er denne siden? Vi målte den.",
     lead: "Vi måler nettsidene vi lager med Google Lighthouse. Slik scorer siden du leser nå.",
     outOf: "av 100",
     labels: { performance: "Hastighet", accessibility: "Tilgjengelighet", bestPractices: "Beste praksis", seo: "SEO" },
@@ -174,13 +176,23 @@ export const no = {
   },
 
   statement: "Når noen trenger det du tilbyr, søker de først. Det de finner der, avgjør hvem de ringer.",
+  /** Slagordet, vist under utsagnet på forsiden. */
+  slogan: brand.slogan.no,
+
+  // Når besøkende har bygget en skisse øverst på forsiden (se src/lib/sketch.ts).
+  personal: {
+    priceTitle: "Hva nettsiden til {navn} koster",
+    ctaTitle: "Få et gratis utkast av nettsiden til {navn}",
+    progressLead: "Du har allerede tatt første steg.",
+    progressSteps: ["Skisse", "Gratis utkast", "Live"],
+  },
 
   numbers: {
     title: "Hva det koster",
     items: [
-      { value: 0, prefix: "", suffix: " kr", label: "for å lage nettsiden" },
-      { value: Number(prices.website.replace(/\s/g, "")), prefix: "", suffix: " kr", label: "når den går live" },
-      { value: Number(prices.hosting), prefix: "", suffix: " kr/mnd", label: "for drift og endringer" },
+      { value: 0, prefix: m.prefix, suffix: m.suffix, label: "for å lage nettsiden" },
+      { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "når den går live" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og endringer" },
     ],
     note: "Ingen binding. Du eier nettsiden.",
     link: "Se hva som er inkludert",
@@ -191,7 +203,7 @@ export const no = {
   // -------------------------------------------------------------------------
   demos: {
     title: "Eksempler på nettsider",
-    homeTitle: "Eksempler fra 30 bransjer",
+    homeTitle: "Finn bransjen din blant 30 eksempler",
     homeLead: "Bedriftene er oppdiktet. Din nettside lages fra bunnen av.",
     lead: "Velg en bransje. Bedriftene er oppdiktet, og din nettside lages fra bunnen av.",
     all: "Alle",
@@ -200,7 +212,8 @@ export const no = {
     showing: "Viser eksempel for",
     fictional: "Eksempel, oppdiktet bedrift",
     allExamples: "Se alle eksempler",
-    bannerText: "Dette er et eksempel laget av Senay Studio. Bedriften er oppdiktet.",
+    random: "Vis meg et tilfeldig eksempel",
+    bannerText: `Dette er et eksempel laget av ${brand.name}. Bedriften er oppdiktet.`,
     bannerCta: "Vil du ha en slik nettside?",
     backToExamples: "← Alle eksempler",
     count: "bransjer",
@@ -224,16 +237,16 @@ export const no = {
     },
     us: {
       label: "",
-      title: "Senay Studio",
+      title: `${brand.name}`,
       items: [
-        "0 kr i oppstart",
+        `${m.zero} i oppstart`,
         `Første utkast innen ${draftDays} virkedager`,
         "Du ser resultatet før du betaler",
         "Ingen binding og ingen skjulte gebyrer",
         "Du eier nettside, domene og innhold",
       ],
     },
-    note: `Vi lager nettsiden gratis. Du betaler ${prices.website} kr først når den går live, og deretter ${prices.hosting} kr/mnd for drift.`,
+    note: `Vi lager nettsiden gratis. Du betaler ${m.website} først når den går live, og deretter ${m.perMonth} for drift.`,
     cta: "Få et gratis utkast",
   },
 
@@ -277,7 +290,7 @@ export const no = {
       ],
     },
     with: {
-      title: "Med nettside fra Senay Studio",
+      title: `Med nettside fra ${brand.name}`,
       items: [
         "Du dukker opp når kundene søker",
         "Et ryddig førsteinntrykk",
@@ -359,7 +372,7 @@ export const no = {
   // -------------------------------------------------------------------------
   pricing: {
     title: "Hva det koster",
-    lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${prices.website} kr når den går live, og deretter ${prices.hosting} kr i måneden for drift og vedlikehold. Ingen binding.`,
+    lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live, og deretter ${m.hosting} i måneden for drift og vedlikehold. Ingen binding.`,
     packagesHeading: "Pakken",
     note: "Er du ikke fornøyd, betaler du ingenting. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først.",
     faqTitle: "Spørsmål om pris",
@@ -370,8 +383,8 @@ export const no = {
         "Vi lager nettsiden gratis og tar oss av driften etterpå.",
       steps: [
         { price: "0", label: "for å lage nettsiden", note: "Du ser resultatet før du betaler" },
-        { price: prices.website, label: "når nettsiden går live", note: "Engangsbeløp, bare hvis du er fornøyd" },
-        { price: prices.hosting, label: "per måned", note: "Drift og vedlikehold · under 27 kr om dagen" },
+        { price: m.websiteNumber, label: "når nettsiden går live", note: "Engangsbeløp, bare hvis du er fornøyd" },
+        { price: m.hostingNumber, label: "per måned", note: `Drift og vedlikehold · under ${m.perDay} om dagen` },
       ],
       guarantee: {
         title: "Du eier nettsiden",
@@ -398,10 +411,10 @@ export const no = {
     faq: [
       {
         q: "Hva koster det?",
-        a: `Det koster 0 kr å få laget nettsiden. Er du fornøyd og vil ha den ut live, betaler du ${prices.website} kr én gang, og deretter ${prices.hosting} kr i måneden for drift og vedlikehold. Ingen binding.`,
+        a: `Det koster ${m.zero} å få laget nettsiden. Er du fornøyd og vil ha den ut live, betaler du ${m.website} én gang, og deretter ${m.hosting} i måneden for drift og vedlikehold. Ingen binding.`,
       },
       {
-        q: `Hva får jeg for ${prices.hosting} kr i måneden?`,
+        q: `Hva får jeg for ${m.hosting} i måneden?`,
         a: "Hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det.",
       },
       {
@@ -414,7 +427,7 @@ export const no = {
       },
       {
         q: "Kommer det noe i tillegg?",
-        a: `Nei. ${prices.website} kr når siden går live og ${prices.hosting} kr i måneden. Det er alt. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det.`,
+        a: `Nei. ${m.website} når siden går live og ${m.hosting} i måneden. Det er alt. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det.`,
       },
       {
         q: "Kan jeg si opp?",
@@ -427,16 +440,16 @@ export const no = {
   // Om
   // -------------------------------------------------------------------------
   about: {
-    title: "Om Senay Studio",
-    sectionLabel: "Om Senay Studio",
+    title: `Om ${brand.name}`,
+    sectionLabel: "Hvem vi er",
     paragraphs: [
-      "Senay Studio lager nettsider for bedrifter. En god nettside laster raskt og sier tydelig hva du tilbyr. Mer trenger den sjelden.",
+      `${brand.name} lager nettsider for bedrifter i hele Norden, på norsk, svensk, dansk, finsk og engelsk. En god nettside laster raskt og sier tydelig hva du tilbyr. Mer trenger den sjelden.`,
       "Når du jobber med oss, snakker du direkte med den som designer og bygger siden din. Spør du om noe, får du svar fra den som faktisk gjør jobben.",
     ],
     valuesHeading: "Slik jobber vi",
     values: [
       { title: "Én kontaktperson", text: "Du snakker med den samme personen fra første samtale til lansering, og etterpå." },
-      { title: "Kjent pris", text: "0 kr for å lage nettsiden, ingen binding og ingen skjulte gebyrer." },
+      { title: "Kjent pris", text: `${m.zero} for å lage nettsiden, ingen binding og ingen skjulte gebyrer.` },
       { title: "Målt kvalitet", text: "Vi måler hastighet og tilgjengelighet på alt vi lager, før det går live." },
     ],
   },
@@ -502,7 +515,7 @@ export const no = {
 
   cta: {
     title: "Få et gratis utkast av nettsiden din",
-    lead: `0 kr for å lage den. ${prices.website} kr når den går live, og ${prices.hosting} kr/mnd for drift. Ingen binding.`,
+    lead: `${m.zero} for å lage den. ${m.website} når den går live, og ${m.perMonth} for drift. Ingen binding.`,
     primary: "Få et gratis utkast",
     secondary: "Se hva som er inkludert",
   },
@@ -512,12 +525,12 @@ export const no = {
   // -------------------------------------------------------------------------
   chat: {
     open: "Spør oss",
-    openLabel: "Åpne chat med Senay Studios assistent",
+    openLabel: `Åpne chat med ${brand.name}s assistent`,
     close: "Lukk chat",
     title: "Spør om nettsider",
     subtitle: "Assistent · svarer med en gang",
     welcome:
-      "Hei! Jeg er assistenten til Senay Studio. Spør om pris, domene, Google eller design, så svarer jeg med en gang.",
+      `Hei! Jeg er assistenten til ${brand.name}. Spør om pris, domene, Google eller design, så svarer jeg med en gang.`,
     suggestions: ["Hva koster en nettside?", "Hvordan blir jeg synlig på Google?", "Trenger jeg eget domene?"],
     placeholder: "Skriv spørsmålet ditt …",
     send: "Send",
@@ -538,7 +551,7 @@ export const no = {
     sections: [
       {
         title: "Hvem er ansvarlig",
-        text: "Senay Studio er ansvarlig for behandlingen av personopplysninger på denne nettsiden. Du når oss på e-postadressen nederst på siden.",
+        text: `${brand.name} er ansvarlig for behandlingen av personopplysninger på denne nettsiden. Du når oss på e-postadressen nederst på siden.`,
       },
       {
         title: "Hva vi samler inn",
@@ -562,7 +575,11 @@ export const no = {
       },
       {
         title: "Dine rettigheter",
-        text: "Du kan be om innsyn i, retting av eller sletting av opplysningene vi har om deg. Mener du at vi behandler opplysningene dine i strid med regelverket, kan du klage til Datatilsynet.",
+        text: "Du kan be om innsyn i, retting av eller sletting av opplysningene vi har om deg. Mener du at vi behandler opplysningene dine i strid med regelverket, kan du klage til Datatilsynet eller til datatilsynet i landet der du bor.",
+      },
+      {
+        title: "Navnet i forhåndsvisningen",
+        text: "Skriver du bedriftsnavnet i forhåndsvisningen på forsiden, lagres det bare i nettleseren din til du lukker fanen, så vi kan vise det igjen lenger ned og fylle ut kontaktskjemaet. Det sendes ikke til oss.",
       },
     ],
   },

@@ -1,0 +1,208 @@
+# Overlevering – Frontdor
+
+Skrevet 1.12.2026, da byrået (først «Senay Studio», så «Frontdør») skulle flytte til en egen Claude-konto og en egen GitHub-konto.
+Oppdatert samme dag: eieren fortsetter foreløpig i den gamle kontoen. Navnet er nå **Frontdor** (uten ø), byrået leverer i hele Norden, og siden finnes på fem språk (grenen `feat/frontdor-norden`).
+Alt en ny Claude Code-økt trenger for å fortsette uten å spørre eieren, står her eller i filene det lenkes til.
+Reglene i `CLAUDE.md` gjelder alltid foran dette dokumentet.
+
+## 1. Hva er bygget
+
+Nettsiden til Frontdor, et lite byrå som lager nettsider for bedrifter i hele Norden («Kundene dømmer deg ved døra.»).
+Siden selger tjenesten og viser 30 oppdiktede eksempelbedrifter som demoer.
+
+| Del | Hvor |
+|---|---|
+| Rammeverk | Next.js 16.4.6 (App Router), React 19.3.1, TypeScript, Tailwind CSS v4. Les `node_modules/next/dist/docs/` før du skriver Next-kode (se `AGENTS.md`) |
+| Fem språk | Norsk på `/`, engelsk på `/en`, svensk på `/sv`, dansk på `/da`, finsk på `/fi`. Hver har sin egen rot-layout (`src/app/(no)`, `(en)`, `(sv)` …). Samisk kommer senere. Se «Språk» i `CLAUDE.md` |
+| All tekst | `src/content/<språk>.ts` (samme oppbygning), `demos.<språk>.ts` og `chat.<språk>.ts`. Navn, domene, e-post, tagline og slagord: `src/content/brand.ts`. Priser per språk og felles tall: `src/content/shared.ts` |
+| Sidene | `src/views/` (skrevet én gang, brukt på alle språk). `src/app/**/page.tsx` er tynne innganger med metadata; sv, da og fi deler `src/views/LocalRoute.tsx` |
+| Eksempelsidene | `src/content/demos.ts` (30 bransjer), `src/components/demo/` (`DemoSite`, galleri), bilder i `public/demo/` |
+| Bransjesider | `/nettside-for/[slug]`, `/en/website-for/[slug]`, `/sv/hemsida-for/[slug]`, `/da/hjemmeside-til/[slug]`, `/fi/kotisivut/[slug]`, laget for Google |
+| Chat-assistenten | Ferdige svar, ingen AI og ingen nøkkel: `src/content/chat-knowledge.ts`, `src/lib/chat-match.ts`, `src/components/ChatWidget.tsx` |
+| Kontaktskjema | `src/components/ContactForm.tsx`, sender til Formspree. Uten Formspree-ID åpner den e-postprogrammet |
+| Bevegelse | Felles system for siden og demoene: `src/lib/motion/`, `src/components/motion/` (regler i `CLAUDE.md`) |
+| Logo og merkevare | `src/components/Logo.tsx`, `public/brand/`, `brand-kit/` (regler i `brand-kit/README.md`) |
+| Delingsbilder | `public/og/frontdor-<språk>.png`, lagt på hver side av `src/lib/meta.ts` |
+| SEO | `src/lib/meta.ts`, `src/lib/schema.ts` (JSON-LD), `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts` |
+| Sikkerhetshoder | `next.config.ts` (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) |
+| Forhåndsvisningssperra | `src/proxy.ts`, `scripts/preview-link.mjs` (se del 7) |
+
+Skript i `scripts/`:
+- `demo-photos.mjs` kjører før `dev` og `build`.
+- `motion-check.mjs` tester bevegelsesreglene.
+- `preview-link.mjs` lager engangslenker.
+- `playwright-mcp.sh` starter nettleserverktøyet.
+- `brand/make-identity.py` og `brand-assets.mjs` lager logoen og alle filene som lages av den (`brand/make-logo.py` er den gamle logoen, bare arkiv).
+
+## 2. Kom i gang og testing
+
+```bash
+npm install
+npm run dev                      # http://localhost:3000
+npx tsc --noEmit && npm run lint && npm run build
+pkill -f next-server; npx next start -p 3200 &   # lokal produksjonsbygg; stopp gamle servere først
+node scripts/motion-check.mjs    # bevegelse: uten JS, redusert bevegelse, alt synlig, parallakse, sideoverganger
+```
+
+- **Andre testskript ligger i arkivet** (`testskript/`, se del 9):
+  - brukerflyt (`flow`);
+  - layout og axe (`rest`, `axedemo`);
+  - smale skjermer (`small`);
+  - språkskanning (`norsk`).
+
+  De forventer en server på port 3200 og Playwright installert globalt: `NPM_ROOT=$(npm root -g) node <skript>`.
+- **Lighthouse (mobil):** ta median av minst tre kjøringer. Én kjøring svinger ±3–4 poeng. Forsiden og `/en` ligger rundt 90 (89–93).
+
+## 3. Grener og pull requests
+
+Sist sjekket mot GitHub 29.11.2026. Etter det har ikke denne kontoen hatt tilgang.
+
+| Gren | Siste commit | Status |
+|---|---|---|
+| `main` | cd57293 | Produksjon på senaywebstudios.vercel.app. Har PR #1–#8. **Viser fortsatt det gamle navnet Senay Studio og den gamle logoen**, og er åpen for alle |
+| `feat/motion` | d8501d0 | Ferdig og testet, ingen PR, ikke gjennomgått av eieren. Ligger også i `feat/security` |
+| `feat/security` | 7bc7d1c | Ferdig og testet, ingen PR, ikke gjennomgått. Inneholder `feat/motion`: bevegelsessystemet, tettere videresending i `src/proxy.ts` og oppdaterte utviklerverktøy |
+| `rebrand/frontdor` | 77695bb | **Bare i overleverings-bundlen** (ikke på GitHub ennå). Ferdig og testet, ingen PR. Bygger på `feat/security`. Navnebyttet til «Frontdør», ny logo, ikoner, delingsbilder, SEO og dokumentasjon |
+| `chore/overlevering` | dd4bf7a | **Bare i overleverings-bundlen.** Dette dokumentet, ny topptekst i CLAUDE.md og ferdige PR-tekster. Bygger på `rebrand/frontdor` |
+| `feat/frontdor-norden` | (denne) | **Bare lokalt** (GitHub var ikke koblet til). Navnet Frontdor uten ø, «i hele Norden», svensk, dansk og finsk, språkvelger, priser per språk og nytt ordmerke. Bygger på `chore/overlevering` |
+| `feat/ai-chat` | a679370 | Merget (PR #6–#8). Kan slettes |
+| `feat/nettside`, `feat/salg-og-priser`, `feat/finpuss`, `feat/pakke-og-illustrasjoner`, `fix/sikkerhet` | – | Merget (PR #1–#5). Kan slettes |
+| `feat/ny-logo-senay-studio` | ce8dee5 | Ligger i `main` uten egen PR. Gammel logo, erstattet av Frontdor. Kan slettes |
+
+**Åpne PR-er:** ingen. PR #1–#8 er merget.
+
+**Anbefalt merge-rekkefølge** (merge alltid først når eieren har sagt et klart ja; `main` går rett i produksjon):
+1. `feat/security` → `main` (bevegelse + sikkerhet; inneholder `feat/motion`).
+2. `rebrand/frontdor` → `main`, **først når frontdor.no virker**. Kanonisk adresse, sidekart og delingsbilder peker allerede dit.
+3. `chore/overlevering` → `main`, eller sammen med rebranden.
+4. `feat/frontdor-norden` → `main` (inneholder alt over). Enklest er å la denne erstatte PR 2 og 3.
+
+### Få grenene opp på GitHub fra den nye kontoen
+Eieren har filen `frontdor-overlevering.bundle` (begge grenene). I en økt der GitHub er koblet til riktig konto:
+
+```bash
+gh api user --jq .login                       # må være eierens nye konto
+git fetch origin feat/security                # bundlen forutsetter commit 7bc7d1c
+git fetch /sti/til/frontdor-overlevering.bundle rebrand/frontdor:rebrand/frontdor chore/overlevering:chore/overlevering
+git push -u origin rebrand/frontdor chore/overlevering
+# PR-er (gh porcelain virker ikke i skyøktene; bruk REST). Ikke merge.
+gh api -X POST repos/<eier>/<repo>/pulls -f title='Rebrand: Senay Studio → Frontdor' -f head=rebrand/frontdor -f base=main -F body=@docs/pr-tekster/rebrand-frontdor.md
+gh api -X POST repos/<eier>/<repo>/pulls -f title='Overlevering: Frontdor til egen konto' -f head=chore/overlevering -f base=rebrand/frontdor -F body=@docs/pr-tekster/overlevering.md
+```
+
+Overleverings-PR-en går mot `rebrand/frontdor`, så den bare viser dokumentene. Når rebranden er merget og grenen slettet, flytter GitHub den til `main`.
+Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og sjekk `git remote -v`.
+
+## 4. Åpne oppgaver
+
+**Eieren (utenfor koden).** Mer detaljer i `docs/rebrand-sjekkliste.md`.
+- **Domene og e-post:**
+  - kjøp frontdor.no og koble den i Vercel (frontdør.no trengs ikke lenger, siden navnet er uten ø);
+  - e-postvideresending for post@frontdor.no.
+- **Firma:** registrer ENK «Frontdor Robiel» (bekreft navnet), og legg juridisk navn og org.nr. i `src/content/brand.ts` (`legalName`, `orgNr`).
+- **Formspree:** lag skjema, og legg ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID`. I dag virker kontaktskjemaet i praksis ikke: ingen ID, og e-postadressen er ikke satt opp.
+- **Personvernsiden:** les den gjennom.
+- **Den åpne adressen:** bestem om senaywebstudios.vercel.app skal være åpen fram til lansering. Den viser det gamle navnet.
+- **Navn på GitHub og Vercel:**
+  - overføring til ny GitHub-konto;
+  - nytt navn på repoet og Vercel-prosjektet (`frontdor`);
+  - koble Vercel til repoet på nytt hvis koblingen brytes.
+- **Ny Claude-konto:**
+  - koble GitHub (sjekk at det er riktig konto, se del 8);
+  - koble Vercel-connectoren;
+  - sett opp skymiljøet (del 8).
+- **Arkivet:** lag et privat repo `frontdor-arkiv` og legg inn arkivet fra `frontdor-arkiv.bundle` (del 9).
+- **Valgfritt:**
+  - Upstash Redis for engangslenker (del 7);
+  - gratis nøkkel til Context7 og Pexels.
+
+**Eieren må bestemme (koden er klar):**
+- **Priser i SEK, DKK og EUR:** skriv dem i `priceTable` i `src/content/shared.ts`. Til da viser sv, da og fi den norske prisen, merket «NOK».
+- **Slagord på engelsk, svensk, dansk og finsk:** forslagene står i `src/content/brand.ts` og vises ikke før de er godkjent.
+- **Tagline og standardtittel** på engelsk, svensk, dansk og finsk er forslag.
+- **Morsmålsleser:** svensk, dansk og finsk skal leses av en med språket som morsmål før lansering.
+- **Samisk:** strukturen er klar (se «Språk» i `CLAUDE.md`). Trenger en oversetter og `latin-ext` i fontene.
+
+## 5. Kjente feil og svakheter
+- **picomatch** (GHSA-fc5q-39xc-vjpf, ReDoS) i eslint-verktøyene: ingen rettet versjon finnes. `npm audit --omit=dev` = 0, så det påvirker ikke nettsiden. Aldri `npm audit fix --force` uten å spørre.
+- **Lighthouse mobil** ligger på grensen, rundt 90, på `/` og `/en`. All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
+- **Forhåndsvisningssperra er bare testet lokalt** mot en etterligning av Upstash, aldri mot en ekte database.
+- **Informasjonskapselen heter nå `frontdor_preview`.** Gamle tilganger er ugyldige. Vakten er ikke slått på, så ingen merker det.
+- **I nedskalerte forhåndsvisninger** (bransjesidene, byggeren på forsiden) blir elementer som er klippet bort av rammen stående skjult. Det er ufarlig, siden de aldri sees.
+- **CSP bruker `script-src 'unsafe-inline'`** med vilje: en nonce ville gjort alle sider dynamiske.
+- Eksempelbedriftene og detaljene deres er oppdiktet og merket som det. Ikke legg inn ekte anmeldelser, tall eller kundelogoer uten at eieren gir dem.
+
+## 6. Miljøvariabler (bare navn – verdiene ligger i Vercel, aldri i koden)
+
+| Navn | Brukes i | Merk |
+|---|---|---|
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | `src/proxy.ts`, `scripts/preview-link.mjs` | Upstash Redis for engangslenker. Settes av Upstash-integrasjonen i Vercel |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | samme | Alternative navn for de to over |
+| `PREVIEW_ACCESS_SECRET` | `src/proxy.ts` | Valgfri. Signerer tilgangskapselen. Ny verdi trekker tilbake alle tilganger |
+| `PREVIEW_ACCESS_GATE` | `src/proxy.ts` | `on` skrur på vakten lokalt, til testing |
+| `NEXT_PUBLIC_FORMSPREE_ID` | `ContactForm.tsx` | Offentlig skjema-ID, ikke en hemmelighet |
+| `VERCEL_ENV`, `NEXT_PUBLIC_VERCEL_ENV` | `src/proxy.ts`, `RootShell.tsx`, `robots.ts` | Settes av Vercel. `production` indekseres; alt annet får noindex og `Disallow: /` |
+| `NODE_ENV` | `next.config.ts` | Standard |
+| `BASE`, `NPM_ROOT`, `SP` | testskriptene | Bare lokalt: serveradresse, global npm-mappe og mappe for skjermbilder |
+
+Hemmeligheter hører aldri hjemme i `NEXT_PUBLIC_`-variabler eller i koden. `.env*` er utelatt fra git.
+
+## 7. Forhåndsvisningssperra (`src/proxy.ts`)
+
+**Hva den gjør:**
+- Forhåndsvisningene på Vercel (`VERCEL_ENV=preview`) kan lukkes bak engangslenker. Produksjonen påvirkes aldri.
+- Vakten er **bare på når databasen finnes** (Upstash-variablene er satt). Til da beskytter Vercel Authentication forhåndsvisningene: eieren ser dem ved å logge inn på Vercel.
+
+**Slik virker en lenke:**
+1. En lenke ser slik ut: `https://<forhåndsvisning>/en?access=<id>`. `<id>` er 32 heksadesimale tegn, lagret i Redis med utløpstid.
+2. Når lenken åpnes (GET), vises bare en bekreftelsesside, og ingenting brukes opp. Chat-apper som henter lenken for å lage forhåndsvisning, ødelegger den derfor ikke.
+3. Først når knappen trykkes (POST til `/preview-access`), brukes lenken opp med `GETDEL`. Det er atomisk, så bare én får tilgang.
+4. Nettleseren får informasjonskapselen `frontdor_preview`, signert med HMAC-SHA256, som gir tilgang i 24 timer.
+5. Videresendingen etterpå går gjennom `safePath` og `sameOriginUrl`: samme origin, ingen `\` og ingen kontrolltegn, ellers til «/». Testet mot 11 angrepsstier.
+6. Feilsider (brukt, utløpt, mangler oppsett) er tospråklige, har noindex og en streng CSP.
+
+**Oppsett i Vercel** (én gang):
+1. Storage → Create Database → Upstash (Redis), gratisnivået. Koble den til prosjektet, minst for Preview.
+2. Bygg forhåndsvisningen på nytt.
+3. Slå deretter av Settings → Deployment Protection → Vercel Authentication. **Gjør det i den rekkefølgen**, ellers står forhåndsvisningene åpne.
+
+**Lage en lenke** (verdiene fra Storage → databasen → `.env.local`; lenken utløper etter oppgitt antall timer):
+```bash
+KV_REST_API_URL=… KV_REST_API_TOKEN=… node scripts/preview-link.mjs https://<forhåndsvisning>.vercel.app /en 24
+```
+**Trekke tilbake alle tilganger:** sett en ny `PREVIEW_ACCESS_SECRET` og bygg på nytt.
+**Teste lokalt:** `PREVIEW_ACCESS_GATE=on` sammen med en etterligning av Upstash-REST-API-et. Etterligningen ligger i arkivet som `testskript/ux/mock-redis.mjs`.
+
+## 8. Eksterne tjenester og oppsett
+
+| Tjeneste | Brukes til | Status |
+|---|---|---|
+| GitHub | Koden (offentlig repo) | Flyttes til eierens nye konto |
+| Vercel | Drift: `main` → produksjon, andre grener → forhåndsvisning | Prosjekt `senaywebstudios`, team srobiel959-7457s-projects. Får nytt navn |
+| Upstash Redis (via Vercel Storage) | Engangslenker | Ikke satt opp |
+| Formspree | Kontaktskjemaet | Skjema-ID mangler |
+| Google Fonts via `next/font` | Manrope og Inter (Bodoni Moda bare i serif-eksemplene) | Lastes ned ved bygg og serveres fra siden selv, så besøkende kontakter aldri Google |
+| Higgsfield | Har laget eksempelbildene | Originalene ligger i arkivet. Nesten tom for kreditter |
+| Pexels | Planlagt gratis bildekilde | Venter på nøkkel |
+
+Ingen analyse, sporing eller informasjonskapsler for besøkende, og ingen AI i chatten.
+
+**Skymiljø for Claude Code** i den nye kontoen:
+- **Nettverk:**
+  - begrenset tilgang, med pakkeregistre og MCP-servere tillatt;
+  - tillatte adresser: `mcp.context7.com`, og den åpne nettadressen for å lese sikkerhetshoder (`frontdor.no` når den finnes);
+  - når Pexels tas i bruk, også `api.pexels.com` (med nøkkel som nettverkshemmelighet: header `Authorization`, uten prefiks) og `images.pexels.com`.
+- **MCP:** `.mcp.json` har Playwright (nettleser for skjermbilder) og Context7 (dokumentasjon; trenger en gratis nøkkel som nettverkshemmelighet for `mcp.context7.com`).
+- **GitHub-konto:** skyøkter bruker den GitHub-kontoen som er koblet til i Claude. Sjekk med `gh api user --jq .login` før push. Det var en feilkobling til en annen konto som stoppet pushen i den gamle kontoen.
+- **gh:** porcelain (`gh pr`, `gh repo`) virker ikke i skyøktene. Bruk `gh api` (REST).
+
+## 9. Utenfor repoet
+- **`frontdor-arkiv.bundle`** (324 MB, eieren har filen). Et git-repo med:
+  - prosjektlogg, planer og oppsett av skymiljøet;
+  - sidene fra den gamle claude.ai-kontoen (statusrapport, logoarbeid, Idébanken, bildeprompter, utplassering);
+  - Higgsfield-originalene;
+  - skjermbilder, testskript, målinger og skjermopptak.
+
+  Legg det i et privat repo: `git clone frontdor-arkiv.bundle frontdor-arkiv && cd frontdor-arkiv && git remote set-url origin <nytt privat repo> && git push -u origin arkiv`.
+- **`frontdor-overlevering.bundle`:** grenene `rebrand/frontdor` og `chore/overlevering` (del 3).
+- **Sidene på den gamle Claude-kontoen** (statusrapporten osv.) og en privat side «Frontdør-overføring» (gammelt navn) blir liggende der. Kopier av innholdet ligger i arkivet og i bundlen.

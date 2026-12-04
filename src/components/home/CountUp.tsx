@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { formatAmount } from "@/content/shared";
+import type { Lang } from "@/lib/routes";
 
 // Tall som teller opp når de kommer til syne. Serveren viser sluttverdien,
 // så tallet alltid står riktig uten JavaScript og for søkemotorer.
 
-/** «4 599» på norsk (hardt mellomrom), «4,599» på engelsk. */
-const formatFor = (lang: "no" | "en") => (n: number) =>
-  lang === "en" ? new Intl.NumberFormat("en-GB").format(n) : new Intl.NumberFormat("nb-NO").format(n).replace(/\s/g, " ");
+/** «4 599» på norsk (hardt mellomrom), «4,599» på engelsk, «4.599» på dansk. */
+const formatFor = (lang: Lang) => (n: number) => formatAmount(lang, n);
 
-export function CountUp({ value, prefix = "", suffix = "", lang = "no" }: { value: number; prefix?: string; suffix?: string; lang?: "no" | "en" }) {
+export function CountUp({ value, prefix = "", suffix = "", lang = "no" }: { value: number; prefix?: string; suffix?: string; lang?: Lang }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {

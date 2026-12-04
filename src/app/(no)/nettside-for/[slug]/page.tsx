@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getContent } from "@/content";
 import { demos, getDemo } from "@/content/demos";
-import { industryHref } from "@/lib/routes";
+import { industryAlternates, industryHref } from "@/lib/routes";
 import { fillIndustry, IndustryView } from "@/views/IndustryView";
 
 // Ukjente bransjer gir 404.
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: fillIndustry(t.metaDescription, demo, "no"),
     alternates: {
       canonical: industryHref("no", slug),
-      languages: { "nb-NO": industryHref("no", slug), en: industryHref("en", slug) },
+      languages: industryAlternates(slug),
     },
   };
 }

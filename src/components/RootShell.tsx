@@ -1,19 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { getContent, site } from "@/content";
-import { bodoni, jost } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import { shareImage } from "@/lib/meta";
-import type { Lang } from "@/lib/routes";
+import { langInfo, type Lang } from "@/lib/routes";
 import { ChatWidget } from "./ChatWidget";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import "../app/globals.css";
 
-// Felles rot-layout for begge språk. Hvert språk har sin egen rot-layout
-// (app/(no) og app/(en)), så <html lang> alltid er riktig.
+// Felles rot-layout for alle språkene. Hvert språk har sin egen rot-layout
+// (app/(no), app/(en), app/(sv) …), så <html lang> alltid er riktig.
+
+const isProduction = process.env.VERCEL_ENV === "production";
 
 export function rootMetadata(lang: Lang): Metadata {
   const c = getContent(lang);
-  const title = `${site.name} – ${c.site.tagline}`;
+  const title = c.meta.home.title;
   return {
     metadataBase: new URL(site.url),
     title: { default: title, template: `%s | ${site.name}` },
@@ -21,7 +23,8 @@ export function rootMetadata(lang: Lang): Metadata {
     applicationName: site.name,
     openGraph: { type: "website", locale: c.site.locale, siteName: site.name, title, description: c.site.description, images: [shareImage(lang)] },
     twitter: { card: "summary_large_image", images: [shareImage(lang).url] },
-    robots: { index: true, follow: true },
+    // Bare produksjonen skal i Google. Forhåndsvisninger (og lokale bygg) får noindex.
+    robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 
@@ -30,7 +33,7 @@ export const rootViewport: Viewport = { themeColor: "#ffffff" };
 export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const c = getContent(lang);
   return (
-    <html lang={lang === "no" ? "nb" : "en"} className={`${bodoni.variable} ${jost.variable} h-full antialiased`}>
+    <html lang={langInfo[lang].html} className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#innhold"

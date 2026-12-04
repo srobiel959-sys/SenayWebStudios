@@ -1,0 +1,190 @@
+# CLAUDE.md – Frontdor
+
+> **Dette repoet tilhører Frontdor (Senays eget byrå, 100 % hans). Det flyttes til en egen GitHub-konto. Ikke bland inn Receptria-kode, -kontoer eller -nøkler.**
+>
+> Ny økt? Les `docs/OVERLEVERING.md` først: status, åpne oppgaver og hvordan du fortsetter.
+
+Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node_modules/next/dist/docs/` før du skriver kode) står i @AGENTS.md. Oppbygningen av prosjektet står i README.md.
+
+## Låste regler
+
+- **Aldri push til `main`.** Jobb på en egen gren. Lag pull request bare når eieren ber om det, og merge aldri uten et klart ja.
+- **Spør først** før alt som koster penger, krever en konto eller API-nøkkel, eller publiserer noe (gå live, sende lenker ut, endringer i produksjon på Vercel).
+- Siden går ikke live før eieren sier fra («not going live before I'm 100% locked in»).
+- **Navnet er Frontdor, uten ø (Senays valg 01.12.2026). Skal ikke byttes uten at Senay sier det eksplisitt.**
+- Logoen er Frontdor-logoen i `public/brand/` og `brand-kit/`. Følg reglene i `brand-kit/README.md`, og lag den på nytt med skriptene i stedet for å redigere SVG-ene for hånd.
+- Ingen oppdiktede anmeldelser, tall eller kundelogoer.
+- Chatten heter «assistent», ikke AI.
+- Aldri modell-ID i commits, PR-er eller kode.
+- Eierens e-postadresse er privat.
+
+## Sikkerhet
+
+- **Aldri API-nøkler eller hemmeligheter i `NEXT_PUBLIC_`-variabler eller i koden.** Alt med `NEXT_PUBLIC_` bakes inn i JavaScript som hvem som helst kan lese. Hemmeligheter hører hjemme i miljøvariabler uten prefiks, og leses bare på serveren. (`NEXT_PUBLIC_FORMSPREE_ID` er offentlig med vilje: et skjema-ID, ikke en nøkkel.)
+- **Kobles chat-assistenten noen gang til AI, skal det bare skje via en serverrute** (route handler), aldri direkte fra nettleseren. Ruten skal ha rate limiting per besøkende og grenser for lengden på meldingene og samtalen. Nøkkelen ligger bare på serveren.
+- **Tekst fra besøkende vises alltid som ren tekst, aldri som HTML.** Bruk vanlig `{tekst}` i JSX. Aldri `dangerouslySetInnerHTML`, `innerHTML` eller markdown-til-HTML på noe en besøkende har skrevet. (Eneste `dangerouslySetInnerHTML` i dag er `JsonLd.tsx`, med våre egne data og `<` escapet.)
+- **Kjør `npm audit --omit=dev` før hver lansering.** Den skal vise 0. Funn i utviklerverktøyene (eslint o.l.) havner ikke på nettsiden; fiks dem med `npm audit fix`, aldri `--force` uten å spørre.
+- Videresendinger (`redirect`) bygges aldri direkte fra en adresse brukeren har sendt inn. Se `safePath` og `sameOriginUrl` i `src/proxy.ts`: samme origin, ingen `\` og ingen kontrolltegn.
+- Sikkerhetshodene (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) står i `next.config.ts`. Legger du til en ekstern tjeneste, må den inn i CSP-en, og bare den.
+
+## Merkevare
+
+- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline og slagord per språk, område («Hele Norden») og landene (NO, SE, DK, FI). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
+- **Område:** vi leverer i hele Norden. Skriv «i hele Norden» / «across the Nordics», aldri et bestemt sted.
+- **Ukjent er TODO, aldri gjettet:**
+  - juridisk navn og org.nr. venter på ENK-registreringen;
+  - taglinen og standardtittelen på engelsk, svensk, dansk og finsk er forslag;
+  - slagordet finnes bare på norsk; forslagene for de andre språkene står i `brand.ts` og vises ikke før Senay godkjenner dem;
+  - prisene i SEK, DKK og EUR (se Språk under).
+- **Domenet er ikke koblet ennå.** `site.url` (`metadataBase`, kanonisk adresse, sidekart, delingsbilder) følger produksjonsdomenet Vercel oppgir (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`): senaywebstudios.vercel.app nå, frontdor.no når domenet er koblet i Vercel. Lokalt brukes `brand.url`. Sjekklisten utenfor koden: `docs/rebrand-sjekkliste.md`.
+- **Den offisielle logoen (desember 2026)** er Senays: den geometriske døra med FRONTDOR i Manrope Medium (500) og taglinen i Manrope SemiBold (600). Vektorer og PNG i `brand-kit/identitet/`, laget av `scripts/brand/make-identity.py` (symbolet er målt i Senays merkevareark; Manrope ligger i `scripts/brand/fonts/`). Merkevaremanualen med alle bruksområder: https://claude.ai/artifact/WjH4VQUxvbtSeFCE9a3don. Nettsiden bruker den (byttet 02.12.2026).
+- **Logoen på nettsiden:**
+  - `<Logo variant="compact|full|symbol" tone="dark|light" lang />` i `src/components/Logo.tsx`.
+  - `compact` (symbol + FRONTDOR) står i menyen og avslutningen.
+  - `full` har taglinen på språket (`lang`) og står i bunnen, på Om oss og på 404-sidene. Under 240 px bredde blir taglinen uleselig, så bruk `compact` på små flater.
+  - Målene kommer fra `src/components/logo-sizes.generated.ts`.
+  - Kildene er `scripts/brand/make-identity.py` (SVG-ene i `public/brand/` og `brand-kit/identitet/`, målene, taglinen per språk i `TAGLINES`; krever shapely, fontTools, uharfbuzz og brotli) og `scripts/brand-assets.mjs` (PNG, favicon, app-ikoner, delingsbilder og sosiale medier med sharp).
+  - `scripts/brand/make-logo.py` lager den gamle logoen (Bodoni) og ligger bare som arkiv.
+- **Delingsbilder:** ett fast bilde per språk (`public/og/frontdor-<språk>.png`) som `src/lib/meta.ts` legger på hver side. Ikke bruk Next-konvensjonen `opengraph-image`: sider med egne openGraph-data overskriver den, og står da uten bilde.
+- **Farger:** Deep Navy #071831 (hovedfarge), Pure White #FFFFFF (bakgrunn og kontrast) og Silver Grey #A6A9B0 (aksent), som tokenene `navy`, `cream` (hvit) og `silver` i `globals.css`. Sølv har 2,3:1 mot hvitt og 7,5:1 mot navy: bruk det på navy bunn og som pynt, aldri som tekst eller viktige ikoner på hvitt (der brukes navy). Ingen blå aksent. **Fonter** (`src/lib/fonts.ts`): Manrope SemiBold til overskrifter (`font-display`, samme familie som ordmerket) og Inter til tekst. Bodoni Moda brukes bare av eksempelbedriftene med serif-overskrifter (`font-demo-serif`, ikke forhåndslastet).
+- **Skala på PC:** fra 1024 px med mus er rotskriften 80 % (`globals.css`), fordi Senay ville ha hele siden 20 % mindre. Skriv derfor størrelser i rem, ikke px, så de krymper med. Mobil og nettbrett har vanlig størrelse.
+
+## Psykologi på siden (desember 2026)
+
+Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `docs/psykologi.md`.
+
+- **Navnet følger besøkende (IKEA- og self-reference-effekten):** når noen bygger en skisse i byggeren øverst på forsiden, huskes navnet og bransjen i `sessionStorage` (`src/lib/sketch.ts`, bare i nettleseren til fanen lukkes; står på personvernsiden). `PersonalText` viser da navnet i prisoverskriften og avslutningen, og kontaktskjemaet fylles ut.
+- **Ekte fremdrift (endowed progress / målgradient):** `SketchProgress` i avslutningen viser «Skisse ✓ → Gratis utkast → Live», men bare når skissen faktisk er laget.
+- **Trygghet i de to første skjermene:** de fleste ser mest på toppen (NN/g). Linjen under byggeren tar bort risikoen: 0 kr for utkastet, klart innen tre virkedager, ingen binding.
+- **Nysgjerrighet som lukkes med en gang:** overskrifter som stiller et spørsmål og svarer i samme seksjon («Hvor rask er denne siden? Vi målte den.»). Aldri klikkagn.
+- **Lite overraskelsesmoment:** «Vis meg et tilfeldig eksempel» (`RandomDemoLink`).
+- **Forbudt:**
+  - falsk knapphet eller hast (nedtellinger, «bare 2 plasser igjen» som ikke er sant);
+  - oppdiktede anmeldelser eller tall;
+  - skamlegging («Nei takk, jeg vil ikke ha flere kunder»);
+  - popup-er som hindrer lesing;
+  - uendelig scroll.
+
+  Det er ulovlig etter markedsføringsloven og EUs regler mot villedende praksis, og det skader tilliten.
+
+## Språk
+
+Fem språk: norsk på roten, engelsk på `/en`, svensk på `/sv`, dansk på `/da` og finsk på `/fi`. Nordsamisk (`se`) kommer senere.
+
+- **Adressene** står i `src/lib/routes.ts` (`Lang`, `langs`, `langInfo`, `paths`). Svensk, dansk og finsk har lokale adresser (`/sv/priser`, `/da/ydelser`, `/fi/hinnat` …). Bransjen i adressen (`frisor`) er lik på alle språk.
+- **Rutene:** norsk og engelsk har én fil per side. Svensk, dansk og finsk har én felles rute per språk: `src/app/(sv)/sv/page.tsx` (forsiden) og `src/app/(sv)/sv/[...path]/page.tsx`, som kaller `localRoute()` i `src/views/LocalRoute.tsx`.
+- **Teksten:** `src/content/<språk>.ts` (typen `Content`), `demos.<språk>.ts` (de 30 eksempelbedriftene) og `chat.<språk>.ts` (chat-assistenten). TypeScript sier fra hvis noe mangler.
+- **Prisene** står i `priceTable` i `src/content/shared.ts`, og `money(lang)` gir ferdige tekster («4 599 kr», «NOK 4,599», «4.599 NOK»). TODO: beløp i SEK, DKK og EUR fra Senay. Til da viser sv, da og fi den norske prisen, merket «NOK» (aldri bare «kr»).
+- **Språkvelgeren** ligger i menyen (fra 640 px), i mobilmenyen og nederst på hver side, og går til samme side på det andre språket (`translatePath`).
+- **Nytt språk (f.eks. samisk):** legg det til i `routes.ts`, lag `content/<språk>.ts`, `demos.<språk>.ts` og `chat.<språk>.ts`, kopier rute-gruppen `src/app/(sv)`, legg taglinen inn i `brand.ts` og `TAGLINES` i `scripts/brand/make-identity.py`, og lag logoene på nytt (`make-identity.py`, så `brand-assets.mjs`). Samisk trenger `latin-ext` i fontene (`src/lib/fonts.ts`).
+- **Kvalitet:** svensk, dansk og finsk er skrevet nøye, men skal leses av en med språket som morsmål før lansering (TODO).
+
+## Verktøy
+
+MCP-serverne står i `.mcp.json` og er slått på i `.claude/settings.json`. De lastes når en økt starter.
+
+| Verktøy | Hva det gir | Merk |
+|---|---|---|
+| **playwright** (`@playwright/mcp`, låst versjon i `scripts/playwright-mcp.sh`) | Se resultatet: `browser_navigate`, `browser_resize` (390×844 = mobil, 1440×900 = PC), `browser_take_screenshot`, `browser_evaluate`, `browser_console_messages`, `browser_emulate_media` (redusert bevegelse) | Bruker Chromium i `/opt/pw-browsers` med `--no-sandbox` (vi kjører som root). Test uten Claude: `scripts/playwright-mcp.sh --port 8931` |
+| **context7** (`https://mcp.context7.com/mcp`) | Oppdatert dokumentasjon for Motion, React, Tailwind osv.: `resolve-library-id`, så `query-docs` | Den delte gratiskvoten er brukt opp. Trenger en gratis nøkkel fra context7.com, lagret som nettverkshemmelighet for `mcp.context7.com` (Authorization: Bearer). For Next.js: bruk `node_modules/next/dist/docs/` |
+| Figma (connector) | Lese rammer eieren designer | View-sete: bare 6–20 kall i måneden. Bruk sparsomt |
+| Vercel (connector) | Utrullinger og logger | Må kobles til i den nye Claude-kontoen, med Vercel-kontoen som eier prosjektet |
+| Bilder | Eksempelsidene: `public/demo/<slug>-hero.jpg` osv. (se README) | Pexels API er valgt (gratis), men venter på nøkkel: header `Authorization: <nøkkel>` uten prefiks for `api.pexels.com`, og `images.pexels.com` må åpnes i nettverket. Last ned og legg bildene i `public/` – aldri lenk direkte. Higgsfield er nesten tom for kreditter |
+
+Lokal testing: `npm run build`, så `npx next start -p 3200`. Stopp gamle servere først (`pkill -f next-server`). En gammel server som fortsatt kjører, viser gammel HTML som peker på filer som ikke finnes lenger, og alle målinger blir feil.
+
+## Bevegelse
+
+Ett felles system for Frontdor-siden og alle eksempelsidene. Biblioteket er **Motion** (`motion`, låst versjon i `package.json`), men bare de små delene.
+
+| Fil | Innhold |
+|---|---|
+| `src/lib/motion/presets.ts` | `EASE`, `DURATION` (0.2 / 0.4 / 0.6 s), `DISTANCE` (24 px PC, 12 px mobil), `STAGGER` (0.08 s), presetene `fade`, `slideUp`, `scale` |
+| `src/app/globals.css` | De samme verdiene som CSS-variabler (`--motion-ease`, `--motion-fast/base/slow`, `--motion-distance`), Tailwind-klassen `ease-calm`, det skjulte utgangspunktet (`[data-motion-pending]`), sideovergangene og reglene for redusert bevegelse |
+| `src/lib/motion/engine.ts` | `reveal()` og `revealWithCss()` – motoren. Henter `motion/mini` (3 kB) først når siden er ferdig lastet |
+| `src/lib/motion/parallax.ts` | `parallax()` med `scroll` fra hovedpakken. Lastes bare med `import()` på store skjermer |
+| `src/components/motion/` | `Reveal`, `Stagger`, `ScrollParallax`, `PageTransition`, `useReducedMotion`, `useIsSmallScreen`, `useMediaQuery` |
+| `src/app/(no)/template.tsx`, `src/app/(en)/en/template.tsx` | Sideovergangene (lages på nytt ved hver navigasjon) |
+| `src/components/demo/DemoMotion.tsx` + `demo-motion.css` | Eksempelsidene: merk elementer med `data-motion="rise"`, `"stagger"` eller `"image"` |
+
+### Slik brukes det
+
+```tsx
+import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
+
+// Tones inn når det scrolles til syne (standard: slideUp, 600 ms).
+<Reveal>…</Reveal>
+<Reveal preset="fade" delay={120} className="lg:col-span-7">…</Reveal>
+
+// Barna kommer etter hverandre. Rader i et rutenett kommer samlet, på mobil kort for kort.
+<Stagger as="ul" className="grid gap-6 md:grid-cols-3" step={80}>
+  {items.map((item) => <li key={item.id}>…</li>)}
+</Stagger>
+
+// Rolig parallakse, bare fra 1024 px. Gjør laget litt større enn rammen, så kantene aldri vises.
+<div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+  <ScrollParallax amount={20} className="absolute inset-x-0 -inset-y-6">
+    <Image src={…} alt="" fill className="object-cover" />
+  </ScrollParallax>
+</div>
+```
+
+- **Toppen av siden** (det første man ser) animeres med CSS, ikke med JavaScript: `.hero-in` + `.hero-in-2/3/4`, `.word-rise` (forsiden), `.dm-rise` + `.dm-d1–d4` (eksempelsidene). De starter på opasitet 0.01, aldri 0, så nettleseren regner innholdet som synlig med en gang (LCP).
+- **Egen kode:** `useEffect(() => reveal(el, { preset: "scale" }), [])`. Funksjonen returnerer oppryddingen selv.
+- **Sideoverganger** er automatiske for alle lenker (React `<ViewTransition>`). Den gamle siden tones ut på 200 ms, og den nye tones inn og glir 12 px opp på 400 ms. Nettlesere uten støtte bytter side som vanlig.
+- **Små overganger** i Tailwind: `transition-… duration-200 ease-calm`. Felles knappeklasser står i `src/lib/ui.ts`.
+
+### Reglene (må holdes)
+
+1. **Rolig, mykt og premium.** Én kurve (`--motion-ease` / `EASE` / `ease-calm`) og tre varigheter.
+2. **Aldri sprett.** Ingen kurve eller keyframe går forbi målet og tilbake (ikke `cubic-bezier` med y over 1, ingen `scale(1.08)` på vei til 1). Feilristingen i skjemaet (`.shake`) er det eneste unntaket.
+3. **Siden ser ferdig ut uten animasjon.** Serveren viser alt. Bare innhold under skjermkanten skjules, og bare av JavaScript (`data-motion-pending`). Uten JavaScript, ved utskrift og ved redusert bevegelse vises alt.
+4. **`prefers-reduced-motion`: ingenting beveger seg.** Hver ny CSS-animasjon skal ha `motion-reduce:` eller en linje i reduced-motion-blokken i `globals.css`. Også løkker som `animate-pulse`.
+5. **Mobil:** kortere avstand (12 px), ingen parallakse, mindre zoom.
+6. **Lighthouse (mobil) skal ikke under 90** på `/`, `/en`, `/priser` og `/demo/frisor`. All JavaScript som lastes ved oppstart, forsinker LCP i målingen, så hver kB teller.
+7. **Ingen Motion-kode ved oppstart.** Motoren henter `motion/mini` med `import()` etter at siden er lastet (ingenting animeres før man scroller). Hovedpakken (`import … from "motion"`) bare i filer som lastes med `import()`: Turbopack klarer ikke å fjerne ubrukt kode fra den (målt: 25–54 kB ekstra). Ikke bruk `motion/react` / `<motion.div>` (rundt 43 kB). Statisk `import { animate } from "motion/mini"` kostet 3–4 kB ved oppstart og nok til at forsiden falt under 90.
+8. **Toppbildet på en side** (LCP) skal ha `preload`, ikke lazy loading. `DemoSite` har `preloadHero` til dette, bare på selve eksempelsiden.
+
+### Sjekk før du pusher
+
+```bash
+npx tsc --noEmit && npm run lint && npm run build
+npx next start -p 3200 &
+node scripts/motion-check.mjs   # uten JS, redusert bevegelse, alt synlig etter scrolling, parallakse, sideoverganger
+```
+
+Lighthouse (mobil): ta median av minst tre kjøringer. Én kjøring svinger ±3–4 poeng. Sammenlign helst gammel og ny versjon vekselvis på to porter.
+
+Målt 17.11.2026 (Lighthouse 13.5, mobil, lokal produksjonsbygg):
+
+| Side | Før bevegelsessystemet | Etter |
+|---|---|---|
+| `/` | 89–91 | 91 |
+| `/en` | 90–91 | 90–93 |
+| `/priser` | 94 | 93 |
+| `/demo/frisor` | 91 | 91 |
+
+JavaScript ved oppstart: +0,9–1,5 kB gzip per side (174,4 → 175,9 kB på forsiden).
+
+Målt 01.12.2026 etter fem språk og kortere forside (Lighthouse 13.5, mobil, median av tre, produksjonsbygg med `VERCEL_ENV=production`):
+
+| Side | Hastighet | Tilgjengelighet | Beste praksis | SEO |
+|---|---|---|---|---|
+| `/` | 91 (92, 90, 91) | 100 | 100 | 100 |
+| `/en` | 90 (89, 90, 92) | 100 | 100 | 100 |
+| `/sv` | 92 (90, 92, 95) | 100 | 100 | 100 |
+| `/priser` | 91 (91, 97, 91) | 100 | 100 | 100 |
+| `/demo/frisor` | 93 (92, 93, 93) | 100 | 100 | 69 (noindex med vilje) |
+
+Mål med et bygg der `VERCEL_ENV=production`, ellers trekker noindex SEO-tallet ned på alle sider.
+
+Målt 02.12.2026 etter psykologi-endringene (samme oppsett): `/` 90 (93, 89, 90), `/en` 90, `/sv` 90, `/priser` 94, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
+
+Målt 02.12.2026 etter den nye merkevaren (Manrope og Inter i stedet for Bodoni og Jost, samme oppsett):
+- `/` 92 (92, 96, 92; en første kjøring mot kald server ga 45 og er målt på nytt);
+- `/en` 92;
+- `/sv` 93;
+- `/priser` 96;
+- `/demo/frisor` 93.
+
+Tilgjengelighet, beste praksis og SEO er uendret.

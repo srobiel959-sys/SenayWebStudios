@@ -2,10 +2,10 @@ import type { Content } from "@/content";
 import { href, type Lang } from "@/lib/routes";
 import { container } from "@/lib/ui";
 import { CompareCards } from "./CompareCards";
-import { Reveal } from "./Reveal";
+import { Reveal } from "@/components/motion";
 import { SectionHeading } from "./SectionHeading";
 
-// «Andre byråer» mot «Senay Studio», side om side.
+// «Andre byråer» mot Frontdor, side om side.
 
 export function AgencyCompare({ lang, c }: { lang: Lang; c: Content }) {
   const a = c.agencies;
