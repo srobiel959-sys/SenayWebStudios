@@ -87,6 +87,21 @@ export function LiveBuilder({
   const shownName = name.trim() || labels.fallbackName;
   const demo = { ...localizeDemo(chosen, lang), name: shownName };
   const done = stage >= labels.steps.length - 1;
+
+  // Peak-end: på lave skjermer kan knappen havne under kanten når siden står ferdig. Den
+  // scrolles da så vidt inn, men bare hvis rammen fortsatt er i bildet (ingen trekking tilbake).
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const panel = doneRef.current;
+    const frame = panel?.closest(".build-frame");
+    if (!panel || !frame) return;
+    const f = frame.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    if (f.top < innerHeight && f.bottom > 0 && p.bottom > innerHeight) {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    }
+  }, [done, run]);
   // Rammen retter seg ut fra perspektivet så snart kunden tar byggeren i bruk.
   const active = typing || name !== "" || stage >= 0;
   const contactHref = `${contactPath}?${new URLSearchParams({ bedrift: name.trim(), bransje: industryPhrase(chosen, lang) }).toString()}`;
@@ -202,7 +217,8 @@ export function LiveBuilder({
                 </ol>
               ) : (
                 <div
-                  className="build-done flex flex-col items-center gap-4 rounded-[1.5rem] border border-line bg-white/95 p-5 text-center shadow-[0_24px_60px_-24px_rgba(7,24,49,0.45)] backdrop-blur sm:flex-row sm:justify-between sm:text-left"
+                  ref={doneRef}
+                  className="build-done scroll-mb-20 flex flex-col items-center gap-4 rounded-[1.5rem] border border-line bg-white/95 p-5 text-center shadow-[0_24px_60px_-24px_rgba(7,24,49,0.45)] backdrop-blur sm:flex-row sm:justify-between sm:text-left"
                 >
                   <p className="text-balance">
                     <span className="font-medium">{labels.doneTitle}</span>{" "}
