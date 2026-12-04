@@ -114,7 +114,7 @@ export const da: Content = {
     srPreview: "Forhåndsvisning af hjemmesiden for {navn}.",
     doneTitle: "Det her er en hurtig skitse.",
     doneText: `Den rigtige hjemmeside laver vi gratis inden for ${draftDays} arbejdsdage.`,
-    doneCta: "Lav min hjemmeside",
+    doneCta: "Få dette som gratis udkast",
     contactMessage: "Jeg vil gerne have en hjemmeside som skitsen, til {bransje}.",
   },
   industry: {

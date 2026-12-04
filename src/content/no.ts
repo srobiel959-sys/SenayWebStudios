@@ -119,7 +119,7 @@ export const no = {
     srPreview: "Forhåndsvisning av nettsiden for {navn}.",
     doneTitle: "Dette er en rask skisse.",
     doneText: `Den ekte nettsiden lager vi gratis innen ${draftDays} virkedager.`,
-    doneCta: "Lag nettsiden min",
+    doneCta: "Få dette som gratis utkast",
     contactMessage: "Jeg vil ha en nettside som skissen for {bransje}.",
   },
   // Egne sider per bransje (/nettside-for/[slug]). {bransje} byttes ut med bransjenavnet.

@@ -122,7 +122,7 @@ export const en: Content = {
     srPreview: "Preview of the website for {navn}.",
     doneTitle: "This is a quick sketch.",
     doneText: `We build the real website for free within ${draftDays} business days.`,
-    doneCta: "Build my website",
+    doneCta: "Get this as a free draft",
     contactMessage: "I would like a website like the sketch for {bransje}.",
   },
   industry: {

@@ -116,7 +116,7 @@ export const fi: Content = {
     srPreview: "Kotisivujen esikatselu: {navn}.",
     doneTitle: "Tämä on nopea luonnos.",
     doneText: `Teemme oikeat kotisivut ilmaiseksi ${draftDays} arkipäivän kuluessa.`,
-    doneCta: "Tee kotisivuni",
+    doneCta: "Saa tämä ilmaisena luonnoksena",
     contactMessage: "Haluaisin luonnoksen kaltaiset kotisivut, jotka sopivat {bransje}.",
   },
   industry: {
