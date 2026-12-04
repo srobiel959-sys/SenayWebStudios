@@ -1,14 +1,15 @@
 import Link from "next/link";
 import type { Content } from "@/content";
 import { href, type Lang } from "@/lib/routes";
-import { btnArrowLight, btnSecondaryLight, container } from "@/lib/ui";
+import { btnArrowLight, container } from "@/lib/ui";
 import { ArrowCircle } from "./Icons";
 import { Logo } from "./Logo";
 import { PersonalText } from "./personal/PersonalText";
 import { SketchProgress } from "./personal/SketchProgress";
 import { Reveal } from "@/components/motion";
 
-// Avsluttende oppfordring nederst på sidene: et mørkeblått kort med hvit tekst.
+// Avsluttende oppfordring nederst på sidene: et mørkeblått kort med hvit tekst og én knapp
+// (peak-end og Hick: siste seksjon før bunnen slutter med ett tydelig valg).
 // signature (forsiden): logoen i hvitt og slagordet over overskriften, som en signatur.
 
 export function CtaBand({ lang, c, signature }: { lang: Lang; c: Content; signature?: { slogan: string | null } }) {
@@ -30,13 +31,10 @@ export function CtaBand({ lang, c, signature }: { lang: Lang; c: Content; signat
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-base text-cream-muted sm:mt-7 sm:text-lg">{c.cta.lead}</p>
             <SketchProgress lead={c.personal.progressLead} steps={c.personal.progressSteps} />
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-11 sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-8 flex flex-col items-stretch justify-center sm:mt-11 sm:flex-row sm:items-center">
               <Link href={href(lang, "contact")} className={btnArrowLight}>
                 {c.cta.primary}
                 <ArrowCircle tone="light" />
-              </Link>
-              <Link href={href(lang, "pricing")} className={btnSecondaryLight}>
-                {c.cta.secondary}
               </Link>
             </div>
           </div>

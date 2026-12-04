@@ -31,7 +31,7 @@
   --motion-ease: cubic-bezier(0.32, 0.72, 0, 1); /* rolig ease-out, aldri forbi målet */
   --motion-fast: 200ms;
   --motion-base: 400ms;
-  --motion-slow: 600ms;
+  --motion-slow: 500ms; /* store flater: aldri over 500 ms */
   --motion-distance: 24px;
 }
 @media (max-width: 767px) {
@@ -88,10 +88,16 @@ body {
   color: var(--color-cream);
 }
 
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-  border-radius: 2px;
+/* Fokusring: navy på lys bunn, hvit på navy bunn. I @layer base, så Tailwind-klassene vinner
+   (rundingen følger elementet, og outline-none virker der fokus flyttes med kode). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+  .bg-navy :focus-visible {
+    outline-color: var(--color-cream);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -117,16 +123,17 @@ body {
   }
 }
 
-/* Sideoverganger (src/components/motion/PageTransition.tsx). Den gamle siden tones raskt ut,
-   den nye tones inn og glir 12 px opp. Klikk går rett gjennom mens overgangen spilles. */
+/* Sideoverganger (src/components/motion/PageTransition.tsx): ren fade, uten forskyvning og
+   uten forsinkelse. Den gamle siden tones ut på 150 ms, den nye inn på 220 ms.
+   Klikk går rett gjennom mens overgangen spilles. */
 ::view-transition {
   pointer-events: none;
 }
 ::view-transition-old(.page-exit) {
-  animation: var(--motion-fast) var(--motion-ease) both page-out;
+  animation: 150ms var(--motion-ease) both page-out;
 }
 ::view-transition-new(.page-enter) {
-  animation: var(--motion-base) var(--motion-ease) 60ms both page-in;
+  animation: 220ms var(--motion-ease) both page-in;
 }
 @keyframes page-out {
   to {
@@ -136,11 +143,11 @@ body {
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
   }
 }
 
-/* Toppen av hver side tones inn ved lasting. */
+/* Toppen av siden tones inn ved første sidevisning i økta: 400 ms, 60 ms mellom hvert ledd.
+   Etter det står den ferdig med en gang (data-intro settes av skriptet i RootShell.tsx). */
 @keyframes hero-in {
   from {
     /* 0.01 i stedet for 0, så nettleseren regner teksten som synlig med en gang (raskere LCP). */
@@ -153,16 +160,20 @@ body {
   }
 }
 .hero-in {
-  animation: hero-in 700ms var(--motion-ease) both;
+  animation: hero-in var(--motion-base) var(--motion-ease) both;
 }
 .hero-in-2 {
-  animation-delay: 80ms;
+  animation-delay: 60ms;
 }
 .hero-in-3 {
-  animation-delay: 160ms;
+  animation-delay: 120ms;
 }
 .hero-in-4 {
-  animation-delay: 240ms;
+  animation-delay: 180ms;
+}
+html[data-intro="done"] .hero-in,
+html[data-intro="done"] .word-rise {
+  animation: none;
 }
 
 /* Forsiden: ordene i overskriften reiser seg ett og ett bak en usynlig maske. */
@@ -185,10 +196,11 @@ body {
 }
 .word-rise {
   display: inline-block;
-  animation: word-rise 900ms var(--motion-ease) both;
+  animation: word-rise var(--motion-base) var(--motion-ease) both;
 }
 
-/* Scroll-hint i heroen: en lysstripe som glir nedover. */
+/* Scroll-hint i heroen: en ensfarget navy-strek som glir nedover to ganger og så stopper.
+   (Brukes ikke på siden i dag; hintet ble tatt bort da byggeren kom inn i toppen.) */
 @keyframes scroll-line {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100%); }
@@ -197,8 +209,26 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent, var(--color-navy), transparent);
-  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  background: var(--color-navy);
+  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) 2;
+}
+
+/* FAQ (Faq.tsx): svaret åpner og lukker med en høydeovergang på 250 ms, og et nytt klikk midt i
+   snur den. Markupen er vanlige <details>, så tastatur og skjermleser virker som før.
+   Nettlesere uten ::details-content åpner og lukker straks, som før. */
+.faq-item::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 250ms var(--motion-ease),
+    content-visibility 250ms var(--motion-ease) allow-discrete;
+}
+.faq-item[open]::details-content {
+  grid-template-rows: 1fr;
+}
+.faq-answer {
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Prosesslinja: steg som ikke er nådd ennå, er litt dempet (se ProcessLine.tsx),
@@ -206,11 +236,11 @@ body {
 .process-line .process-body,
 .process-line .process-dot {
   transition:
-    opacity 0.7s var(--motion-ease),
-    background-color 0.5s ease,
-    border-color 0.5s ease,
-    color 0.5s ease,
-    box-shadow 0.5s ease;
+    opacity var(--motion-base) var(--motion-ease),
+    background-color var(--motion-base) var(--motion-ease),
+    border-color var(--motion-base) var(--motion-ease),
+    color var(--motion-base) var(--motion-ease),
+    box-shadow var(--motion-base) var(--motion-ease);
 }
 .process-line[data-ready] [data-step]:not([data-lit]) .process-body {
   opacity: 0.84;
@@ -227,14 +257,14 @@ body {
 /* Tilbakemelding (prinsippene for UX og animasjon)                    */
 /* ------------------------------------------------------------------ */
 
-/* Pilen i knappene glir litt frem. */
+/* Pilen i knappene glir litt frem (200 ms, som resten av hover). */
 @keyframes arrow-nudge {
   from { transform: none; }
   to { transform: translateX(3px); }
 }
 .group:hover .arrow-nudge,
 .group:focus-visible .arrow-nudge {
-  animation: arrow-nudge 420ms var(--motion-ease) both;
+  animation: arrow-nudge var(--motion-fast) var(--motion-ease) both;
 }
 
 /* Feil i et felt: en kort risting (exaggerated feedback). */
@@ -256,7 +286,16 @@ body {
 }
 .check-draw path {
   stroke-dasharray: 24;
-  animation: check-draw 450ms 120ms var(--motion-ease) both;
+  animation: check-draw 300ms 120ms var(--motion-ease) both;
+}
+
+/* Takk-panelet i kontaktskjemaet vokser ut fra knappen (transform-origin settes i ContactForm). */
+@keyframes thanks-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.thanks-in {
+  animation: thanks-in 300ms var(--motion-ease) both;
 }
 
 /* Små ting som dukker opp: tones inn og vokser rolig på plass (aldri forbi målet). */
@@ -276,7 +315,7 @@ body {
 .build-frame {
   transform: perspective(1600px) rotateX(7deg) scale(0.97);
   transform-origin: 50% 100%;
-  transition: transform 700ms var(--motion-ease);
+  transition: transform var(--motion-slow) var(--motion-ease);
 }
 .build-frame[data-active] {
   transform: none;
@@ -322,7 +361,7 @@ body {
   100% { opacity: 1; transform: none; }
 }
 .build-done {
-  animation: build-done 600ms var(--motion-ease) both;
+  animation: build-done var(--motion-slow) var(--motion-ease) both;
 }
 
 /* Adressefeltet blinker kort når navnet endres (secondary action). */
@@ -331,10 +370,10 @@ body {
   100% { background-color: var(--color-sand); }
 }
 .url-flash {
-  animation: url-flash 600ms var(--motion-ease) both;
+  animation: url-flash 300ms var(--motion-ease) both;
 }
 
-/* Skrivemarkør etter navnet i forhåndsvisningen mens kunden skriver. */
+/* Skrivemarkør etter navnet i forhåndsvisningen mens kunden skriver (og i Google-historien). */
 @keyframes caret-blink {
   0%, 45% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -346,7 +385,17 @@ body {
   margin-left: 3px;
   vertical-align: -0.15em;
   background: currentColor;
-  animation: caret-blink 1s steps(1) infinite;
+  /* Blinker fem ganger og blir så stående (ingen evig løkke). */
+  animation: caret-blink 1s steps(1) 5;
+}
+
+/* Chatten «skriver»: tre prikker som pulserer rolig (opasitet, ingen sprett), bare mens den svarer. */
+@keyframes typing-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.typing-dot {
+  animation: typing-dot 900ms ease-in-out infinite;
 }
 
 /* Chatvinduet åpner seg fra knappen i hjørnet, i en bue (moving in arcs). */
@@ -359,7 +408,7 @@ body {
   animation: chat-open 380ms var(--motion-ease) both;
 }
 
-/* Logoen på 404-sidene «tegnes» fram diagonalt. */
+/* Logoen på 404-sidene «tegnes» fram diagonalt (første lasting: 500 ms, ingen forsinkelse). */
 @keyframes logo-draw {
   from {
     clip-path: polygon(0 100%, 0 100%, 0 100%);
@@ -371,20 +420,7 @@ body {
   }
 }
 .logo-draw {
-  animation: logo-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 300ms both;
-}
-
-/* Rolig overgang når man bytter eksempel i galleriet. */
-@keyframes demo-swap {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.demo-swap {
-  animation: demo-swap 450ms ease-out both;
+  animation: logo-draw var(--motion-slow) cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 /* Små, rolige bevegelser i bransjeillustrasjonene (demo-galleriet). */
@@ -441,9 +477,6 @@ body {
   .demo-scene * {
     animation: none !important;
   }
-  .demo-swap {
-    animation: none;
-  }
   [data-motion-pending] {
     opacity: 1 !important;
     transform: none !important;
@@ -454,20 +487,27 @@ body {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+  /* Samme spesifisitet som regelen over, ellers vinner den. */
+  .group:hover .arrow-nudge,
+  .group:focus-visible .arrow-nudge,
   .hero-in,
   .build-done,
-  .arrow-nudge,
   .shake,
   .check-draw path,
   .pop,
   .build-chip[data-on],
   .url-flash,
   .build-caret,
+  .typing-dot,
+  .thanks-in,
   .chat-open,
   .logo-draw,
   .word-rise,
   .scroll-line::after {
     animation: none;
+  }
+  .faq-item::details-content {
+    transition: none;
   }
   .build-frame,
   .build-stage,
@@ -477,6 +517,11 @@ body {
     transition: none;
   }
   [data-building] .hero-dim {
+    opacity: 1;
+  }
+  /* Samme spesifisitet som positurene over, ellers vinner de. */
+  .build-stage[data-stage] {
+    filter: none;
     opacity: 1;
   }
 }

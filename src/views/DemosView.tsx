@@ -45,7 +45,7 @@ export function DemosView({ lang }: { lang: Lang }) {
                             </span>
                             <span
                               aria-hidden="true"
-                              className="text-ink-muted transition-[translate,color] group-hover:translate-x-1 group-hover:text-navy"
+                              className="text-ink-muted transition-[translate,color] duration-200 ease-calm group-hover:translate-x-1 group-hover:text-navy motion-reduce:group-hover:translate-x-0"
                             >
                               →
                             </span>

@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { getContent } from "@/content";
 import { demos, getDemo, industryPhrase, type Demo } from "@/content/demos";
 import { demoHref, href, industryHref, type Lang } from "@/lib/routes";
-import { card, btnArrow, btnSecondary, container, kicker } from "@/lib/ui";
+import { card, btnArrow, btnSecondary, container, kicker, press } from "@/lib/ui";
 
 // Egen side per bransje («Nettside for frisør»), laget for å bli funnet på Google.
 // All tekst er felles; bare bransjenavnet, eksemplet og listen over behov varierer.
@@ -84,7 +84,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
             <p className="text-sm text-ink-muted">{t.exampleNote}</p>
             <Link href={demoHref(lang, demo.slug)} className="group -my-2 inline-flex min-h-11 shrink-0 items-center gap-2 font-medium">
               {t.openExample}
-              <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowIcon className="h-4 w-4 transition-transform duration-200 ease-calm group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
             </Link>
           </div>
         </div>
@@ -123,7 +123,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
                 <li key={d.slug}>
                   <Link
                     href={industryHref(lang, d.slug)}
-                    className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm transition-colors duration-150 hover:border-navy/30 hover:bg-navy/5"
+                    className={`inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm hover:border-navy/30 hover:bg-navy/5 ${press}`}
                   >
                     {fillIndustry(t.eyebrow, d, lang)}
                   </Link>

@@ -1,7 +1,9 @@
 /* Bevegelse i eksempelsidene (DemoSite + DemoMotion). Samme kurve og varigheter som
    Frontdor-siden (--motion-* i globals.css). Rolig og kort, og helt av ved redusert bevegelse. */
 
-/* Toppen: teksten kommer inn trinnvis, bildet «puster» rolig inn. */
+/* Toppen: teksten kommer inn trinnvis (500 ms, 60 ms mellom), bildet «puster» rolig inn.
+   Ken Burns-bildet (1,6 s) er et bevisst unntak fra grensen på 500 ms: det er stemning i de
+   oppdiktede eksempelsidene, skjer én gang per visning og hindrer ingenting. */
 @keyframes dm-rise {
   from {
     opacity: 0.01;
@@ -13,12 +15,12 @@
   }
 }
 .dm-rise {
-  animation: dm-rise 700ms var(--motion-ease) both;
+  animation: dm-rise var(--motion-slow) var(--motion-ease) both;
 }
-.dm-d1 { animation-delay: 80ms; }
-.dm-d2 { animation-delay: 160ms; }
-.dm-d3 { animation-delay: 240ms; }
-.dm-d4 { animation-delay: 320ms; }
+.dm-d1 { animation-delay: 60ms; }
+.dm-d2 { animation-delay: 120ms; }
+.dm-d3 { animation-delay: 180ms; }
+.dm-d4 { animation-delay: 240ms; }
 
 @keyframes dm-kenburns {
   from {
@@ -59,7 +61,7 @@
 .demo-motion .dm-draw path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+  transition: stroke-dashoffset var(--motion-slow) cubic-bezier(0.65, 0, 0.35, 1);
 }
 .demo-motion [data-motion-pending] .dm-draw path {
   stroke-dashoffset: 1;
@@ -67,11 +69,11 @@
 
 /* Bilder avsløres nedenfra med et lite zoom ut. */
 .demo-motion [data-motion="image"] {
-  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: clip-path var(--motion-slow) cubic-bezier(0.65, 0, 0.35, 1);
   clip-path: inset(0 0 0 0 round 1.5rem);
 }
 .demo-motion [data-motion="image"] img {
-  transition: transform 1.4s var(--motion-ease);
+  transition: transform var(--motion-slow) var(--motion-ease);
 }
 .demo-motion [data-motion="image"][data-motion-pending] {
   opacity: 1;
@@ -108,6 +110,13 @@
   animation: dm-pulse 2.2s ease-out infinite;
 }
 
+/* Løkkene står på pause utenfor skjermen (DemoMotion.tsx setter data-paused). */
+.dm-pulse[data-paused],
+.dm-sheen[data-paused]::before,
+.demo-scene[data-paused] [class*="scene-"] {
+  animation-play-state: paused;
+}
+
 /* Myk overgang når man bytter bransje i galleriet. */
 /* Bruker «translate», så skaleringen (transform) på forhåndsvisningen ikke overstyres. */
 @keyframes dm-swap {
@@ -121,7 +130,7 @@
   }
 }
 .dm-swap {
-  animation: dm-swap 0.55s var(--motion-ease) both;
+  animation: dm-swap 300ms var(--motion-ease) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

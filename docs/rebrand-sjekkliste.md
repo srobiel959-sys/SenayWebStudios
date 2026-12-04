@@ -5,7 +5,7 @@ Koden er klar på grenene `feat/frontdor-norden` (navnet uten ø) og `feat/lokal
 ## Før pull requesten merges
 - [ ] **Kjøp domenet** `frontdor.no` (for eksempel hos Domeneshop). Vurder også `frontdor.se`, `.dk` og `.fi`, som kan videresende til `frontdor.no/sv`, `/da` og `/fi`.
 - [ ] **Koble `frontdor.no` til Vercel-prosjektet:** Settings → Domains. Følg DNS-oppskriften Vercel viser.
-- [ ] **Sett opp e-postvideresending** for `post@frontdor.no` hos Domeneshop, til e-posten du leser.
+- [ ] **Valgfritt: e-post på domenet.** Siden bruker `post.frontdor@gmail.com` nå. Vil du ha `post@frontdor.no`, sett opp videresending hos Domeneshop til Gmail-adressen, og be Claude bytte `email` i `src/content/brand.ts`.
 - [ ] **Sjekk** at https://frontdor.no viser forhåndsvisningen eller produksjonen. Nettsiden peker allerede
   dit (kanonisk adresse, sidekart, delingsbilder), så merge først når domenet virker.
 
@@ -15,7 +15,7 @@ Koden er klar på grenene `feat/frontdor-norden` (navnet uten ø) og `feat/lokal
   eller send dem til Claude.
 
 ## Tjenester og kontoer
-- [ ] **Formspree:** nytt navn på skjemaet, og ny e-postadresse det sender til. Skjema-ID-en kan stå.
+- [ ] **Formspree:** nytt navn på skjemaet, og la det sende til `post.frontdor@gmail.com`. Skjema-ID-en kan stå.
 - [ ] **Stripe:** bedriftsnavn, navnet som vises på kortutskriften, og e-post.
 - [ ] **Instagram, Facebook og LinkedIn:** navn, brukernavn, profilbilde og forsidebilde
   (ligger klare i `brand-kit/social/`).

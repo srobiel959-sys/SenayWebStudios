@@ -4,7 +4,7 @@ import { container } from "@/lib/ui";
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "../SectionHeading";
 
-// Fire målte Lighthouse-tall som ringer, i samme stil som Google viser dem.
+// Fire målte Lighthouse-tall som ringer, i samme stil som Google viser dem, men i navy (merkevaren).
 
 type Key = keyof typeof lighthouse.scores;
 const order: Key[] = ["performance", "accessibility", "bestPractices", "seo"];
@@ -14,7 +14,7 @@ function Ring({ value }: { value: number }) {
   const length = 2 * Math.PI * r;
   return (
     <svg viewBox="0 0 80 80" className="h-14 w-14 sm:h-24 sm:w-24" aria-hidden="true">
-      <circle cx="40" cy="40" r={r} fill="none" stroke="currentColor" strokeWidth="6" className="text-[#0c7d4c]/12" />
+      <circle cx="40" cy="40" r={r} fill="none" stroke="currentColor" strokeWidth="6" className="text-navy/12" />
       <circle
         cx="40"
         cy="40"
@@ -25,9 +25,9 @@ function Ring({ value }: { value: number }) {
         strokeLinecap="round"
         strokeDasharray={`${(value / 100) * length} ${length}`}
         transform="rotate(-90 40 40)"
-        className="text-[#0c7d4c]"
+        className="text-navy"
       />
-      <text x="40" y="47" textAnchor="middle" className="fill-[#0a5c38] font-sans text-[22px] font-medium">
+      <text x="40" y="47" textAnchor="middle" className="fill-navy font-sans text-[22px] font-medium">
         {value}
       </text>
     </svg>

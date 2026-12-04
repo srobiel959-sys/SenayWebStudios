@@ -28,7 +28,7 @@ export function ArrowCircle({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ease-calm group-hover:scale-105 group-active:scale-95 group-active:duration-100 ${
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ease-calm group-hover:scale-105 group-active:scale-95 group-active:duration-100 motion-reduce:group-hover:scale-100 motion-reduce:group-active:scale-100 ${
         tone === "light" ? "bg-navy text-white" : "bg-white/15"
       }`}
     >

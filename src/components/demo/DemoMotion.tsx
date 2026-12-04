@@ -10,7 +10,8 @@ import "./demo-motion.css";
 //   data-motion="stagger"  barna kommer inn etter hverandre
 //   data-motion="image"    bildet avsløres nedenfra (CSS i demo-motion.css)
 // Innhold som allerede er synlig ved lasting, skjules aldri, og ved «redusert bevegelse»
-// står alt stille.
+// står alt stille. Løkkene (den pulserende «åpent»-prikken, lysstripen og illustrasjonene) står
+// på pause når de er utenfor skjermen eller klippet bort i en forhåndsvisning.
 
 export function DemoMotion({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,7 +25,18 @@ export function DemoMotion({ children, className, style }: { children: ReactNode
       ...all('[data-motion="stagger"]').map((list) => reveal(list.children)),
       revealWithCss(all('[data-motion="image"]')),
     ];
-    return () => stops.forEach((stop) => stop());
+    const loops = all(".dm-pulse, .dm-sheen, .demo-scene");
+    const io =
+      loops.length && "IntersectionObserver" in window
+        ? new IntersectionObserver((entries) => {
+            for (const entry of entries) entry.target.toggleAttribute("data-paused", !entry.isIntersecting);
+          })
+        : null;
+    loops.forEach((el) => io?.observe(el));
+    return () => {
+      stops.forEach((stop) => stop());
+      io?.disconnect();
+    };
   }, []);
 
   return (

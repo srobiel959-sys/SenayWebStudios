@@ -24,14 +24,15 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 - **Aldri API-nøkler eller hemmeligheter i `NEXT_PUBLIC_`-variabler eller i koden.** Alt med `NEXT_PUBLIC_` bakes inn i JavaScript som hvem som helst kan lese. Hemmeligheter hører hjemme i miljøvariabler uten prefiks, og leses bare på serveren. (`NEXT_PUBLIC_FORMSPREE_ID` er offentlig med vilje: et skjema-ID, ikke en nøkkel.)
 - **Chat-assistenten bruker ingen AI og ingen API.** Svarene kommer fra kunnskapsbasen (`src/content/chat-knowledge.ts`), matchet i nettleseren (`src/lib/chat-match.ts`). Den koster 0 kr og sender ingenting ut.
 - **Kobles chat-assistenten noen gang til AI, kreves et ja fra Senay først**, og det skal bare skje via en serverrute (route handler), aldri direkte fra nettleseren. Ruten skal ha rate limiting per IP, et tak på API-kostnaden per døgn (ruten slår seg av når taket er nådd) og grenser for lengden på meldingene og samtalen. Nøkkelen ligger bare på serveren.
-- **Tekst fra besøkende vises alltid som ren tekst, aldri som HTML.** Bruk vanlig `{tekst}` i JSX. Aldri `dangerouslySetInnerHTML`, `innerHTML` eller markdown-til-HTML på noe en besøkende har skrevet. (Eneste `dangerouslySetInnerHTML` i dag er `JsonLd.tsx`, med våre egne data og `<` escapet.)
+- **Tekst fra besøkende vises alltid som ren tekst, aldri som HTML.** Bruk vanlig `{tekst}` i JSX. Aldri `dangerouslySetInnerHTML`, `innerHTML` eller markdown-til-HTML på noe en besøkende har skrevet. (`dangerouslySetInnerHTML` finnes bare to steder: `JsonLd.tsx`, med våre egne data og `<` escapet, og inntoningsskriptet i `RootShell.tsx`, som er en fast tekst uten data fra besøkende.)
 - **Kjør `npm audit --omit=dev` før hver lansering.** Den skal vise 0. Funn i utviklerverktøyene (eslint o.l.) havner ikke på nettsiden; fiks dem med `npm audit fix`, aldri `--force` uten å spørre.
 - Videresendinger (`redirect`) bygges aldri direkte fra en adresse brukeren har sendt inn. Se `safePath` og `sameOriginUrl` i `src/proxy.ts`: samme origin, ingen `\` og ingen kontrolltegn.
 - Sikkerhetshodene (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) står i `next.config.ts`. Legger du til en ekstern tjeneste, må den inn i CSP-en, og bare den.
 
 ## Merkevare
 
-- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline og slagord per språk og området (`location`, `area` i tekst, `areasServed` i JSON-LD). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
+- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post, tagline og slagord per språk og området (`location`, `area` i tekst, `areasServed` i JSON-LD). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
+- **E-post (bestemt 04.12.2026):** den offentlige bedriftsadressen er `post.frontdor@gmail.com` (`brand.email`). Den vises i bunnen, på kontakt- og personvernsiden, i chatten og i JSON-LD, og kontaktskjemaet bruker den uten Formspree-ID. Byttes til `post@frontdor.no` når e-post på domenet er satt opp. «Eierens e-postadresse er privat» gjelder eierens private adresse, ikke denne.
 - **Område (bestemt 04.12.2026):** vi leverer i hele Norge. Budskapet er «Nettsider for bedrifter i hele Norge» («across Norway»). Det står i sidetittel, beskrivelse, Om oss og LocalBusiness-JSON-LD (`ProfessionalService`, `areaServed`: Norway). H1 på forsiden er bare «Nettsider for bedrifter». Skriv aldri «hele Norden» eller «across the Nordics» på de offentlige sidene, og ingen andre valutaer eller betalingsløsninger enn Vipps (ikke Swish, MobilePay, SEK, DKK, EUR).
 - **Ukjent er TODO, aldri gjettet:**
   - juridisk navn og org.nr. venter på ENK-registreringen;
@@ -61,6 +62,8 @@ Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `d
 - **Trygghet i de to første skjermene:** de fleste ser mest på toppen (NN/g). Linjen under byggeren tar bort risikoen: 0 kr for utkastet, klart innen tre virkedager, ingen binding.
 - **Nysgjerrighet som lukkes med en gang:** overskrifter som stiller et spørsmål og svarer i samme seksjon («Hvor rask er denne siden? Vi målte den.»). Aldri klikkagn.
 - **Lite overraskelsesmoment:** «Vis meg et tilfeldig eksempel» (`RandomDemoLink`).
+- **Få valg (Hick):** menyen har fire punkter (`menuKeys` i `routes.ts`: Eksempler · Tjenester · Priser · Om oss) og «Gratis utkast». Hvorfor og Prosess er seksjoner på forsiden (`#hvorfor`, `#prosess`) og lenkes fra bunnen. Den siste seksjonen før bunnen (`CtaBand`) har én knapp, og byggeren ender i én knapp: «Få dette som gratis utkast».
+- **En god slutt (peak-end):** når Formspree har tatt imot meldingen, byttes skjemaet med et takk-panel: en navy hake som tegner seg, «Takk, {fornavn}!» og tre steg (Senay tar kontakt innen 1 virkedag, gratis utkast innen 3 virkedager, du bestemmer selv om siden skal gå live). Fokus flyttes til overskriften. Uten Formspree-ID åpnes e-postprogrammet, og linjen sier ærlig at meldingen ikke er sendt før man trykker Send der.
 - **Forbudt:**
   - falsk knapphet eller hast (nedtellinger, «bare 2 plasser igjen» som ikke er sant);
   - oppdiktede anmeldelser eller tall;
@@ -107,7 +110,7 @@ Ett felles system for Frontdor-siden og alle eksempelsidene. Biblioteket er **Mo
 
 | Fil | Innhold |
 |---|---|
-| `src/lib/motion/presets.ts` | `EASE`, `DURATION` (0.2 / 0.4 / 0.6 s), `DISTANCE` (24 px PC, 12 px mobil), `STAGGER` (0.08 s), presetene `fade`, `slideUp`, `scale` |
+| `src/lib/motion/presets.ts` | `EASE`, `DURATION` (0.2 / 0.4 / 0.5 s), `DISTANCE` (24 px PC, 12 px mobil), `STAGGER` (0.08 s), presetene `fade`, `slideUp`, `scale` |
 | `src/app/globals.css` | De samme verdiene som CSS-variabler (`--motion-ease`, `--motion-fast/base/slow`, `--motion-distance`), Tailwind-klassen `ease-calm`, det skjulte utgangspunktet (`[data-motion-pending]`), sideovergangene og reglene for redusert bevegelse |
 | `src/lib/motion/engine.ts` | `reveal()` og `revealWithCss()` – motoren. Henter `motion/mini` (3 kB) først når siden er ferdig lastet |
 | `src/lib/motion/parallax.ts` | `parallax()` med `scroll` fra hovedpakken. Lastes bare med `import()` på store skjermer |
@@ -120,7 +123,7 @@ Ett felles system for Frontdor-siden og alle eksempelsidene. Biblioteket er **Mo
 ```tsx
 import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 
-// Tones inn når det scrolles til syne (standard: slideUp, 600 ms).
+// Tones inn når det scrolles til syne (standard: slideUp, 500 ms).
 <Reveal>…</Reveal>
 <Reveal preset="fade" delay={120} className="lg:col-span-7">…</Reveal>
 
@@ -138,9 +141,29 @@ import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 ```
 
 - **Toppen av siden** (det første man ser) animeres med CSS, ikke med JavaScript: `.hero-in` + `.hero-in-2/3/4`, `.word-rise` (forsiden), `.dm-rise` + `.dm-d1–d4` (eksempelsidene). De starter på opasitet 0.01, aldri 0, så nettleseren regner innholdet som synlig med en gang (LCP).
+- **Hero bare ved første visning i økta:** et lite fast skript i `<head>` (`RootShell`) setter `html[data-intro="done"]` når `sessionStorage['frontdor:intro']` finnes. Da står `.hero-in` og `.word-rise` stille. Første gang settes attributtet 700 ms etter `DOMContentLoaded`, så animasjonen (400 ms, 60 ms mellom leddene) får spille ferdig.
 - **Egen kode:** `useEffect(() => reveal(el, { preset: "scale" }), [])`. Funksjonen returnerer oppryddingen selv.
-- **Sideoverganger** er automatiske for alle lenker (React `<ViewTransition>`). Den gamle siden tones ut på 200 ms, og den nye tones inn og glir 12 px opp på 400 ms. Nettlesere uten støtte bytter side som vanlig.
-- **Små overganger** i Tailwind: `transition-… duration-200 ease-calm`. Felles knappeklasser står i `src/lib/ui.ts`.
+- **Sideoverganger** er automatiske for alle lenker (React `<ViewTransition>`). Bare opasitet: den gamle siden tones ut på 150 ms, den nye inn på 220 ms, uten forsinkelse og uten forskyvning. Nettlesere uten støtte bytter side som vanlig.
+- **Små overganger** i Tailwind: `transition-… duration-200 ease-calm`. Felles knappeklasser står i `src/lib/ui.ts`:
+  - `press`: løft ved hover og 97 % ved trykk, 200 ms. Alle knapper bruker den (eller `btnPrimary`/`btnArrow`/`btnCompact`, som har den innebygd);
+  - `pressFlat`: bare 97 % ved trykk, til knapper i scrollbokser der løftet ville bli klippet;
+  - `pressStates`: bare tilstandene, når overgangslisten må skrives selv (chatknappen);
+  - `ease` (inn) og `easeIn` (ut): det som lukkes, går raskere og med `easeIn`.
+- **Mobilmenyen** (`Header.tsx`): overlegget 200 ms, punktene 25 ms etter hverandre og ferdige innen 300 ms (`itemTiming`), lukking 150 ms samtidig med `easeIn`. Bare CSS-overganger, så den kan avbrytes midt i.
+- **Språkmenyen:** `origin-top-right`, opasitet og `scale` 0.97 → 1 på 160 ms. Esc gir fokus tilbake til knappen.
+- **FAQ** (`Faq.tsx`): vanlig `<details>`, så tastatur og skjermleser er som før. Høyden animeres i CSS med `::details-content` (grid-rader 0fr → 1fr og `content-visibility` med `allow-discrete`, 250 ms). Nettlesere uten støtte åpner og lukker straks.
+- **Løkker** (pulsen, lysstripen og illustrasjonene i eksemplene) står på pause utenfor skjermen (`data-paused` fra `DemoMotion`). Markører blinker et fast antall ganger og blir stående.
+
+### Grensene
+
+| Hva | Grense |
+|---|---|
+| Klikk, hover, menyer, faner, trekkspill | ≤ 300 ms (`--motion-fast` 200 ms er standard) |
+| Hero og store flater (Reveal, takk-panelet, byggeren) | ≤ 500 ms (`--motion-slow`) |
+| Det som brukes ofte (menyer, knapper, sidebytte) | ingen forsinkelse før det starter |
+| Løkker | ingen evige løkker utenom eksempelsidenes scener, og de står på pause utenfor skjermen |
+
+Bevisste unntak: Ken Burns i eksempelbildene (1,6 s, stemning i de oppdiktede sidene), byggeforløpet i byggeren (3 × 420 ms, en fortelling og ikke én overgang) og chatvinduet (380 ms, stor flate).
 
 ### Reglene (må holdes)
 
@@ -198,3 +221,5 @@ Målt 02.12.2026 etter den nye merkevaren (Manrope og Inter i stedet for Bodoni 
 Tilgjengelighet, beste praksis og SEO er uendret.
 
 Målt 04.12.2026 etter lanseringen i Norge (bare norsk og engelsk, ny H1, samme oppsett): `/` 93 (91, 93, 93), `/en` 93, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
+
+Målt 04.12.2026 etter UX- og animasjonsfinpussen (samme oppsett): `/` 92 (92, 92, 92), `/en` 92, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
