@@ -6,7 +6,7 @@ import type { Content } from "@/content";
 import { brand } from "@/content/brand";
 import { demoGroups, demos, localizeDemo, type DemoGroup } from "@/content/demos";
 import { demoHref, type Lang } from "@/lib/routes";
-import { kicker } from "@/lib/ui";
+import { kicker, press, pressFlat } from "@/lib/ui";
 import { ArrowIcon } from "../Icons";
 import { DemoSite } from "./DemoSite";
 import { PreviewBar } from "./PreviewBar";
@@ -37,7 +37,7 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
   };
 
   const tab = (active: boolean) =>
-    `min-h-11 shrink-0 rounded-full px-4 py-2 text-sm transition-[background-color,color,border-color,scale] duration-150 active:scale-[0.96] ${
+    `min-h-11 shrink-0 rounded-full px-4 py-2 text-sm ${pressFlat} ${
       active ? "bg-navy text-cream" : "border border-line text-ink-muted hover:border-navy/30 hover:text-navy"
     }`;
 
@@ -68,7 +68,7 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSlug(d.slug)}
-                    className={`min-h-11 w-full rounded-full px-4 py-2 text-left text-sm transition-colors duration-150 lg:rounded-lg lg:py-2.5 ${
+                    className={`min-h-11 w-full rounded-full px-4 py-2 text-left text-sm lg:rounded-lg lg:py-2.5 ${pressFlat} ${
                       active ? "bg-navy text-cream" : "text-ink-muted hover:bg-navy/5 hover:text-navy"
                     }`}
                   >
@@ -102,10 +102,10 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
             </p>
             <Link
               href={demoHref(lang, current.slug)}
-              className="group inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full border border-navy/20 px-5 py-2.5 font-medium transition-colors hover:border-navy/40 hover:bg-navy/5 sm:self-auto"
+              className={`group inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full border border-navy/20 px-5 py-2.5 font-medium hover:border-navy/40 hover:bg-navy/5 sm:self-auto ${press}`}
             >
               {labels.open}
-              <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowIcon className="h-4 w-4 transition-transform duration-200 ease-calm group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
             </Link>
           </div>
         </div>

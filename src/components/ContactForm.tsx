@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/content";
 import { site } from "@/content/shared";
 import { readSketch } from "@/lib/sketch";
-import { btnArrow } from "@/lib/ui";
+import { btnArrow, press } from "@/lib/ui";
 import { ArrowCircle, CheckIcon } from "./Icons";
 
 // Henvendelser sendes til Formspree (https://formspree.io), som videresender dem på e-post.
@@ -226,7 +226,7 @@ export function ContactForm({ labels, prefillMessage }: { labels: Content["conta
           <button
             type="button"
             onClick={copyEmail}
-            className="mt-3 inline-flex min-h-11 items-center rounded-full border border-navy/20 px-4 py-2 text-navy transition-colors duration-150 hover:border-navy/40 hover:bg-navy/5"
+            className={`mt-3 inline-flex min-h-11 items-center rounded-full border border-navy/20 px-4 py-2 text-navy hover:border-navy/40 hover:bg-navy/5 ${press}`}
           >
             {copied ? (
               <span className="inline-flex items-center gap-1.5">

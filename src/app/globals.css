@@ -251,14 +251,14 @@ html[data-intro="done"] .word-rise {
 /* Tilbakemelding (prinsippene for UX og animasjon)                    */
 /* ------------------------------------------------------------------ */
 
-/* Pilen i knappene glir litt frem. */
+/* Pilen i knappene glir litt frem (200 ms, som resten av hover). */
 @keyframes arrow-nudge {
   from { transform: none; }
   to { transform: translateX(3px); }
 }
 .group:hover .arrow-nudge,
 .group:focus-visible .arrow-nudge {
-  animation: arrow-nudge 420ms var(--motion-ease) both;
+  animation: arrow-nudge var(--motion-fast) var(--motion-ease) both;
 }
 
 /* Feil i et felt: en kort risting (exaggerated feedback). */
@@ -478,9 +478,11 @@ html[data-intro="done"] .word-rise {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+  /* Samme spesifisitet som regelen over, ellers vinner den. */
+  .group:hover .arrow-nudge,
+  .group:focus-visible .arrow-nudge,
   .hero-in,
   .build-done,
-  .arrow-nudge,
   .shake,
   .check-draw path,
   .pop,

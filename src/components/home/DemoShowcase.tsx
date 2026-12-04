@@ -51,7 +51,7 @@ export function DemoShowcase({ lang }: { lang: Lang }) {
                   <span className="block text-sm text-cream-muted">{demo.label[lang]}</span>
                   <span className="mt-1 block font-display text-xl leading-tight sm:text-3xl">{demo.name}</span>
                 </span>
-                <ArrowIcon className="mb-1 hidden h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:block" />
+                <ArrowIcon className="mb-1 hidden h-5 w-5 shrink-0 transition-transform duration-200 ease-calm group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 sm:block" />
               </span>
             </Link>
           </li>

@@ -104,7 +104,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               className="group inline-flex min-h-11 items-center gap-2 font-medium underline decoration-navy/25 underline-offset-8 transition-colors duration-150 hover:decoration-navy"
             >
               {c.demos.allExamples}
-              <ArrowIcon className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
+              <ArrowIcon className="h-4 w-4 transition-transform duration-200 ease-calm group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
             </Link>
             {/* Et lite overraskelsesmoment: hvilken bransje kommer? */}
             <RandomDemoLink
@@ -149,7 +149,7 @@ export function HomeView({ lang }: { lang: Lang }) {
                 className="group mt-4 inline-flex min-h-11 items-center gap-2 font-medium underline decoration-white/30 underline-offset-8 transition-colors duration-150 hover:decoration-white"
               >
                 {numbers.link}
-                <ArrowIcon className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
+                <ArrowIcon className="h-4 w-4 transition-transform duration-200 ease-calm group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
               </Link>
             </div>
           </Stagger>

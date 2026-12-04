@@ -6,6 +6,7 @@ import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEve
 import type { Content } from "@/content";
 import { site } from "@/content/shared";
 import { href, type Lang, type PageKey } from "@/lib/routes";
+import { press, pressStates } from "@/lib/ui";
 import { ArrowIcon } from "./Icons";
 
 // Chat-assistenten: en «Spør oss»-knapp nederst til høyre som åpner et chatvindu.
@@ -177,7 +178,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           inert={tucked || undefined}
-          className={`fixed bottom-4 right-4 z-50 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-navy font-medium text-cream shadow-[0_12px_30px_-12px_rgba(7,24,49,0.6)] ring-1 ring-white/20 transition-[background-color,transform,opacity] duration-300 hover:-translate-y-0.5 hover:bg-navy-soft motion-reduce:hover:translate-y-0 sm:bottom-6 sm:right-6 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 ${
+          className={`fixed bottom-4 right-4 z-50 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-navy font-medium text-cream shadow-[0_12px_30px_-12px_rgba(7,24,49,0.6)] ring-1 ring-white/20 transition-[background-color,translate,scale,opacity] duration-200 ease-calm ${pressStates} hover:bg-navy-soft motion-reduce:transition-none sm:bottom-6 sm:right-6 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 ${
             tucked ? "max-sm:translate-y-20 max-sm:opacity-0" : ""
           }`}
         >
@@ -209,7 +210,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
               type="button"
               onClick={close}
               aria-label={labels.close}
-              className="relative -mr-2 -mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 hover:bg-white/10"
+              className={`relative -mr-2 -mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10 ${press}`}
             >
               <CloseIcon />
             </button>
@@ -242,7 +243,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
                           key={key}
                           href={href(lang, key)}
                           onClick={close}
-                          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-navy/15 bg-navy/[0.04] px-4 py-2 text-sm font-medium text-navy transition-colors duration-150 hover:bg-navy/10"
+                          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-navy/15 bg-navy/[0.04] px-4 py-2 text-sm font-medium text-navy hover:bg-navy/10 ${press}`}
                         >
                           {nav[key]}
                           <ArrowIcon className="h-3.5 w-3.5" />
@@ -275,7 +276,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
                     <button
                       type="button"
                       onClick={() => send(suggestion)}
-                      className="min-h-11 rounded-full border border-navy/15 px-4 py-2 text-left text-sm transition-[background-color,border-color,scale] duration-150 hover:border-navy/30 hover:bg-navy/5 active:scale-[0.96]"
+                      className={`min-h-11 rounded-full border border-navy/15 px-4 py-2 text-left text-sm hover:border-navy/30 hover:bg-navy/5 ${press}`}
                     >
                       {suggestion}
                     </button>
@@ -305,7 +306,7 @@ export function ChatWidget({ lang, labels, nav }: { lang: Lang; labels: Content[
                 type="submit"
                 disabled={busy || !input.trim()}
                 aria-label={labels.send}
-                className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy text-cream transition-[background-color,scale] duration-150 hover:bg-navy-soft active:scale-90 disabled:opacity-40"
+                className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy text-cream hover:bg-navy-soft disabled:opacity-40 ${press}`}
               >
                 <ArrowIcon className="h-5 w-5" />
               </button>

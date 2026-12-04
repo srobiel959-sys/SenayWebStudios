@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content";
 import { href, langInfo, menuKeys, switcherLangs, translatePath, type Lang } from "@/lib/routes";
-import { ease, easeIn } from "@/lib/ui";
+import { btnCompact, ease, easeIn, press } from "@/lib/ui";
 import { Logo } from "./Logo";
 
 // Flytende «glasspille»-meny. På mobil åpnes en meny over hele skjermen der
@@ -115,7 +115,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
               aria-expanded={langOpen}
               aria-controls="sprakvalg"
               onClick={() => setLangOpen((v) => !v)}
-              className="relative inline-flex h-9 items-center gap-1 rounded-full border border-line pl-3 pr-2 text-xs font-medium uppercase tracking-wider text-ink-muted transition-colors duration-200 ease-calm after:absolute after:-inset-1 after:content-[''] hover:border-navy/30 hover:text-navy"
+              className={`relative inline-flex h-9 items-center gap-1 rounded-full border border-line pl-3 pr-2 text-xs font-medium uppercase tracking-wider text-ink-muted ${press} after:absolute after:-inset-1 after:content-[''] hover:border-navy/30 hover:text-navy`}
             >
               {langInfo[lang].short}
               <span className="sr-only"> – {ui.chooseLanguage}</span>
@@ -155,14 +155,14 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
           </div>
           <Link
             href={href(lang, "contact")}
-            className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-navy px-4 text-sm font-medium text-cream transition-[background-color,scale] duration-200 ${ease} hover:bg-navy-soft active:scale-[0.97] max-[389px]:hidden sm:px-5`}
+            className={`${btnCompact} max-[389px]:hidden`}
           >
             <span className="sm:hidden">{ui.requestQuoteShort}</span>
             <span className="hidden sm:inline">{ui.requestQuote}</span>
           </Link>
           <button
             type="button"
-            className="relative inline-flex h-11 w-11 items-center justify-center rounded-full xl:hidden"
+            className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full xl:hidden ${press}`}
             aria-expanded={open}
             aria-controls="mobilmeny"
             onClick={() => setOpen((v) => !v)}
@@ -228,7 +228,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
                 lang={langInfo[l].html}
                 aria-current={l === lang ? "true" : undefined}
                 onClick={close}
-                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm ${
+                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm ${press} ${
                   l === lang ? "border-navy bg-navy text-cream" : "border-line text-ink-muted"
                 }`}
               >
