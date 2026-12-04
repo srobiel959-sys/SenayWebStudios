@@ -193,7 +193,8 @@ html[data-intro="done"] .word-rise {
   animation: word-rise var(--motion-base) var(--motion-ease) both;
 }
 
-/* Scroll-hint i heroen: en lysstripe som glir nedover. */
+/* Scroll-hint i heroen: en ensfarget navy-strek som glir nedover to ganger og så stopper.
+   (Brukes ikke på siden i dag; hintet ble tatt bort da byggeren kom inn i toppen.) */
 @keyframes scroll-line {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100%); }
@@ -202,8 +203,8 @@ html[data-intro="done"] .word-rise {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent, var(--color-navy), transparent);
-  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  background: var(--color-navy);
+  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) 2;
 }
 
 /* FAQ (Faq.tsx): svaret åpner og lukker med en høydeovergang på 250 ms, og et nytt klikk midt i
