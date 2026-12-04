@@ -12,7 +12,9 @@ export const brand = {
   orgNr: null as string | null,
   domain: "frontdor.no",
   url: "https://frontdor.no",
-  email: "post@frontdor.no",
+  // Den offentlige bedriftsadressen (eieren valgte den 04.12.2026).
+  // TODO: bytt til "post@frontdor.no" når e-post på domenet er satt opp og virker.
+  email: "post.frontdor@gmail.com",
   /** Taglinen per språk. Bare den norske er bekreftet av eieren; de andre er oversettelser (TODO: bekreft). */
   tagline: {
     no: "Nettsider for bedrifter",

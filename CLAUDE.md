@@ -31,7 +31,8 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 
 ## Merkevare
 
-- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline og slagord per språk og området (`location`, `area` i tekst, `areasServed` i JSON-LD). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
+- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post, tagline og slagord per språk og området (`location`, `area` i tekst, `areasServed` i JSON-LD). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
+- **E-post (bestemt 04.12.2026):** den offentlige bedriftsadressen er `post.frontdor@gmail.com` (`brand.email`). Den vises i bunnen, på kontakt- og personvernsiden, i chatten og i JSON-LD, og kontaktskjemaet bruker den uten Formspree-ID. Byttes til `post@frontdor.no` når e-post på domenet er satt opp. «Eierens e-postadresse er privat» gjelder eierens private adresse, ikke denne.
 - **Område (bestemt 04.12.2026):** vi leverer i hele Norge. Budskapet er «Nettsider for bedrifter i hele Norge» («across Norway»). Det står i sidetittel, beskrivelse, Om oss og LocalBusiness-JSON-LD (`ProfessionalService`, `areaServed`: Norway). H1 på forsiden er bare «Nettsider for bedrifter». Skriv aldri «hele Norden» eller «across the Nordics» på de offentlige sidene, og ingen andre valutaer eller betalingsløsninger enn Vipps (ikke Swish, MobilePay, SEK, DKK, EUR).
 - **Ukjent er TODO, aldri gjettet:**
   - juridisk navn og org.nr. venter på ENK-registreringen;

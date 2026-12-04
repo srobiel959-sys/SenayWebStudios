@@ -104,9 +104,9 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 **Eieren (utenfor koden).** Mer detaljer i `docs/rebrand-sjekkliste.md`.
 - **Domene og e-post:**
   - kjøp frontdor.no og koble den i Vercel (frontdør.no trengs ikke lenger, siden navnet er uten ø);
-  - e-postvideresending for post@frontdor.no.
+  - e-post: den offentlige adressen er `post.frontdor@gmail.com` (`brand.email`). E-post på domenet (`post@frontdor.no`) er valgfritt senere; da byttes adressen i `src/content/brand.ts`.
 - **Firma:** registrer ENK «Frontdor Robiel» (bekreft navnet), og legg juridisk navn og org.nr. i `src/content/brand.ts` (`legalName`, `orgNr`).
-- **Formspree:** lag skjema, og legg ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID`. I dag virker kontaktskjemaet i praksis ikke: ingen ID, og e-postadressen er ikke satt opp.
+- **Formspree:** lag skjema som sender til `post.frontdor@gmail.com`, og legg ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID`. Til da åpner kontaktskjemaet e-postprogrammet med meldingen til `post.frontdor@gmail.com`.
 - **Personvernsiden:** les den gjennom.
 - **Den åpne adressen:** bestem om senaywebstudios.vercel.app skal være åpen fram til lansering. Den viser det gamle navnet.
 - **Navn på GitHub og Vercel:**

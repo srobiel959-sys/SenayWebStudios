@@ -67,6 +67,9 @@ Ingen redesign. Farger, fonter og logo er uendret, og tekst er bare endret der o
     - Disse trykkflatene er minst 44 px: lenkene i eksempelbanneret, e-posten nederst, kontaktlenken i chatten og menypillene på PC.
     - Fokusringen er 2 px navy, og hvit på navy bunn.
 
+## Også i denne PR-en
+- **E-postadressen** er nå `post.frontdor@gmail.com` overalt (`brand.email`): bunnen, kontakt- og personvernsiden, chatten, JSON-LD og kontaktskjemaet uten Formspree-ID. `post@frontdor.no` finnes ikke ennå, så e-post dit forsvant. Byttes tilbake når e-post på domenet virker.
+
 ## Varigheter: før og etter
 | Element | Før | Etter |
 |---|---|---|
