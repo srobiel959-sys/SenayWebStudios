@@ -280,7 +280,16 @@ html[data-intro="done"] .word-rise {
 }
 .check-draw path {
   stroke-dasharray: 24;
-  animation: check-draw 450ms 120ms var(--motion-ease) both;
+  animation: check-draw 300ms 120ms var(--motion-ease) both;
+}
+
+/* Takk-panelet i kontaktskjemaet vokser ut fra knappen (transform-origin settes i ContactForm). */
+@keyframes thanks-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.thanks-in {
+  animation: thanks-in 300ms var(--motion-ease) both;
 }
 
 /* Små ting som dukker opp: tones inn og vokser rolig på plass (aldri forbi målet). */
@@ -500,6 +509,7 @@ html[data-intro="done"] .word-rise {
   .url-flash,
   .build-caret,
   .typing-dot,
+  .thanks-in,
   .chat-open,
   .logo-draw,
   .word-rise,
