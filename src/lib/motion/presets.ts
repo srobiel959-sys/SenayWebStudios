@@ -12,7 +12,7 @@ export const EASE = [0.32, 0.72, 0, 1] as const;
 export const EASE_CSS = "cubic-bezier(0.32, 0.72, 0, 1)";
 
 /** Varigheter i sekunder (Motion bruker sekunder). fast: små ting · base: kort og kort · slow: store flater. */
-export const DURATION = { fast: 0.2, base: 0.4, slow: 0.6 } as const;
+export const DURATION = { fast: 0.2, base: 0.4, slow: 0.5 } as const;
 
 /** Hvor langt ting glir inn, i piksler. Kortere på mobil. */
 export const DISTANCE = { desktop: 24, mobile: 12 } as const;

@@ -42,7 +42,7 @@ export function DemoShowcase({ lang }: { lang: Lang }) {
                   alt=""
                   fill
                   sizes={sizes}
-                  className="object-cover transition-transform duration-700 ease-calm group-hover:scale-105 motion-reduce:group-hover:scale-100"
+                  className="object-cover transition-transform duration-500 ease-calm group-hover:scale-105 motion-reduce:group-hover:scale-100"
                 />
               </ScrollParallax>
               <span className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" aria-hidden="true" />

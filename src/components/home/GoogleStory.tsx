@@ -263,7 +263,7 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
                   const active = !scrub || i === step;
                   // Stegene som ikke er aktive, tones ned, men holder nok kontrast til å leses
                   // (grå etikett, og stor tekst på halv styrke: over 3:1 mot hvit bakgrunn).
-                  const fade = "transition-[opacity,color] duration-700 ease-calm";
+                  const fade = "transition-[opacity,color] duration-[400ms] ease-calm";
                   return (
                     <li key={s.kicker} aria-current={scrub && active ? "step" : undefined}>
                       <p className={`text-sm font-medium ${fade} ${active ? "text-navy" : "text-ink-muted"}`}>{s.kicker}</p>

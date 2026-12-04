@@ -27,7 +27,7 @@ export function CountUp({ value, prefix = "", suffix = "", lang = "no" }: { valu
         if (!entry.isIntersecting) return;
         observer.disconnect();
         const start = performance.now();
-        const duration = 1600;
+        const duration = 500; // store flater: aldri over 500 ms
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / duration);
           const eased = 1 - Math.pow(2, -10 * t); // rask start, myk landing
