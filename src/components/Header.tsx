@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content";
-import { href, langInfo, navKeys, switcherLangs, translatePath, type Lang } from "@/lib/routes";
+import { href, langInfo, menuKeys, switcherLangs, translatePath, type Lang } from "@/lib/routes";
 import { ease, easeIn } from "@/lib/ui";
 import { Logo } from "./Logo";
 
@@ -37,7 +37,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
   const [langOpen, setLangOpen] = useState(false);
   const langBox = useRef<HTMLDivElement>(null);
   const langButton = useRef<HTMLButtonElement>(null);
-  const items = navKeys.map((key) => ({ key, href: href(lang, key), label: nav[key] }));
+  const items = menuKeys.map((key) => ({ key, href: href(lang, key), label: nav[key] }));
   const mobileItems = [...items, { key: "contact", href: href(lang, "contact"), label: nav.contact }];
 
   // Lås scrollingen bak menyen, og lukk den med Esc.

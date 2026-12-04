@@ -79,8 +79,12 @@ export function industryHref(lang: Lang, slug: string) {
   return `${industryBase[lang]}/${slug}`;
 }
 
-/** Sidene i menyen, i rekkefølge. */
+/** Alle hovedsidene, i rekkefølge (lenkene nederst på siden). */
 export const navKeys: PageKey[] = ["why", "demos", "services", "process", "pricing", "about"];
+
+/** Toppmenyen: fire valg (Hick). «Hvorfor nettside» og «Prosess» er seksjoner på forsiden,
+ *  og sidene deres lenkes fortsatt nederst på siden. Mobilmenyen har i tillegg Kontakt. */
+export const menuKeys: PageKey[] = ["demos", "services", "pricing", "about"];
 
 /** Samme side på et annet språk (brukes av språkvelgeren). Ukjente adresser gir forsiden. */
 export function translatePath(pathname: string, to: Lang): string {

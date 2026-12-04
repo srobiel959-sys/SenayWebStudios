@@ -4,9 +4,10 @@ import { Faq } from "@/components/Faq";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/SectionHeading";
+import { WhyReasons } from "@/components/WhyReasons";
 import { getContent } from "@/content";
 import { href, type Lang } from "@/lib/routes";
-import { card, container } from "@/lib/ui";
+import { container } from "@/lib/ui";
 
 export function WhyView({ lang }: { lang: Lang }) {
   const c = getContent(lang);
@@ -20,18 +21,7 @@ export function WhyView({ lang }: { lang: Lang }) {
           <h2 id="grunner-tittel" className="sr-only">
             {why.reasonsHeading}
           </h2>
-          <ul className="grid gap-4 md:grid-cols-2">
-            {why.items.map((item, i) => (
-              <li key={item.title}>
-                <Reveal delay={(i % 2) * 90} className={`h-full`}>
-                  <div className={`${card} h-full p-8 sm:p-10`}>
-                    <h3 className="font-display text-2xl leading-snug sm:text-4xl">{item.title}</h3>
-                    <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">{item.text}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <WhyReasons items={why.items} />
         </div>
       </section>
 

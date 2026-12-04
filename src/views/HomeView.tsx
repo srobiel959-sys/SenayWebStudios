@@ -15,6 +15,7 @@ import { PersonalText } from "@/components/personal/PersonalText";
 import { RandomDemoLink } from "@/components/personal/RandomDemoLink";
 import { demos } from "@/content/demos";
 import { SectionHeading } from "@/components/SectionHeading";
+import { WhyReasons } from "@/components/WhyReasons";
 import { getContent } from "@/content";
 import { demoHref, href, type Lang } from "@/lib/routes";
 import { businessSchema } from "@/lib/schema";
@@ -72,13 +73,19 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* 2. Google-historien: spilles av mens man scroller */}
       <GoogleStory story={c.story} id="historien-tittel" />
 
-      {/* 3. Utsagnet: ordene lyser opp */}
-      <section aria-label={c.why.eyebrow} className="py-16 sm:py-32">
+      {/* 3. Hvorfor nettside: utsagnet (ordene lyser opp) og de fire grunnene */}
+      <section id="hvorfor" aria-labelledby="hvorfor-tittel" className="scroll-mt-24 py-16 sm:py-32">
         <div className={container}>
+          <h2 id="hvorfor-tittel" className="sr-only">
+            {c.why.eyebrow}
+          </h2>
           <WordReveal
             text={c.statement}
             className="mx-auto max-w-5xl text-balance text-center font-display text-[1.75rem] leading-[1.2] tracking-tight sm:text-6xl lg:text-7xl"
           />
+          <div className="mt-12 sm:mt-20">
+            <WhyReasons items={c.why.items} />
+          </div>
         </div>
       </section>
 
@@ -153,7 +160,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       <LighthouseScores proof={c.proof} />
 
       {/* 6. Prosessen langs en linje som fylles opp */}
-      <section aria-labelledby="prosess-tittel" className="border-t border-line py-14 sm:py-28">
+      <section id="prosess" aria-labelledby="prosess-tittel" className="scroll-mt-24 border-t border-line py-14 sm:py-28">
         <div className={`${container} grid gap-10 sm:gap-16 lg:grid-cols-12`}>
           <Reveal className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
             <SectionHeading id="prosess-tittel" title={c.process.title} lead={c.process.lead} />

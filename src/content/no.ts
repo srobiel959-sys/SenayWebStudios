@@ -21,7 +21,7 @@ export const no = {
     services: "Tjenester",
     process: "Prosess",
     pricing: "Priser",
-    about: "Om",
+    about: "Om oss",
     contact: "Kontakt",
     privacy: "Personvern",
   },
