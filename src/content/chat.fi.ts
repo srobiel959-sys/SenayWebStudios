@@ -164,7 +164,7 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   },
   demos: {
     strong: ["esimerk", "referenss", "aiemmat työt", "toimiala", "toimialat", ...demos.map((d) => d.label.fi)],
-    answer: `Meillä on esimerkkisivuja ${demos.length} toimialalle, muun muassa kampaamoille, kahviloille, sähköasentajille, kirvesmiehille ja tilitoimistoille. Katso, miltä kotisivut sinun toimialallasi voisivat näyttää.`,
+    answer: `Meillä on esimerkkisivuja ${demos.length} toimialalle, muun muassa kampaamoille, kahviloille, sähköasentajille, kirvesmiehille ja tilitoimistoille. Katso, miltä kotisivut sinun toimialallasi voisivat näyttää. Yritykset ovat keksittyjä. Mikään niistä ei ole asiakkaamme.`,
   },
   services: {
     strong: ["palvelut", "palvelu", "mitä teette", "mitä tarjoatte"],

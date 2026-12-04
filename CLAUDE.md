@@ -14,6 +14,7 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 - **Navnet er Frontdor, uten ø (Senays valg 01.12.2026). Skal ikke byttes uten at Senay sier det eksplisitt.**
 - Logoen er Frontdor-logoen i `public/brand/` og `brand-kit/`. Følg reglene i `brand-kit/README.md`, og lag den på nytt med skriptene i stedet for å redigere SVG-ene for hånd.
 - Ingen oppdiktede anmeldelser, tall eller kundelogoer.
+- **De 30 eksempelbedriftene er oppdiktet og skal alltid være merket som eksempler**, aldri framstilt som kunder, referanser eller portefølje. Forhåndsvisningene har merket «Eksempel» i nettleserlinja (`PreviewBar`), eksempelsidene har et banner, og galleriet, Google-historien og chatten sier at bedriftene er oppdiktet.
 - Chatten heter «assistent», ikke AI.
 - Aldri modell-ID i commits, PR-er eller kode.
 - Eierens e-postadresse er privat.
@@ -21,7 +22,8 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 ## Sikkerhet
 
 - **Aldri API-nøkler eller hemmeligheter i `NEXT_PUBLIC_`-variabler eller i koden.** Alt med `NEXT_PUBLIC_` bakes inn i JavaScript som hvem som helst kan lese. Hemmeligheter hører hjemme i miljøvariabler uten prefiks, og leses bare på serveren. (`NEXT_PUBLIC_FORMSPREE_ID` er offentlig med vilje: et skjema-ID, ikke en nøkkel.)
-- **Kobles chat-assistenten noen gang til AI, skal det bare skje via en serverrute** (route handler), aldri direkte fra nettleseren. Ruten skal ha rate limiting per besøkende og grenser for lengden på meldingene og samtalen. Nøkkelen ligger bare på serveren.
+- **Chat-assistenten bruker ingen AI og ingen API.** Svarene kommer fra kunnskapsbasen (`src/content/chat-knowledge.ts`), matchet i nettleseren (`src/lib/chat-match.ts`). Den koster 0 kr og sender ingenting ut.
+- **Kobles chat-assistenten noen gang til AI, kreves et ja fra Senay først**, og det skal bare skje via en serverrute (route handler), aldri direkte fra nettleseren. Ruten skal ha rate limiting per IP, et tak på API-kostnaden per døgn (ruten slår seg av når taket er nådd) og grenser for lengden på meldingene og samtalen. Nøkkelen ligger bare på serveren.
 - **Tekst fra besøkende vises alltid som ren tekst, aldri som HTML.** Bruk vanlig `{tekst}` i JSX. Aldri `dangerouslySetInnerHTML`, `innerHTML` eller markdown-til-HTML på noe en besøkende har skrevet. (Eneste `dangerouslySetInnerHTML` i dag er `JsonLd.tsx`, med våre egne data og `<` escapet.)
 - **Kjør `npm audit --omit=dev` før hver lansering.** Den skal vise 0. Funn i utviklerverktøyene (eslint o.l.) havner ikke på nettsiden; fiks dem med `npm audit fix`, aldri `--force` uten å spørre.
 - Videresendinger (`redirect`) bygges aldri direkte fra en adresse brukeren har sendt inn. Se `safePath` og `sameOriginUrl` i `src/proxy.ts`: samme origin, ingen `\` og ingen kontrolltegn.
@@ -29,13 +31,14 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 
 ## Merkevare
 
-- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline og slagord per språk, område («Hele Norden») og landene (NO, SE, DK, FI). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
-- **Område:** vi leverer i hele Norden. Skriv «i hele Norden» / «across the Nordics», aldri et bestemt sted.
+- **Én kilde:** `src/content/brand.ts` har navn («Frontdor»), juridisk navn, org.nr., domene (frontdor.no), e-post (post@frontdor.no), tagline og slagord per språk og området (`location`, `area` i tekst, `areasServed` i JSON-LD). Ingen hardkoding: tekst bruker `${brand.name}` (eieform «Frontdors», finsk genitiv «Frontdorin»), kode bruker `site`/`brand`.
+- **Område (bestemt 04.12.2026):** vi leverer i hele Norge. Budskapet er «Nettsider for bedrifter i hele Norge» («across Norway»). Det står i sidetittel, beskrivelse, Om oss og LocalBusiness-JSON-LD (`ProfessionalService`, `areaServed`: Norway). H1 på forsiden er bare «Nettsider for bedrifter». Skriv aldri «hele Norden» eller «across the Nordics» på de offentlige sidene, og ingen andre valutaer eller betalingsløsninger enn Vipps (ikke Swish, MobilePay, SEK, DKK, EUR).
 - **Ukjent er TODO, aldri gjettet:**
   - juridisk navn og org.nr. venter på ENK-registreringen;
   - taglinen og standardtittelen på engelsk, svensk, dansk og finsk er forslag;
   - slagordet finnes bare på norsk; forslagene for de andre språkene står i `brand.ts` og vises ikke før Senay godkjenner dem;
-  - prisene i SEK, DKK og EUR (se Språk under).
+  - adresse og telefon i JSON-LD (venter på at Senay bestemmer dem);
+  - prisene i SEK, DKK og EUR, når svensk, dansk og finsk skal vises (se Språk under).
 - **Domenet er ikke koblet ennå.** `site.url` (`metadataBase`, kanonisk adresse, sidekart, delingsbilder) følger produksjonsdomenet Vercel oppgir (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`): senaywebstudios.vercel.app nå, frontdor.no når domenet er koblet i Vercel. Lokalt brukes `brand.url`. Sjekklisten utenfor koden: `docs/rebrand-sjekkliste.md`.
 - **Den offisielle logoen (desember 2026)** er Senays: den geometriske døra med FRONTDOR i Manrope Medium (500) og taglinen i Manrope SemiBold (600). Vektorer og PNG i `brand-kit/identitet/`, laget av `scripts/brand/make-identity.py` (symbolet er målt i Senays merkevareark; Manrope ligger i `scripts/brand/fonts/`). Merkevaremanualen med alle bruksområder: https://claude.ai/artifact/WjH4VQUxvbtSeFCE9a3don. Nettsiden bruker den (byttet 02.12.2026).
 - **Logoen på nettsiden:**
@@ -69,15 +72,20 @@ Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `d
 
 ## Språk
 
-Fem språk: norsk på roten, engelsk på `/en`, svensk på `/sv`, dansk på `/da` og finsk på `/fi`. Nordsamisk (`se`) kommer senere.
+**Lanseringsspråk er norsk og engelsk.** Svensk (`/sv`), dansk (`/da`) og finsk (`/fi`) er bygget, men skjult til Senay har kunder der og en morsmålsleser har lest teksten. Ikke slett koden.
+
+- **Skjult betyr:** `publicLangs` i `src/lib/routes.ts` er `["no", "en"]`. Skjulte språk får `noindex` (`RootShell` og `LocalRoute`), står ikke i sidekartet, hreflang eller språkvelgeren, og 404-siden lenker ikke til dem. `robots.txt` stenger dem ikke, ellers ser Google aldri noindex. Chatten svarer bare på norsk og engelsk på de offentlige sidene.
+- **Vise et språk igjen:** legg det til i `publicLangs`, skriv om teksten til det lokale budskapet, og legg inn prisene i den lokale valutaen.
+
+Norsk ligger på roten og engelsk på `/en`. Nordsamisk (`se`) kommer kanskje senere.
 
 - **Adressene** står i `src/lib/routes.ts` (`Lang`, `langs`, `langInfo`, `paths`). Svensk, dansk og finsk har lokale adresser (`/sv/priser`, `/da/ydelser`, `/fi/hinnat` …). Bransjen i adressen (`frisor`) er lik på alle språk.
 - **Rutene:** norsk og engelsk har én fil per side. Svensk, dansk og finsk har én felles rute per språk: `src/app/(sv)/sv/page.tsx` (forsiden) og `src/app/(sv)/sv/[...path]/page.tsx`, som kaller `localRoute()` i `src/views/LocalRoute.tsx`.
 - **Teksten:** `src/content/<språk>.ts` (typen `Content`), `demos.<språk>.ts` (de 30 eksempelbedriftene) og `chat.<språk>.ts` (chat-assistenten). TypeScript sier fra hvis noe mangler.
-- **Prisene** står i `priceTable` i `src/content/shared.ts`, og `money(lang)` gir ferdige tekster («4 599 kr», «NOK 4,599», «4.599 NOK»). TODO: beløp i SEK, DKK og EUR fra Senay. Til da viser sv, da og fi den norske prisen, merket «NOK» (aldri bare «kr»).
-- **Språkvelgeren** ligger i menyen (fra 640 px), i mobilmenyen og nederst på hver side, og går til samme side på det andre språket (`translatePath`).
+- **Prisene (endelige, 03.12.2026):** 4 599 kr når siden går live + 799 kr/mnd, ingen binding (engelsk «NOK 4,599 when it goes live + NOK 799/mo, no lock-in»). De står i `priceTable` i `src/content/shared.ts`, og `money(lang)` gir ferdige tekster. Skriv alltid `m.website` og `m.perMonth`, aldri beløpet for hånd, og ingen omregninger («kr om dagen»). Skjulte språk viser den norske prisen merket «NOK».
+- **Språkvelgeren** ligger i menyen (fra 640 px), i mobilmenyen og nederst på hver side, og går til samme side på det andre språket (`translatePath`). Den viser bare `publicLangs` (`switcherLangs`).
 - **Nytt språk (f.eks. samisk):** legg det til i `routes.ts`, lag `content/<språk>.ts`, `demos.<språk>.ts` og `chat.<språk>.ts`, kopier rute-gruppen `src/app/(sv)`, legg taglinen inn i `brand.ts` og `TAGLINES` i `scripts/brand/make-identity.py`, og lag logoene på nytt (`make-identity.py`, så `brand-assets.mjs`). Samisk trenger `latin-ext` i fontene (`src/lib/fonts.ts`).
-- **Kvalitet:** svensk, dansk og finsk er skrevet nøye, men skal leses av en med språket som morsmål før lansering (TODO).
+- **Kvalitet:** svensk, dansk og finsk er skrevet nøye, men skal leses av en med språket som morsmål før de vises (TODO).
 
 ## Verktøy
 
@@ -188,3 +196,5 @@ Målt 02.12.2026 etter den nye merkevaren (Manrope og Inter i stedet for Bodoni 
 - `/demo/frisor` 93.
 
 Tilgjengelighet, beste praksis og SEO er uendret.
+
+Målt 04.12.2026 etter lanseringen i Norge (bare norsk og engelsk, ny H1, samme oppsett): `/` 93 (91, 93, 93), `/en` 93, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.

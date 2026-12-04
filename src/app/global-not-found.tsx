@@ -3,12 +3,11 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { fontVariables } from "@/lib/fonts";
 import { brand } from "@/content/brand";
-import { href, langInfo } from "@/lib/routes";
 import { btnPrimary } from "@/lib/ui";
 import "./globals.css";
 
 // 404 for adresser som ikke finnes i det hele tatt (flere rot-layouter gjør at vi trenger denne).
-// Siden vet ikke hvilket språk den besøkende kom fra, så den viser norsk og engelsk, og lenker til de andre språkene.
+// Siden vet ikke hvilket språk den besøkende kom fra, så den viser lanseringsspråkene: norsk og engelsk.
 export const metadata: Metadata = {
   title: `Siden finnes ikke · Page not found | ${brand.name}`,
 };
@@ -32,15 +31,6 @@ export default function GlobalNotFound() {
             Go to the English site
           </Link>
         </div>
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-6 text-ink-muted">
-          {(["sv", "da", "fi"] as const).map((l) => (
-            <li key={l}>
-              <Link href={href(l, "home")} lang={langInfo[l].html} hrefLang={langInfo[l].hreflang} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-navy">
-                {langInfo[l].label}
-              </Link>
-            </li>
-          ))}
-        </ul>
         </main>
       </body>
     </html>

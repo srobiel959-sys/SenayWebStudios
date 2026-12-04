@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { demos, getDemo } from "@/content/demos";
 import { pageMeta } from "@/lib/meta";
-import { demoHref, industryAlternates, industryHref, localPages, type Lang, type LocalPage, type PageKey } from "@/lib/routes";
+import { demoHref, industryAlternates, industryHref, isPublicLang, localPages, type Lang, type LocalPage, type PageKey } from "@/lib/routes";
 import { AboutView } from "./AboutView";
 import { ContactView } from "./ContactView";
 import { DemoPageView } from "./DemoPageView";
@@ -43,7 +43,15 @@ export function localRoute(lang: Lang) {
     return pages.map((p) => ({ path: p.path }));
   }
 
+  // Skjulte språk (ikke i publicLangs) skal ikke i Google: noindex på hver underside,
+  // fordi sidenes egne metadata ellers overstyrer rot-layouten.
+  const hidden: Metadata = isPublicLang(lang) ? {} : { robots: { index: false, follow: false } };
+
   async function generateMetadata({ params }: Params): Promise<Metadata> {
+    return { ...(await metadataFor(params)), ...hidden };
+  }
+
+  async function metadataFor(params: Params["params"]): Promise<Metadata> {
     const page = find((await params).path);
     const c = getContent(lang);
     if (!page) return { title: c.notFound.title };

@@ -14,7 +14,7 @@ npm run build
 
 ## Struktur
 
-- **Fem språk:** norsk på `/`, engelsk på `/en`, svensk på `/sv`, dansk på `/da` og finsk på `/fi`. Hvert språk har sin egen rot-layout (`src/app/(no)`, `src/app/(en)`, `src/app/(sv)` …), så `<html lang>` alltid er riktig. Se «Språk» i CLAUDE.md.
+- **Språk:** norsk på `/` og engelsk på `/en` er lanseringsspråkene. Svensk (`/sv`), dansk (`/da`) og finsk (`/fi`) er bygget, men skjult (`publicLangs` i `src/lib/routes.ts`: noindex, ikke i sidekart eller språkvelger). Hvert språk har sin egen rot-layout (`src/app/(no)`, `src/app/(en)`, `src/app/(sv)` …), så `<html lang>` alltid er riktig. Se «Språk» i CLAUDE.md.
 - `src/content/<språk>.ts` (no, en, sv, da, fi) – **all tekst**, med samme oppbygning (typen `Content`). `src/content/brand.ts` – navn, domene, e-post, org.nr., tagline og slagord per språk. `src/content/shared.ts` – priser per språk (`priceTable`, `money()`) og felles tall.
 - `src/content/demos.ts` – de 30 eksempelbedriftene (alle oppdiktet) i demo-galleriet.
 - `src/views/` – sidene, skrevet én gang og brukt på alle språk. `src/app/(no|en)/…/page.tsx` er tynne innganger med metadata; sv, da og fi bruker én felles rute (`src/views/LocalRoute.tsx`).

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { getContent, site } from "@/content";
 import { fontVariables } from "@/lib/fonts";
 import { shareImage } from "@/lib/meta";
-import { langInfo, type Lang } from "@/lib/routes";
+import { isPublicLang, langInfo, type Lang } from "@/lib/routes";
 import { ChatWidget } from "./ChatWidget";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -23,8 +23,9 @@ export function rootMetadata(lang: Lang): Metadata {
     applicationName: site.name,
     openGraph: { type: "website", locale: c.site.locale, siteName: site.name, title, description: c.site.description, images: [shareImage(lang)] },
     twitter: { card: "summary_large_image", images: [shareImage(lang).url] },
-    // Bare produksjonen skal i Google. Forhåndsvisninger (og lokale bygg) får noindex.
-    robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
+    // Bare produksjonen skal i Google, og bare lanseringsspråkene (norsk og engelsk).
+    // Forhåndsvisninger, lokale bygg og de skjulte språkene (sv, da, fi) får noindex.
+    robots: isProduction && isPublicLang(lang) ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 

@@ -18,7 +18,7 @@ export const en: Content = {
   site: {
     tagline: brand.tagline.en,
     description:
-      `${brand.name} builds fast websites for businesses across the Nordics. We build your website for free. If you are happy, you pay ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in.`,
+      `${brand.name} builds fast websites for businesses ${brand.area.en}. We build your website for free. If you are happy, you pay ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in.`,
     locale: "en_GB",
   },
 
@@ -68,7 +68,7 @@ export const en: Content = {
 
   meta: {
     // TODO: engelsk tittel er en oversettelse, ikke bekreftet av eieren.
-    home: { title: `${brand.name} – websites for businesses across the Nordics`, description: "" },
+    home: { title: `${brand.name} – websites for businesses ${brand.area.en}`, description: "" },
     why: {
       title: "Why a website",
       description:
@@ -93,7 +93,7 @@ export const en: Content = {
     about: {
       title: "About",
       description:
-        `${brand.name} builds fast websites for businesses across the Nordics. You deal with the same person all the way.`,
+        `${brand.name} builds fast websites for businesses ${brand.area.en}. You deal with the same person all the way.`,
     },
     contact: {
       title: "Contact",
@@ -103,8 +103,8 @@ export const en: Content = {
   },
 
   hero: {
-    title: "Customers google you.",
-    titleAccent: "What do they find?",
+    title: brand.tagline.en,
+    question: "Customers google you. What do they find?",
     lead: "Type the name of your business and see what your website could look like.",
     primaryCta: "Get a free draft",
     secondaryCta: "See how it works",
@@ -128,8 +128,8 @@ export const en: Content = {
   industry: {
     eyebrow: "Websites for {bransje}",
     title: "Websites for {bransje}",
-    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} at launch and ${m.perMonth} for hosting. No lock-in.`,
-    metaDescription: `Websites for {bransje}: free draft within ${draftDays} business days, ${m.website} at launch and ${m.perMonth}. No lock-in, and you own the site.`,
+    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in.`,
+    metaDescription: `Websites for {bransje}: free draft within ${draftDays} business days, ${m.website} when it goes live and ${m.perMonth}. No lock-in, and you own the site.`,
     primaryCta: "Get a free draft",
     needsTitle: "What your website should have",
     needsLead: "This is what customers look for when they find you on Google. We build it in from the start.",
@@ -208,6 +208,8 @@ export const en: Content = {
     choose: "Choose an industry",
     showing: "Showing the example for",
     fictional: "Example, fictional business",
+    /** Merket i nettleserlinja over hver forhåndsvisning. */
+    badge: "Example",
     allExamples: "See all examples",
     random: "Show me a random example",
     bannerText: `This is an example made by ${brand.name}. The business is fictional.`,
@@ -354,7 +356,7 @@ export const en: Content = {
 
   pricing: {
     title: "What it costs",
-    lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.hosting} a month for hosting and maintenance. No lock-in.`,
+    lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.perMonth} for hosting and maintenance. No lock-in.`,
     packagesHeading: "The package",
     note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first.",
     faqTitle: "Questions about price",
@@ -366,7 +368,7 @@ export const en: Content = {
       steps: [
         { price: "0", label: "to build your website", note: "You see the result before you pay" },
         { price: m.websiteNumber, label: "when the website goes live", note: "One-off payment, only if you are happy" },
-        { price: m.hostingNumber, label: "per month", note: `Hosting and maintenance · less than ${m.perDay} a day` },
+        { price: m.hostingNumber, label: "per month", note: "Hosting and maintenance · no lock-in" },
       ],
       guarantee: {
         title: "You own the website",
@@ -392,10 +394,10 @@ export const en: Content = {
     faq: [
       {
         q: "How much does it cost?",
-        a: `It costs ${m.zero} to have your website built. If you are happy and want it live, you pay ${m.website} once, and then ${m.hosting} a month for hosting and maintenance. No lock-in.`,
+        a: `It costs ${m.zero} to have your website built. If you are happy and want it live, you pay ${m.website} once, and then ${m.perMonth} for hosting and maintenance. No lock-in.`,
       },
       {
-        q: `What do I get for ${m.hosting} a month?`,
+        q: `What do I get for ${m.perMonth}?`,
         a: "Hosting, security updates and the changes you need. Let us know and we'll take care of it.",
       },
       {
@@ -408,7 +410,7 @@ export const en: Content = {
       },
       {
         q: "Is there anything extra?",
-        a: `No. ${m.website} when the site goes live and ${m.hosting} a month. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it.`,
+        a: `No. ${m.website} when the site goes live and ${m.perMonth}. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it.`,
       },
       {
         q: "Can I cancel?",
@@ -421,7 +423,7 @@ export const en: Content = {
     title: `About ${brand.name}`,
     sectionLabel: "Who we are",
     paragraphs: [
-      `${brand.name} builds websites for businesses across the Nordics, in Norwegian, Swedish, Danish, Finnish and English. A good website loads fast and says clearly what you offer. It rarely needs more.`,
+      `${brand.name} builds websites for businesses ${brand.area.en}. A good website loads fast and says clearly what you offer. It rarely needs more.`,
       "When you work with us, you talk directly to the person who designs and builds your site. When you ask something, the answer comes from the person doing the work.",
     ],
     valuesHeading: "How we work",

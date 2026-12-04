@@ -48,9 +48,10 @@ export type Topic = Omit<BaseTopic, "answer" | "followUps"> & {
 const mn = money("no");
 const me = money("en");
 const W = mn.website;
-const M = mn.hosting;
+/** «799 kr/mnd», likt med resten av siden. */
+const M = mn.perMonth;
 const WE = me.website;
-const ME = me.hosting;
+const ME = me.perMonth;
 const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 const demoLabels = demos.flatMap((d) => [d.label.no.toLowerCase(), d.label.en.toLowerCase()]);
 
@@ -115,8 +116,8 @@ const baseTopics: BaseTopic[] = [
     id: "hosting",
     strong: ["hosting", "host", "webhotell", "server", "servere", "web host", "nede", "oppetid", "uptime", "downtime"],
     answer: {
-      no: `Hosting er der nettsiden «bor» på internett, så den er tilgjengelig for alle. Hos oss er hosting og drift inkludert i ${M} i måneden. Du trenger ikke tenke på det.`,
-      en: `Hosting is where your website "lives" on the internet so everyone can reach it. With us, hosting and maintenance are included in ${ME} a month. You don't need to think about it.`,
+      no: `Hosting er der nettsiden «bor» på internett, så den er tilgjengelig for alle. Hos oss er hosting og drift inkludert i ${M}. Du trenger ikke tenke på det.`,
+      en: `Hosting is where your website "lives" on the internet so everyone can reach it. With us, hosting and maintenance are included in ${ME}. You don't need to think about it.`,
     },
     links: ["pricing"],
   },
@@ -242,8 +243,8 @@ const baseTopics: BaseTopic[] = [
     id: "languages",
     strong: ["språk", "engelsk", "flerspråklig", "oversette", "oversettelse", "language", "languages", "english", "norwegian", "translate", "multilingual"],
     answer: {
-      no: "En nettside kan godt ha flere språk. Denne finnes på norsk, engelsk, svensk, dansk og finsk. Ønsker du flere språk på din side, si fra, så tar vi det med i forslaget.",
-      en: "A website can easily have several languages. This one is in Norwegian, English, Swedish, Danish and Finnish. If you'd like more languages on your site, let us know and we'll include it in the proposal.",
+      no: "En nettside kan godt ha flere språk. Denne finnes på norsk og engelsk. Ønsker du flere språk på din side, si fra, så tar vi det med i forslaget.",
+      en: "A website can easily have several languages. This one is in Norwegian and English. If you'd like more languages on your site, let us know and we'll include it in the proposal.",
     },
     links: ["contact"],
   },
@@ -252,8 +253,8 @@ const baseTopics: BaseTopic[] = [
     strong: ["wix", "wordpress", "squarespace", "webflow", "lage selv", "selv lage", "gjøre det selv", "diy", "builder", "byrå", "byråer", "agency", "agencies"],
     weak: ["forskjell", "forskjellen", "difference", "andre", "others"],
     answer: {
-      no: `Du kan lage en nettside selv med Wix eller WordPress, men det tar tid, og du må selv holde den oppdatert og synlig. Byråer tar ofte mange tusen kroner før du har sett noe. Hos oss koster det ${mn.zero} å få den laget, ${W} når den går live og ${M} i måneden, og vi tar oss av driften.`,
-      en: `You can build a website yourself with Wix or WordPress, but it takes time, and you have to keep it updated and visible yourself. Agencies often charge thousands before you've seen anything. With us it costs ${me.zero} to build, ${WE} when it goes live and ${ME} a month, and we handle the hosting.`,
+      no: `Du kan lage en nettside selv med Wix eller WordPress, men det tar tid, og du må selv holde den oppdatert og synlig. Byråer tar ofte mange tusen kroner før du har sett noe. Hos oss koster det ${mn.zero} å få den laget, ${W} når den går live og ${M}, og vi tar oss av driften.`,
+      en: `You can build a website yourself with Wix or WordPress, but it takes time, and you have to keep it updated and visible yourself. Agencies often charge thousands before you've seen anything. With us it costs ${me.zero} to build, ${WE} when it goes live and ${ME}, and we handle the hosting.`,
     },
     links: ["why"],
   },
@@ -262,8 +263,8 @@ const baseTopics: BaseTopic[] = [
     id: "monthly",
     strong: ["måned", "månedlig", "mnd", "month", "monthly", "799", String(mn.hostingAmount), "drift", "vedlikehold", "maintenance", "abonnement", "subscription"],
     answer: {
-      no: `For ${M} i måneden får du hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det. Det er under ${mn.perDay} om dagen, og ingen binding.`,
-      en: `For ${ME} a month you get hosting, security updates and the changes you need. Tell us, and we'll fix it. No lock-in.`,
+      no: `For ${M} får du hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det. Ingen binding.`,
+      en: `For ${ME} you get hosting, security updates and the changes you need. Tell us, and we'll fix it. No lock-in.`,
     },
     links: ["pricing"],
     followUps: {
@@ -276,13 +277,13 @@ const baseTopics: BaseTopic[] = [
     strong: ["pris", "priser", "koste", "koster", "kostnad", "kostnader", "price", "prices", "pricing", "cost", "costs", "betale", "pay", "billig", "dyr", "dyrt", "cheap", "expensive", "4599", String(mn.websiteAmount)],
     weak: ["kr", "kroner", "nok", "penger", "money"],
     answer: {
-      no: `Det koster ${mn.zero} å få laget nettsiden, og du ser resultatet før du betaler noe. Er du fornøyd, betaler du ${W} én gang når den går live, og deretter ${M} i måneden for drift og vedlikehold. Ingen binding.`,
-      en: `It costs ${me.zero} to get your website built, and you see the result before you pay anything. If you're happy, you pay ${WE} once when it goes live, then ${ME} a month for hosting and maintenance. No lock-in.`,
+      no: `Det koster ${mn.zero} å få laget nettsiden, og du ser resultatet før du betaler noe. Er du fornøyd, betaler du ${W} én gang når den går live, og deretter ${M} for drift og vedlikehold. Ingen binding.`,
+      en: `It costs ${me.zero} to get your website built, and you see the result before you pay anything. If you're happy, you pay ${WE} once when it goes live, then ${ME} for hosting and maintenance. No lock-in.`,
     },
     links: ["pricing"],
     followUps: {
-      no: ["Hva er inkludert?", `Hva får jeg for ${M} i måneden?`, "Kan jeg si opp?"],
-      en: ["What's included?", `What do I get for ${ME} a month?`, "Can I cancel?"],
+      no: ["Hva er inkludert?", `Hva får jeg for ${M}?`, "Kan jeg si opp?"],
+      en: ["What's included?", `What do I get for ${ME}?`, "Can I cancel?"],
     },
   },
   {
@@ -329,7 +330,7 @@ const baseTopics: BaseTopic[] = [
   {
     id: "shop",
     strong: ["nettbutikk", "netthandel", "nettbutikken", "ehandel", "e-handel", "webshop", "shop", "online store", "ecommerce", "selge på nett", "sell online", "checkout"],
-    weak: ["selge", "sell", "butikk", "store", "betaling", "payment", "vipps", "swish", "mobilepay"],
+    weak: ["selge", "sell", "butikk", "store", "betaling", "payment", "vipps"],
     answer: {
       no: "Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det. Send oss en melding om hva du trenger.",
       en: "If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it. Send us a message about what you need.",
@@ -394,8 +395,8 @@ const baseTopics: BaseTopic[] = [
     id: "demos",
     strong: ["eksempel", "eksempler", "demo", "demoer", "portefølje", "referanser", "tidligere arbeid", "example", "examples", "portfolio", "bransje", "bransjer", "industry", "industries", ...demoLabels],
     answer: {
-      no: `Vi har eksempelsider for ${demos.length} bransjer, blant annet frisør, kafé, elektriker, tømrer og regnskap. Se hvordan en nettside for din bransje kan se ut.`,
-      en: `We have example websites for ${demos.length} industries, including hair salons, cafés, electricians, carpenters and accountants. See what a website for your industry could look like.`,
+      no: `Vi har eksempelsider for ${demos.length} bransjer, blant annet frisør, kafé, elektriker, tømrer og regnskap. Se hvordan en nettside for din bransje kan se ut. Bedriftene er oppdiktet. Ingen av dem er kunder.`,
+      en: `We have example websites for ${demos.length} industries, including hair salons, cafés, electricians, carpenters and accountants. See what a website for your industry could look like. The businesses are made up. None of them are customers.`,
     },
     links: ["demos"],
   },
@@ -410,7 +411,7 @@ const baseTopics: BaseTopic[] = [
   },
   {
     id: "about",
-    strong: ["hvem er dere", "om dere", "who are you", "about you", "frontdor", "front door"],
+    strong: ["hvem er dere", "om dere", "who are you", "about you", "frontdor", "front door", "hvor holder dere til", "hvor er dere", "where are you", "hele norge", "hele landet", "across norway", "lokal", "local"],
     weak: ["studio", "dere", "you"],
     answer: {
       no: no.about.paragraphs.join(" "),

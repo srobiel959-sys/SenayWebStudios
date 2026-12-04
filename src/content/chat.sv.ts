@@ -162,7 +162,7 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   },
   demos: {
     strong: ["exempel", "referenser", "tidigare arbeten", "bransch", "branscher", ...demos.map((d) => d.label.sv)],
-    answer: `Vi har exempelsidor för ${demos.length} branscher, bland annat frisör, kafé, elektriker, snickare och redovisning. Se hur en hemsida för din bransch kan se ut.`,
+    answer: `Vi har exempelsidor för ${demos.length} branscher, bland annat frisör, kafé, elektriker, snickare och redovisning. Se hur en hemsida för din bransch kan se ut. Företagen är påhittade. Inget av dem är kunder.`,
   },
   services: {
     strong: ["tjänster", "tjänst", "vad gör ni", "vad erbjuder ni"],

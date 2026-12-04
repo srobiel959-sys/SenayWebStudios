@@ -2,9 +2,7 @@ import { getContent } from "@/content";
 import { brand, priceTable, site } from "@/content/shared";
 import type { Lang } from "./routes";
 
-// Landene vi leverer til, med engelske navn («Norway», «Sweden» …) fra ISO-kodene i brand.ts.
-const countryName = new Intl.DisplayNames(["en"], { type: "region" });
-
+// ProfessionalService er en undertype av LocalBusiness. Området (hele Norge) står i brand.ts.
 export function businessSchema(lang: Lang) {
   const c = getContent(lang);
   const p = priceTable[lang];
@@ -18,7 +16,7 @@ export function businessSchema(lang: Lang) {
     image: `${site.url}/og/frontdor-${lang}.png`,
     description: c.site.description,
     slogan: c.site.tagline,
-    areaServed: brand.countries.map((code) => ({ "@type": "Country", name: countryName.of(code), identifier: code })),
+    areaServed: brand.areasServed,
     // TODO: organisasjonsnummer når ENK er registrert. Ingen adresse eller telefon før de er bestemt.
     ...(site.orgNr ? { taxID: site.orgNr } : {}),
     makesOffer: {

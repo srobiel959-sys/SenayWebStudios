@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content";
-import { href, langInfo, langs, navKeys, translatePath, type Lang } from "@/lib/routes";
+import { href, langInfo, navKeys, switcherLangs, translatePath, type Lang } from "@/lib/routes";
 import { ease } from "@/lib/ui";
 import { Logo } from "./Logo";
 
@@ -110,7 +110,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
                 langOpen ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              {langs.map((l) => (
+              {switcherLangs(lang).map((l) => (
                 <li key={l}>
                   <Link
                     href={translatePath(pathname, l)}
@@ -198,7 +198,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content["nav"]; ui:
           className={`mx-auto mt-8 flex max-w-xl flex-wrap gap-2 transition-opacity duration-700 motion-reduce:transition-none ${ease} ${open ? "opacity-100" : "opacity-0"}`}
           style={{ transitionDelay: open ? `${80 + mobileItems.length * 45}ms` : "0ms" }}
         >
-          {langs.map((l) => (
+          {switcherLangs(lang).map((l) => (
             <li key={l}>
               <Link
                 href={translatePath(pathname, l)}

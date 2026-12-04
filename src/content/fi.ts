@@ -97,8 +97,8 @@ export const fi: Content = {
   },
 
   hero: {
-    title: "Asiakkaat googlaavat sinut.",
-    titleAccent: "Mitä he löytävät?",
+    title: brand.tagline.fi,
+    question: "Asiakkaat googlaavat sinut. Mitä he löytävät?",
     lead: "Kirjoita yrityksesi nimi ja katso, millaiset kotisivut sinulla voisi olla.",
     primaryCta: "Pyydä ilmainen luonnos",
     secondaryCta: "Katso, miten se toimii",
@@ -202,6 +202,8 @@ export const fi: Content = {
     choose: "Valitse toimiala",
     showing: "Esimerkki toimialalta",
     fictional: "Esimerkki, keksitty yritys",
+    /** Merket i nettleserlinja over hver forhåndsvisning. */
+    badge: "Esimerkki",
     allExamples: "Katso kaikki esimerkit",
     random: "Näytä satunnainen esimerkki",
     bannerText: `Tämä on ${brandGen} tekemä esimerkki. Yritys on keksitty.`,

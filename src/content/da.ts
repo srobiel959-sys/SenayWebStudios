@@ -95,8 +95,8 @@ export const da: Content = {
   },
 
   hero: {
-    title: "Kunderne googler dig.",
-    titleAccent: "Hvad finder de?",
+    title: brand.tagline.da,
+    question: "Kunderne googler dig. Hvad finder de?",
     lead: "Skriv navnet på din virksomhed, og se, hvordan hjemmesiden kan blive.",
     primaryCta: "Få et gratis udkast",
     secondaryCta: "Se, hvordan det virker",
@@ -200,6 +200,8 @@ export const da: Content = {
     choose: "Vælg branche",
     showing: "Viser eksempel for",
     fictional: "Eksempel, opdigtet virksomhed",
+    /** Merket i nettleserlinja over hver forhåndsvisning. */
+    badge: "Eksempel",
     allExamples: "Se alle eksempler",
     random: "Vis mig et tilfældigt eksempel",
     bannerText: `Dette er et eksempel lavet af ${brand.name}. Virksomheden er opdigtet.`,

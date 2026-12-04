@@ -162,7 +162,7 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   },
   demos: {
     strong: ["eksempel", "eksempler", "referencer", "tidligere arbejde", "branche", "brancher", ...demos.map((d) => d.label.da)],
-    answer: `Vi har eksempelsider til ${demos.length} brancher, blandt andet frisør, café, elektriker, tømrer og bogføring. Se, hvordan en hjemmeside til din branche kan se ud.`,
+    answer: `Vi har eksempelsider til ${demos.length} brancher, blandt andet frisør, café, elektriker, tømrer og bogføring. Se, hvordan en hjemmeside til din branche kan se ud. Virksomhederne er opdigtede. Ingen af dem er kunder.`,
   },
   services: {
     strong: ["ydelser", "ydelse", "hvad laver i", "hvad tilbyder i"],

@@ -1,6 +1,6 @@
 # Rebrand til Frontdor – det du gjør utenfor koden
 
-Koden er klar på grenen `feat/frontdor-norden` (navnet uten ø, hele Norden, fem språk). Dette kan bare du gjøre. Ingenting her er gjort ennå.
+Koden er klar på grenene `feat/frontdor-norden` (navnet uten ø) og `feat/lokal-lansering` (hele Norge, norsk og engelsk). Dette kan bare du gjøre. Ingenting her er gjort ennå.
 
 ## Før pull requesten merges
 - [ ] **Kjøp domenet** `frontdor.no` (for eksempel hos Domeneshop). Vurder også `frontdor.se`, `.dk` og `.fi`, som kan videresende til `frontdor.no/sv`, `/da` og `/fi`.

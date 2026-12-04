@@ -233,7 +233,7 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
           )}
         </div>
       </div>
-      <p className="mt-5 text-center text-xs text-ink-muted max-lg:hidden">{story.fictional}</p>
+      <p className="mt-5 text-center text-xs text-ink-muted">{story.fictional}</p>
     </div>
   );
 

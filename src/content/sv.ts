@@ -95,8 +95,8 @@ export const sv: Content = {
   },
 
   hero: {
-    title: "Kunderna googlar dig.",
-    titleAccent: "Vad hittar de?",
+    title: brand.tagline.sv,
+    question: "Kunderna googlar dig. Vad hittar de?",
     lead: "Skriv in namnet på ditt företag och se hur hemsidan kan bli.",
     primaryCta: "Få ett gratis utkast",
     secondaryCta: "Se hur det fungerar",
@@ -200,6 +200,8 @@ export const sv: Content = {
     choose: "Välj bransch",
     showing: "Visar exempel för",
     fictional: "Exempel, påhittat företag",
+    /** Merket i nettleserlinja over hver forhåndsvisning. */
+    badge: "Exempel",
     allExamples: "Se alla exempel",
     random: "Visa mig ett slumpvis exempel",
     bannerText: `Det här är ett exempel gjort av ${brand.name}. Företaget är påhittat.`,
