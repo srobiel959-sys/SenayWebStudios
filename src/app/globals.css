@@ -88,10 +88,16 @@ body {
   color: var(--color-cream);
 }
 
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-  border-radius: 2px;
+/* Fokusring: navy på lys bunn, hvit på navy bunn. I @layer base, så Tailwind-klassene vinner
+   (rundingen følger elementet, og outline-none virker der fokus flyttes med kode). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+  .bg-navy :focus-visible {
+    outline-color: var(--color-cream);
+  }
 }
 
 /* ------------------------------------------------------------------ */

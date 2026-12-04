@@ -56,7 +56,7 @@ export function Footer({ lang, c }: { lang: Lang; c: Content }) {
         <div className="col-span-2 md:col-span-4">
           <h2 className="text-sm font-medium text-cream-muted">{c.ui.footerContact}</h2>
           <p className="mt-4">
-            <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-cream-muted">
+            <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-cream-muted">
               {site.email}
             </a>
           </p>
