@@ -442,12 +442,46 @@ export const no = {
   // -------------------------------------------------------------------------
   // Om
   // -------------------------------------------------------------------------
+  // Om oss. «[fyll inn: …]» er tomrom bare Senay kan fylle ut. De vises tydelig på siden
+  // (src/components/Fill.tsx), og scripts/check-blanks.mjs stopper lanseringen til de er borte.
+  // `paragraphs` er også chatsvaret, og der skal det aldri stå tomrom.
   about: {
     title: `Om ${brand.name}`,
     sectionLabel: "Hvem vi er",
+    kicker: `Om ${brand.name}`,
+    heading: "Jeg lager nettsider som gjør det lett å velge deg.",
+    lead: `${brand.name} er et lite byrå med én person bak: meg, Senay. Jeg designer og bygger hver nettside selv, og det er meg du snakker med hele veien.`,
+    portraitAlt: `Senay, som driver ${brand.name}`,
+    portraitCaption: `Designer og eier av ${brand.name}`,
+    purpose: {
+      kicker: `Hvorfor ${brand.name} finnes`,
+      title: "Nettsiden er inngangsdøra til bedriften din.",
+      paragraphs: [
+        "Før noen ringer, bestiller eller kommer innom, har de som regel sett nettsiden din. Den er det første inntrykket, og den bør være like ordentlig som bedriften.",
+        `Derfor heter det ${brand.name}. Jobben min er å lage den døra: en rask og tydelig nettside som får folk til å ta kontakt, til en pris du vet på forhånd og uten binding.`,
+      ],
+    },
+    story: {
+      kicker: "Hvem står bak",
+      title: "Hei, jeg heter Senay.",
+      paragraphs: [
+        `Jeg startet ${brand.name} fordi [fyll inn: hvorfor du startet, for eksempel noe du så hos bedrifter rundt deg].`,
+        "[fyll inn: bakgrunnen din, for eksempel utdanning, jobb eller hvordan du lærte å lage nettsider.]",
+        "Jeg designer og bygger hver nettside selv, fra den første skissen til siden er live. Sender du en melding, er det jeg som svarer.",
+      ],
+      signature: "Senay",
+    },
+    factsTitle: "Kort fortalt",
+    facts: [
+      { label: "Base", value: "[fyll inn: by eller sted]" },
+      { label: "Bakgrunn", value: "[fyll inn: kort, for eksempel utdanning eller yrke]" },
+      { label: "Startet", value: "[fyll inn: år]" },
+      { label: "Leverer", value: `Til bedrifter ${brand.area.no}` },
+    ],
+    emailLabel: "E-post",
     paragraphs: [
       `${brand.name} lager nettsider for bedrifter ${brand.area.no}. En god nettside laster raskt og sier tydelig hva du tilbyr. Mer trenger den sjelden.`,
-      "Når du jobber med oss, snakker du direkte med den som designer og bygger siden din. Spør du om noe, får du svar fra den som faktisk gjør jobben.",
+      `Senay, som eier ${brand.name}, designer og bygger hver nettside selv. Når du jobber med oss, er det Senay du snakker med. Spør du om noe, får du svar fra den som faktisk gjør jobben.`,
     ],
     valuesHeading: "Slik jobber vi",
     values: [

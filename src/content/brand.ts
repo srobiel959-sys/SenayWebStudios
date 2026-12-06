@@ -15,6 +15,9 @@ export const brand = {
   // Den offentlige bedriftsadressen (eieren valgte den 04.12.2026).
   // TODO: bytt til "post@frontdor.no" når e-post på domenet er satt opp og virker.
   email: "post.frontdor@gmail.com",
+  /** Portrettet av Senay på Om oss (en fil i public/, f.eks. "/om/senay.jpg", helst 1200×1500).
+      TODO: null til Senay har sendt et bilde. Da viser siden et mørkeblått felt med logosymbolet. */
+  portrait: null as string | null,
   /** Taglinen per språk. Bare den norske er bekreftet av eieren; de andre er oversettelser (TODO: bekreft). */
   tagline: {
     no: "Nettsider for bedrifter",

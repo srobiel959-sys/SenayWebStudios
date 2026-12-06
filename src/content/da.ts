@@ -413,9 +413,39 @@ export const da: Content = {
   about: {
     title: `Om ${brand.name}`,
     sectionLabel: "Hvem vi er",
+    kicker: `Om ${brand.name}`,
+    heading: "Jeg laver hjemmesider, der gør det let at vælge dig.",
+    lead: `${brand.name} er et lille bureau med én person bag: mig, Senay. Jeg designer og bygger hver hjemmeside selv, og det er mig, du taler med hele vejen.`,
+    portraitAlt: `Senay, der driver ${brand.name}`,
+    portraitCaption: `Designer og ejer af ${brand.name}`,
+    purpose: {
+      kicker: `Hvorfor ${brand.name} findes`,
+      title: "Hjemmesiden er hoveddøren til din virksomhed.",
+      paragraphs: [
+        "Før nogen ringer, booker eller kommer forbi, har de som regel set din hjemmeside. Den er det første indtryk, og den bør være lige så ordentlig som virksomheden.",
+        `Derfor hedder det ${brand.name}. Mit job er at bygge den dør: en hurtig og tydelig hjemmeside, der får folk til at tage kontakt, til en pris, du kender på forhånd, og uden binding.`,
+      ],
+    },
+    story: {
+      kicker: "Hvem står bag",
+      title: "Hej, jeg hedder Senay.",
+      paragraphs: [
+        `Jeg startede ${brand.name}, fordi [fyll inn: hvorfor du startet, på dansk].`,
+        "[fyll inn: bakgrunnen din, på dansk.]",
+        "Jeg designer og bygger hver hjemmeside selv, fra den første skitse til siden er live. Sender du en besked, er det mig, der svarer.",
+      ],
+      signature: "Senay",
+    },
+    factsTitle: "Kort fortalt",
+    facts: [
+      { label: "Base", value: "[fyll inn: by eller sted]" },
+      { label: "Baggrund", value: "[fyll inn: kort, på dansk]" },
+      { label: "Startet", value: "[fyll inn: år]" },
+    ],
+    emailLabel: "E-mail",
     paragraphs: [
       `${brand.name} laver hjemmesider til virksomheder i hele Norden, på dansk, norsk, svensk, finsk og engelsk. En god hjemmeside indlæses hurtigt og siger tydeligt, hvad du tilbyder. Mere skal den sjældent.`,
-      "Når du arbejder med os, taler du direkte med den, der designer og bygger din side. Spørger du om noget, får du svar fra den, der faktisk laver arbejdet.",
+      `Senay, som ejer ${brand.name}, designer og bygger hver hjemmeside selv. Når du arbejder med os, er det Senay, du taler med. Spørger du om noget, får du svar fra den, der faktisk laver arbejdet.`,
     ],
     valuesHeading: "Sådan arbejder vi",
     values: [

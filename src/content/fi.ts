@@ -415,9 +415,39 @@ export const fi: Content = {
   about: {
     title: `Tietoa ${brand.name}ista`,
     sectionLabel: "Keitä olemme",
+    kicker: `Tietoa ${brand.name}ista`,
+    heading: "Teen kotisivuja, joiden ansiosta sinut on helppo valita.",
+    lead: `${brand.name} on pieni toimisto, jonka takana on yksi ihminen: minä, Senay. Suunnittelen ja rakennan jokaisen kotisivun itse, ja puhut minun kanssani koko matkan.`,
+    portraitAlt: `Senay, joka pyörittää ${brand.name}ia`,
+    portraitCaption: `${brand.name}in suunnittelija ja omistaja`,
+    purpose: {
+      kicker: `Miksi ${brand.name} on olemassa`,
+      title: "Kotisivu on yrityksesi etuovi.",
+      paragraphs: [
+        "Ennen kuin kukaan soittaa, varaa tai poikkeaa paikalle, he ovat yleensä nähneet kotisivusi. Se on ensivaikutelma, ja sen pitäisi olla yhtä huolellinen kuin yrityksesi.",
+        `Siksi nimi on ${brand.name}. Työni on rakentaa se ovi: nopea ja selkeä kotisivu, joka saa ihmiset ottamaan yhteyttä, hintaan jonka tiedät etukäteen ja ilman sitoutumista.`,
+      ],
+    },
+    story: {
+      kicker: "Kuka on takana",
+      title: "Hei, olen Senay.",
+      paragraphs: [
+        `Perustin ${brand.name}in, koska [fyll inn: hvorfor du startet, på finsk].`,
+        "[fyll inn: bakgrunnen din, på finsk.]",
+        "Suunnittelen ja rakennan jokaisen kotisivun itse ensimmäisestä luonnoksesta siihen asti, kun sivu on julkaistu. Kun lähetät viestin, minä vastaan.",
+      ],
+      signature: "Senay",
+    },
+    factsTitle: "Lyhyesti",
+    facts: [
+      { label: "Kotipaikka", value: "[fyll inn: paikkakunta]" },
+      { label: "Tausta", value: "[fyll inn: lyhyesti, på finsk]" },
+      { label: "Aloitettu", value: "[fyll inn: vuosi]" },
+    ],
+    emailLabel: "Sähköposti",
     paragraphs: [
       `${brand.name} tekee kotisivuja yrityksille kaikkialla Pohjoismaissa suomeksi, ruotsiksi, norjaksi, tanskaksi ja englanniksi. Hyvät kotisivut latautuvat nopeasti ja kertovat selvästi, mitä tarjoat. Muuta ne harvoin tarvitsevat.`,
-      "Kun teet yhteistyötä kanssamme, puhut suoraan sen kanssa, joka suunnittelee ja rakentaa sivusi. Kun kysyt jotain, vastauksen antaa se, joka oikeasti tekee työn.",
+      `${brand.name}in omistaja Senay suunnittelee ja rakentaa jokaisen kotisivun itse. Kun teet yhteistyötä kanssamme, puhut Senayn kanssa. Kun kysyt jotain, vastauksen antaa se, joka oikeasti tekee työn.`,
     ],
     valuesHeading: "Näin toimimme",
     values: [

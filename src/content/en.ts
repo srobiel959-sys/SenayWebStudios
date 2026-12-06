@@ -419,12 +419,44 @@ export const en: Content = {
     ],
   },
 
+  // «[fyll inn: …]» are blanks only Senay can fill in (see no.ts). Never in `paragraphs` (the chat answer).
   about: {
     title: `About ${brand.name}`,
     sectionLabel: "Who we are",
+    kicker: `About ${brand.name}`,
+    heading: "I build websites that make it easy to choose you.",
+    lead: `${brand.name} is a small agency with one person behind it: me, Senay. I design and build every website myself, and I'm the one you talk to all the way.`,
+    portraitAlt: `Senay, who runs ${brand.name}`,
+    portraitCaption: `Designer and owner of ${brand.name}`,
+    purpose: {
+      kicker: `Why ${brand.name} exists`,
+      title: "Your website is the front door to your business.",
+      paragraphs: [
+        "Before anyone calls, books or walks in, they have usually seen your website. It is the first impression, and it should be as good as the business behind it.",
+        `That is why it's called ${brand.name}. My job is to build that door: a fast, clear website that gets people in touch, at a price you know up front and with no lock-in.`,
+      ],
+    },
+    story: {
+      kicker: "Who's behind it",
+      title: "Hi, I'm Senay.",
+      paragraphs: [
+        `I started ${brand.name} because [fyll inn: why you started, in English, for example something you saw at businesses around you].`,
+        "[fyll inn: your background in English, for example education, work or how you learned to build websites.]",
+        "I design and build every website myself, from the first sketch until it goes live. If you send a message, I'm the one who answers.",
+      ],
+      signature: "Senay",
+    },
+    factsTitle: "In short",
+    facts: [
+      { label: "Based in", value: "[fyll inn: town or place]" },
+      { label: "Background", value: "[fyll inn: in short, for example education or trade]" },
+      { label: "Started", value: "[fyll inn: year]" },
+      { label: "Serves", value: `Businesses ${brand.area.en}` },
+    ],
+    emailLabel: "Email",
     paragraphs: [
       `${brand.name} builds websites for businesses ${brand.area.en}. A good website loads fast and says clearly what you offer. It rarely needs more.`,
-      "When you work with us, you talk directly to the person who designs and builds your site. When you ask something, the answer comes from the person doing the work.",
+      `Senay, who owns ${brand.name}, designs and builds every website. When you work with us, Senay is the person you talk to. When you ask something, the answer comes from the person doing the work.`,
     ],
     valuesHeading: "How we work",
     values: [
