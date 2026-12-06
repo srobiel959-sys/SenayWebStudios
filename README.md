@@ -16,10 +16,10 @@ npm run build
 
 - **Språk:** norsk på `/` og engelsk på `/en` er lanseringsspråkene. Svensk (`/sv`), dansk (`/da`) og finsk (`/fi`) er bygget, men skjult (`publicLangs` i `src/lib/routes.ts`: noindex, ikke i sidekart eller språkvelger). Hvert språk har sin egen rot-layout (`src/app/(no)`, `src/app/(en)`, `src/app/(sv)` …), så `<html lang>` alltid er riktig. Se «Språk» i CLAUDE.md.
 - `src/content/<språk>.ts` (no, en, sv, da, fi) – **all tekst**, med samme oppbygning (typen `Content`). `src/content/brand.ts` – navn, domene, e-post, org.nr., tagline og slagord per språk. `src/content/shared.ts` – priser per språk (`priceTable`, `money()`) og felles tall.
-- `src/content/demos.ts` – de 30 eksempelbedriftene (alle oppdiktet) i demo-galleriet.
+- `src/content/demos.ts` – de 30 eksempelbedriftene (alle oppdiktet), med mal og skrift per bedrift. `demo-groups.ts` har typene (liten nok til å lastes i nettleseren), og `demo-copy.ts` den felles teksten i eksemplene på alle språk. Se «Eksempelsidene» under.
 - `src/views/` – sidene, skrevet én gang og brukt på alle språk. `src/app/(no|en)/…/page.tsx` er tynne innganger med metadata; sv, da og fi bruker én felles rute (`src/views/LocalRoute.tsx`).
 - `src/lib/routes.ts` – språkene, adressene på hvert språk og språkvelgeren (`translatePath`).
-- `src/components/` – felles deler: `Header`, `Footer`, `PageHero`, `PricingCards`, `AgencyCompare`, `Faq`, `CtaBand`, `motion/` (felles bevegelse, se CLAUDE.md) og `demo/` (galleri og eksempelnettside).
+- `src/components/` – felles deler: `Header`, `Footer`, `PageHero`, `PricingCards`, `AgencyCompare`, `Faq`, `CtaBand`, `motion/` (felles bevegelse, se CLAUDE.md) og `demo/` (eksempelsidene: maler, seksjoner, galleri og forhåndsvisning).
 - `public/brand/` – logofilene til nettsiden. `brand-kit/` – hele logopakken med regler (`brand-kit/README.md`), bilder til sosiale medier og kildene. Deep Navy #071831 · Pure White #FFFFFF · Silver Grey #A6A9B0.
 - Logoen lages av `scripts/brand/make-identity.py` (SVG) og `scripts/brand-assets.mjs` (PNG, favicon, delingsbilder). Regler i `brand-kit/README.md`.
 
@@ -31,7 +31,38 @@ Legg bildene i `public/demo/` med disse navnene, så kobles de til automatisk ve
 - `<slug>-om.jpg` – ved «Om oss», stående 4:5
 - `<slug>-detalj.jpg` – ved tjenester og priser, kvadratisk 1:1
 
-`<slug>` er bransjen i adressen, f.eks. `frisor`, `pizzeria`, `bilverksted` (se `src/content/demos.ts`). Mangler et bilde, vises illustrasjonen som før. Bransjene i `bleedHero` (`src/content/demo-photos.ts`) får toppbildet over hele flaten med teksten oppå.
+`<slug>` er bransjen i adressen, f.eks. `frisor`, `pizzeria`, `bilverksted` (se `src/content/demos.ts`). Mangler et bilde, får rammen en flate i eksempelets farge.
+
+## Eksempelsidene
+
+Hver av de 30 bedriftene bruker én av fem maler (`template` i `src/content/demos.ts`) og én visningsskrift (`display`). Brødteksten er alltid Inter.
+
+| Mal | Kjennetegn |
+|---|---|
+| `editorial` | tekstspalte, høyt bildeutsnitt og tynne linjer |
+| `cinematic` | bildet over hele toppen, stor tittel og åpningstider i en frostet brikke |
+| `poster` | primærfargen over hele toppen, navnet fyller bredden og et rundt merke |
+| `bento` | ruter med tittel, bilde, åpningstider, pris og knapp |
+| `magazine` | sentrert navn som i et magasin, kursiv i tittelen og bue-utsnitt |
+
+- `src/components/demo/heroes/` har toppen per mal, `sections/` resten av siden (tjenester eller meny, prosess, katalog, om oss, kontakt, bunn og knappestripe på mobil), og `kit.tsx` de felles delene (lenker, bilder, kontrast, `fitSize`).
+- `DemoSite.tsx` er hele siden (bare `/demo/<slug>`). `DemoPreview.tsx` er toppen alene, til byggeren, galleriet og bransjesidene.
+- Skjemaene i eksemplene er bare til visning, og hver side er merket «Eksempel».
+
+## Utstillingsvinduet på forsiden
+
+Forsiden viser ekte skjermbilder av fire eksempelsider (`public/shots/`, kartet i `src/content/demo-shots.generated.ts`). Hvilke det er, står i `rows` i `src/components/home/DemoShowcase.tsx`. Endrer du eksemplene, ta bildene på nytt mot et ferdig bygg:
+
+```bash
+npm run build && npx next start -p 3200 &
+node scripts/demo-shots.mjs
+```
+
+`prebuild` sier fra (uten å stoppe bygget) når bildene er eldre enn koden.
+
+## Om oss og tomrom
+
+Om oss (`/om`) forteller hvem Senay er og hvorfor Frontdor finnes. Det bare Senay vet, står som `[fyll inn: …]` i `about` i `src/content/<språk>.ts` og vises som stiplede merker på siden. `scripts/check-blanks.mjs` lister dem ved hvert bygg og **stopper produksjonsbygget på Vercel** til alle er fylt ut. Portrettet legges i `public/` og settes i `brand.portrait` (`src/content/brand.ts`); til da viser siden et mørkeblått felt med logosymbolet.
 
 ## Chat-assistent
 
@@ -81,6 +112,7 @@ Verdiene finner du under Storage → databasen → `.env.local`. Vil du trekke t
 
 ## Før lansering
 
+- [ ] Fyll ut `[fyll inn: …]` på Om oss (alle språk) og legg inn portrettet (`brand.portrait`). `npm run build` lister hva som mangler
 - [ ] Bekreft juridisk navn og legg inn org.nr. (`legalName`, `orgNr`) i `src/content/brand.ts`
 - [ ] Les gjennom personvernsiden (`src/app/personvern/page.tsx`)
 - [ ] Lag et skjema på [formspree.io](https://formspree.io) og legg skjema-ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID` (se «Kontaktskjema»)

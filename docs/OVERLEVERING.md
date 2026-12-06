@@ -4,6 +4,7 @@ Skrevet 1.12.2026, da byrået (først «Senay Studio», så «Frontdør») skull
 Oppdatert samme dag: eieren fortsetter foreløpig i den gamle kontoen. Navnet er nå **Frontdor** (uten ø) (grenen `feat/frontdor-norden`).
 Oppdatert 4.12.2026: **lansering i Norge** (grenen `feat/lokal-lansering`). Budskapet er «Nettsider for bedrifter i hele Norge», lanseringsspråkene er norsk og engelsk, og svensk, dansk og finsk er bygget, men skjult. Prisene er endelige: 4 599 kr når siden går live + 799 kr/mnd, ingen binding.
 Oppdatert 4.12.2026: **UX- og animasjonsfinpuss** (grenen `feat/ux-motion`). Alle animasjoner er gått gjennom mot 19 prinsipper (`docs/ux-revisjon.md`) og holdt innenfor faste grenser (se «Bevegelse» i `CLAUDE.md`). Menyen har fire punkter, kontaktskjemaet ender i et takk-panel, og opptak før og etter ligger i `docs/screenshots/ux-motion/`.
+Oppdatert 6.12.2026: **premium-eksempler** (grenen `feat/premium-demoer`, ingen PR). Eksempelsidene har fem maler og egne skrifter og er hele sider. Om oss forteller om Senay med `[fyll inn: …]` der bare Senay vet svaret. Forsiden har et mørkt utstillingsvindu med ekte skjermbilder, og undersidene har en ny topp. Før og etter: `docs/screenshots/premium/`.
 Alt en ny Claude Code-økt trenger for å fortsette uten å spørre eieren, står her eller i filene det lenkes til.
 Reglene i `CLAUDE.md` gjelder alltid foran dette dokumentet.
 
@@ -18,7 +19,8 @@ Siden selger tjenesten og viser 30 oppdiktede eksempelbedrifter som demoer.
 | Språk | Lanseringsspråk: norsk på `/` og engelsk på `/en`. Svensk (`/sv`), dansk (`/da`) og finsk (`/fi`) er bygget, men skjult med `publicLangs` i `src/lib/routes.ts` (noindex, ikke i sidekart, hreflang eller språkvelger). Hvert språk har sin egen rot-layout (`src/app/(no)`, `(en)`, `(sv)` …). Se «Språk» i `CLAUDE.md` |
 | All tekst | `src/content/<språk>.ts` (samme oppbygning), `demos.<språk>.ts` og `chat.<språk>.ts`. Navn, domene, e-post, tagline og slagord: `src/content/brand.ts`. Priser per språk og felles tall: `src/content/shared.ts` |
 | Sidene | `src/views/` (skrevet én gang, brukt på alle språk). `src/app/**/page.tsx` er tynne innganger med metadata; sv, da og fi deler `src/views/LocalRoute.tsx` |
-| Eksempelsidene | `src/content/demos.ts` (30 bransjer), `src/components/demo/` (`DemoSite`, galleri), bilder i `public/demo/` |
+| Eksempelsidene | `src/content/demos.ts` (30 bransjer, mal og skrift per bransje), `demo-groups.ts` (typer), `demo-copy.ts` (felles tekst). `src/components/demo/`: `templates.tsx`, `heroes/` (fem maler), `sections/`, `kit.tsx`, `DemoSite` (hele siden), `DemoPreview` (toppen, til forhåndsvisninger). Bilder i `public/demo/`, skjermbilder til forsiden i `public/shots/`. Se README |
+| Om oss | `src/views/AboutView.tsx`, tekst i `about` i `src/content/<språk>.ts`. Tomrom `[fyll inn: …]` vises med `src/components/Fill.tsx` |
 | Bransjesider | `/nettside-for/[slug]`, `/en/website-for/[slug]`, `/sv/hemsida-for/[slug]`, `/da/hjemmeside-til/[slug]`, `/fi/kotisivut/[slug]`, laget for Google |
 | Chat-assistenten | Ferdige svar, ingen AI og ingen nøkkel: `src/content/chat-knowledge.ts`, `src/lib/chat-match.ts`, `src/components/ChatWidget.tsx` |
 | Kontaktskjema | `src/components/ContactForm.tsx`, sender til Formspree. Uten Formspree-ID åpner den e-postprogrammet |
@@ -31,6 +33,8 @@ Siden selger tjenesten og viser 30 oppdiktede eksempelbedrifter som demoer.
 
 Skript i `scripts/`:
 - `demo-photos.mjs` kjører før `dev` og `build`.
+- `check-blanks.mjs` kjører før `build`: lister `[fyll inn: …]` og stopper produksjonsbygget på Vercel så lenge det finnes ett.
+- `demo-shots.mjs` tar skjermbildene i utstillingsvinduet (mot et ferdig bygg). Med `--check` (i `prebuild`) sier den fra når de er gamle.
 - `motion-check.mjs` tester bevegelsesreglene.
 - `preview-link.mjs` lager engangslenker.
 - `playwright-mcp.sh` starter nettleserverktøyet.
@@ -53,7 +57,7 @@ node scripts/motion-check.mjs    # bevegelse: uten JS, redusert bevegelse, alt s
   - språkskanning (`norsk`).
 
   De forventer en server på port 3200 og Playwright installert globalt: `NPM_ROOT=$(npm root -g) node <skript>`.
-- **Lighthouse (mobil):** ta median av minst tre kjøringer. Én kjøring svinger ±3–4 poeng. Forsiden og `/en` ligger rundt 92 (målt 4.12.2026: `/` 92, `/en` 92, `/priser` 96, `/demo/frisor` 93).
+- **Lighthouse (mobil):** ta median av minst tre kjøringer. Én kjøring svinger ±3–4 poeng. Målt 6.12.2026: `/` 95, `/en` 95, `/priser` 96, `/demo/frisor` 93, `/om` 96.
 
 ## 3. Grener og pull requests
 
@@ -69,6 +73,7 @@ Sist sjekket mot GitHub 29.11.2026. Etter det har ikke denne kontoen hatt tilgan
 | `feat/frontdor-norden` | a247252 | På GitHub, PR #9 mot `main` (ikke merget). Navnet Frontdor uten ø, svensk, dansk og finsk, språkvelger, priser per språk, den offisielle logoen, Manrope og Inter, og ærlig psykologi. Bygger på `chore/overlevering` |
 | `feat/lokal-lansering` | 16bf8dc | PR #10 mot `feat/frontdor-norden` (ikke merget). Lansering i Norge: «i hele Norge», bare norsk og engelsk synlig, ingen andre valutaer, eksempler merket, like priser. Se `docs/pr-tekster/lokal-lansering.md` |
 | `feat/ux-motion` | (denne) | PR mot `feat/lokal-lansering` (ikke merget). UX- og animasjonsfinpuss: kortere og roligere overganger, hero bare første gang, meny med fire punkter, FAQ med høydeovergang, takk-panel, 44 px trykkflater og synlig fokusring. Se `docs/pr-tekster/ux-motion.md` |
+| `feat/premium-demoer` | (denne) | Ingen PR, ikke gjennomgått av eieren. Bygger på `feat/ux-motion`. Fem maler og egne skrifter i eksemplene, Om oss med Senays historie og tomrom, utstillingsvindu på forsiden og ny topp på undersidene |
 | `feat/ai-chat` | a679370 | Merget (PR #6–#8). Kan slettes |
 | `feat/nettside`, `feat/salg-og-priser`, `feat/finpuss`, `feat/pakke-og-illustrasjoner`, `fix/sikkerhet` | – | Merget (PR #1–#5). Kan slettes |
 | `feat/ny-logo-senay-studio` | ce8dee5 | Ligger i `main` uten egen PR. Gammel logo, erstattet av Frontdor. Kan slettes |
@@ -100,6 +105,7 @@ Overleverings-PR-en går mot `rebrand/frontdor`, så den bare viser dokumentene.
 Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og sjekk `git remote -v`.
 
 ## 4. Åpne oppgaver
+- **Om oss:** fyll ut `[fyll inn: …]` (Senays historie, Base, Bakgrunn og Startet, på alle språk) og send et portrett (`brand.portrait`, helst 1200 × 1500). `npm run build` lister hva som mangler, og produksjonsbygget på Vercel stopper til alt er fylt ut.
 
 **Eieren (utenfor koden).** Mer detaljer i `docs/rebrand-sjekkliste.md`.
 - **Domene og e-post:**
@@ -132,7 +138,7 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 
 ## 5. Kjente feil og svakheter
 - **picomatch** (GHSA-fc5q-39xc-vjpf, ReDoS) i eslint-verktøyene: ingen rettet versjon finnes. `npm audit --omit=dev` = 0, så det påvirker ikke nettsiden. Aldri `npm audit fix --force` uten å spørre.
-- **Lighthouse mobil** ligger like over grensen, rundt 92, på `/` og `/en`. All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
+- **Lighthouse mobil** ligger rundt 95 på `/` og `/en` etter at eksempeldataene ble flyttet ut av nettleserpakken (184 kB JavaScript ved oppstart, ned fra 240). All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
 - **FAQ-animasjonen** bruker `::details-content`, som Chromium støtter. Safari og Firefox uten støtte åpner og lukker straks, uten animasjon (ingen feil).
 - **Utenfor merkevarefargene:** Google-historien på forsiden har en blå markering (#3b82f6) og en mørk gradient på telefonrammen, og eksempelsidene har en grønn «åpent»-prikk. Ikke endret i UX-finpussen (oppgaven gjaldt bevegelse, ikke farger). Eieren bør bestemme om de skal bli navy/sølv.
 - **Forhåndsvisningssperra er bare testet lokalt** mot en etterligning av Upstash, aldri mot en ekte database.

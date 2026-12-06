@@ -39,7 +39,8 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
   - taglinen og standardtittelen på engelsk, svensk, dansk og finsk er forslag;
   - slagordet finnes bare på norsk; forslagene for de andre språkene står i `brand.ts` og vises ikke før Senay godkjenner dem;
   - adresse og telefon i JSON-LD (venter på at Senay bestemmer dem);
-  - prisene i SEK, DKK og EUR, når svensk, dansk og finsk skal vises (se Språk under).
+  - prisene i SEK, DKK og EUR, når svensk, dansk og finsk skal vises (se Språk under);
+  - Senays historie, base, bakgrunn og oppstartsår på Om oss, og portrettet (se «Om oss og tomrom» under).
 - **Domenet er ikke koblet ennå.** `site.url` (`metadataBase`, kanonisk adresse, sidekart, delingsbilder) følger produksjonsdomenet Vercel oppgir (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`): senaywebstudios.vercel.app nå, frontdor.no når domenet er koblet i Vercel. Lokalt brukes `brand.url`. Sjekklisten utenfor koden: `docs/rebrand-sjekkliste.md`.
 - **Den offisielle logoen (desember 2026)** er Senays: den geometriske døra med FRONTDOR i Manrope Medium (500) og taglinen i Manrope SemiBold (600). Vektorer og PNG i `brand-kit/identitet/`, laget av `scripts/brand/make-identity.py` (symbolet er målt i Senays merkevareark; Manrope ligger i `scripts/brand/fonts/`). Merkevaremanualen med alle bruksområder: https://claude.ai/artifact/WjH4VQUxvbtSeFCE9a3don. Nettsiden bruker den (byttet 02.12.2026).
 - **Logoen på nettsiden:**
@@ -72,6 +73,25 @@ Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `d
   - uendelig scroll.
 
   Det er ulovlig etter markedsføringsloven og EUs regler mot villedende praksis, og det skader tilliten.
+
+## Eksempelsidene (desember 2026)
+
+- **Fem maler** (`template` i `src/content/demos.ts`): `editorial`, `cinematic`, `poster`, `bento` og `magazine`. Hver bransjegruppe bruker tre til fem av dem (butikk har bare to eksempler, og to maler). Toppen per mal ligger i `src/components/demo/heroes/`, resten av siden i `sections/`, og `templates.tsx` kobler mal og topp.
+- **Visningsskrift per eksempel** (`display`): `bodoni`, `instrument`, `fraunces`, `grotesk`, `bricolage` eller `manrope`. De står i `src/components/demo/fonts.ts`, alle med `preload: false`, og brødteksten er Inter. `letterWidth` i `kit.tsx` er målt bokstavbredde per skrift, og `fitSize()` bruker den til å la navn fylle bredden (plakat og bunn) uten å gå over kanten.
+- **Dataene holdes unna nettleseren:** serveren lager `DemoView` (`demoView()`/`demoViews()`) og `DemoCopy` (`demoCopy(lang)`) og sender dem som props. Klientkomponenter (`LiveBuilder`, `DemoGallery`) importerer bare `demo-groups.ts`, aldri `demos.ts`.
+- **`DemoSite`** er hele siden (bare `/demo/<slug>`, `live`: ekte ankerlenker). **`DemoPreview`** er toppen alene, skalert av `ScaledPreview` fra 1280 px (390 px under 480 px bredde).
+- **Kontrast:** tekst på primærfargen står i full farge (`--d-on`), aldri med opasitet; `themeVars` og `readable()` i `kit.tsx` velger lys eller mørk tekst. Ren pynt (det store navnet i bunnen) står i `::before`.
+- **Store rutenett:** 12 kolonner med `@3xl:gap-10` og større mellomrom først fra `@5xl`, ellers blir 11 mellomrom bredere enn flaten ved 768 px.
+- **Ingen funksjoner vi ikke selger:** ingen anmeldelser, kalender eller handlekurv. Skjemaene er bare til visning og merket.
+- **Utstillingsvinduet på forsiden** viser ekte skjermbilder (`public/shots/`) laget av `scripts/demo-shots.mjs` mot et ferdig bygg. `prebuild` varsler når de er eldre enn koden i `components/demo` eller `demos.ts`. Ta dem på nytt da.
+
+## Om oss og tomrom
+
+- Om oss (`src/views/AboutView.tsx`) har Senays stemme i jeg-form, hvorfor Frontdor finnes, fakta og verdiene. Teksten står i `about` i `src/content/<språk>.ts`.
+- **Det bare Senay vet, skrives aldri som gjetning**, men som `[fyll inn: …]`. `FillText` (`src/components/Fill.tsx`) viser det som et stiplet merke.
+- `scripts/check-blanks.mjs` (i `prebuild`) lister alle tomrom. Den **stopper produksjonsbygget på Vercel** (`VERCEL=1` og `VERCEL_ENV=production`) så lenge det finnes ett, og **stopper alltid** hvis et tomrom står i chatten, i `meta` eller i `about.paragraphs` (som også er chatsvaret).
+- Portrettet: `brand.portrait` i `src/content/brand.ts` (null til Senay sender et bilde; da vises et navy felt med logosymbolet).
+- Bruk «Senay» eller «jeg» om eieren, ikke pronomen.
 
 ## Språk
 
@@ -133,6 +153,7 @@ import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 </Stagger>
 
 // Rolig parallakse, bare fra 1024 px. Gjør laget litt større enn rammen, så kantene aldri vises.
+// axis="x" flytter sidelengs (utstillingsvinduet: radene glir hver sin vei, amount ±28).
 <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
   <ScrollParallax amount={20} className="absolute inset-x-0 -inset-y-6">
     <Image src={…} alt="" fill className="object-cover" />
@@ -140,8 +161,8 @@ import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 </div>
 ```
 
-- **Toppen av siden** (det første man ser) animeres med CSS, ikke med JavaScript: `.hero-in` + `.hero-in-2/3/4`, `.word-rise` (forsiden), `.dm-rise` + `.dm-d1–d4` (eksempelsidene). De starter på opasitet 0.01, aldri 0, så nettleseren regner innholdet som synlig med en gang (LCP).
-- **Hero bare ved første visning i økta:** et lite fast skript i `<head>` (`RootShell`) setter `html[data-intro="done"]` når `sessionStorage['frontdor:intro']` finnes. Da står `.hero-in` og `.word-rise` stille. Første gang settes attributtet 700 ms etter `DOMContentLoaded`, så animasjonen (400 ms, 60 ms mellom leddene) får spille ferdig.
+- **Toppen av siden** (det første man ser) animeres med CSS, ikke med JavaScript: `.hero-in` + `.hero-in-2/3/4`, `.word-rise` (forsiden), `.door-draw` (dørkarmen i `PageHero`: tre streker, ferdig på 500 ms), `.dm-rise` + `.dm-d1–d4` (eksempelsidene). De starter på opasitet 0.01, aldri 0, så nettleseren regner innholdet som synlig med en gang (LCP).
+- **Hero bare ved første visning i økta:** et lite fast skript i `<head>` (`RootShell`) setter `html[data-intro="done"]` når `sessionStorage['frontdor:intro']` finnes. Da står `.hero-in` og `.word-rise` stille. Første gang settes attributtet 700 ms etter `DOMContentLoaded`, så animasjonen (400 ms, 60 ms mellom leddene) får spille ferdig. Det samme gjelder `.door-draw`.
 - **Egen kode:** `useEffect(() => reveal(el, { preset: "scale" }), [])`. Funksjonen returnerer oppryddingen selv.
 - **Sideoverganger** er automatiske for alle lenker (React `<ViewTransition>`). Bare opasitet: den gamle siden tones ut på 150 ms, den nye inn på 220 ms, uten forsinkelse og uten forskyvning. Nettlesere uten støtte bytter side som vanlig.
 - **Små overganger** i Tailwind: `transition-… duration-200 ease-calm`. Felles knappeklasser står i `src/lib/ui.ts`:
@@ -223,3 +244,5 @@ Tilgjengelighet, beste praksis og SEO er uendret.
 Målt 04.12.2026 etter lanseringen i Norge (bare norsk og engelsk, ny H1, samme oppsett): `/` 93 (91, 93, 93), `/en` 93, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
 
 Målt 04.12.2026 etter UX- og animasjonsfinpussen (samme oppsett): `/` 92 (92, 92, 92), `/en` 92, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
+
+Målt 06.12.2026 etter premium-eksemplene (samme oppsett): `/` 95 (95, 95, 95), `/en` 95, `/priser` 96, `/demo/frisor` 93 (96, 93, 92), `/om` 96. Tilgjengelighet 100, beste praksis 100 og SEO 100 (69 på eksempelsidene, noindex med vilje). JavaScript ved oppstart: 184,4 kB på forsiden (ned fra 239,5), fordi eksempeldataene ikke lenger sendes til nettleseren. axe: 0 funn på 55 sider i 5 bredder og på alle 30 eksempelsidene; ingen sideveis scrolling fra 320 til 1440 px.
