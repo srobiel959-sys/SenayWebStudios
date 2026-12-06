@@ -27,6 +27,10 @@ export type DemoTheme = {
 /** De fem malene (se docs/design-retning.md). Hver mal har sin egen toppseksjon og sitt eget uttrykk. */
 export type Template = "editorial" | "cinematic" | "poster" | "bento" | "magazine";
 
+/** Den levende bakgrunnen i toppen (src/components/demo/fx/). Bare på selve eksempelsiden og bare på PC;
+    ellers står et stille lag i de samme fargene. */
+export type Backdrop = "grainient" | "aurora" | "silk" | "lightRays" | "dotGrid";
+
 /** Visningsskriften til overskriftene. Brødteksten er alltid Inter. */
 export type Display = "bodoni" | "instrument" | "fraunces" | "grotesk" | "bricolage" | "manrope";
 
@@ -60,6 +64,8 @@ export type DemoView = {
   display: Display;
   /** Fokuspunktet i toppbildet (CSS object-position), f.eks. "50% 30%". */
   focus?: string;
+  /** Egen bakgrunn i toppen, eller "none". Standard kommer fra malen (backdropFor i fx/palette.ts). */
+  backdrop?: Backdrop | "none";
   theme: DemoTheme;
   photos: DemoPhotos;
 };

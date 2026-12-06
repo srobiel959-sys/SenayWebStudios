@@ -117,6 +117,23 @@
   rotate: 25deg;
 }
 
+/* ------------------------------------------------------------------ Levende bakgrunner (fx/) */
+/* Det stille laget står alltid; lerretet (WebGL, bare på PC) tones inn over det når det første
+   bildet er tegnet (data-fx-on), og det stille laget tones ut samtidig. 500 ms, ingen sprett. */
+.fx-still,
+.fx-canvas {
+  transition: opacity var(--motion-slow) var(--motion-ease);
+}
+.fx-canvas {
+  opacity: 0;
+}
+[data-fx-on] > .fx-canvas {
+  opacity: 1;
+}
+[data-fx-on] > .fx-still {
+  opacity: 0;
+}
+
 /* ------------------------------------------------------------------ Bento, kort og lister */
 /* Ruter og kort løfter seg litt ved hover (200 ms, ingen sprett). */
 .bento-tile,
@@ -181,6 +198,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Effektene startes aldri med redusert bevegelse (FxMount); slås det på underveis, stopper de. */
+  .fx-canvas {
+    display: none;
+  }
+  [data-fx-on] > .fx-still {
+    opacity: 1;
+  }
   .bento-tile,
   .d-lift,
   .d-press,

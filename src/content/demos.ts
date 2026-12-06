@@ -4,7 +4,7 @@
 
 import type { Lang } from "@/lib/routes";
 import { demoPhotos } from "./demo-photos";
-import type { DemoGroup, DemoService, DemoTheme, DemoView, Display, Template } from "./demo-groups";
+import type { Backdrop, DemoGroup, DemoService, DemoTheme, DemoView, Display, Template } from "./demo-groups";
 import { demoDa } from "./demos.da";
 import { demoEn } from "./demos.en";
 import { demoFi } from "./demos.fi";
@@ -33,6 +33,8 @@ export type Demo = {
   display: Display;
   /** Fokuspunktet i toppbildet (CSS object-position). Standard er midten. */
   focus?: string;
+  /** Den levende bakgrunnen i toppen, hvis den skal være en annen enn malens (eller "none"). */
+  backdrop?: Backdrop | "none";
   theme: DemoTheme;
 };
 
@@ -768,6 +770,7 @@ export function demoView(demo: Demo, lang: Lang): DemoView {
     template: demo.template,
     display: demo.display,
     ...(demo.focus ? { focus: demo.focus } : {}),
+    ...(demo.backdrop ? { backdrop: demo.backdrop } : {}),
     theme: demo.theme,
     photos: demoPhotos[demo.slug] ?? {},
   };

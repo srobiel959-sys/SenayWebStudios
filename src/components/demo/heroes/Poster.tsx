@@ -6,7 +6,8 @@ import { Brand, DemoLink, HeroButtons, Icon, NavLinks, Photo, btn, fitSize, lett
 export function PosterTop({ ctx }: { ctx: DemoCtx }) {
   const { d } = ctx;
   return (
-    <section className="relative overflow-hidden bg-[var(--d-primary)] text-[var(--d-on)]">
+    <section className="relative isolate overflow-hidden bg-[var(--d-primary)] text-[var(--d-on)]">
+      {ctx.backdrop}
       <header className="flex items-center justify-between gap-4 px-5 py-4 @3xl:px-12 @3xl:py-6">
         <Brand ctx={ctx} caret={false} className="text-sm font-semibold uppercase tracking-[0.2em]" />
         <NavLinks ctx={ctx} />

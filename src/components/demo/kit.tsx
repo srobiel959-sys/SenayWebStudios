@@ -19,6 +19,9 @@ export type DemoCtx = {
   /** Skrivemarkør etter navnet (byggeren, mens kunden skriver). */
   caret: boolean;
   fictional: string;
+  /** Den levende bakgrunnen i toppen (fx/Backdrop). Bare DemoSite setter den, så koden til
+      bakgrunnene aldri havner i byggeren på forsiden, som tegner de samme toppene. */
+  backdrop?: ReactNode;
 };
 
 // ---------------------------------------------------------------------------- Farger og kontrast
