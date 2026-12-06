@@ -2,12 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DemoSite } from "@/components/demo/DemoSite";
 import { getContent } from "@/content";
-import { getDemo } from "@/content/demos";
+import { getDemoView } from "@/content/demos";
 import { href, type Lang } from "@/lib/routes";
 import { container } from "@/lib/ui";
 
 export function DemoPageView({ lang, slug }: { lang: Lang; slug: string }) {
-  const demo = getDemo(slug, lang);
+  const demo = getDemoView(slug, lang);
   if (!demo) notFound();
   const c = getContent(lang);
 
@@ -19,14 +19,14 @@ export function DemoPageView({ lang, slug }: { lang: Lang; slug: string }) {
             {c.demos.backToExamples}
           </Link>
           <p className="text-ink-muted">
-            <span className="font-medium text-navy">{demo.label[lang]}</span> · {c.demos.bannerText}
+            <span className="font-medium text-navy">{demo.label}</span> · {c.demos.bannerText}
           </p>
           <Link href={href(lang, "contact")} className="inline-flex min-h-11 items-center self-start font-medium underline underline-offset-4 sm:self-auto">
             {c.demos.bannerCta}
           </Link>
         </div>
       </div>
-      <DemoSite demo={demo} lang={lang} fictionalLabel={c.demos.fictional} preloadHero />
+      <DemoSite d={demo} lang={lang} fictional={c.demos.fictional} preload />
     </>
   );
 }

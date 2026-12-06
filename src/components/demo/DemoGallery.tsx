@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Content } from "@/content";
 import { brand } from "@/content/brand";
-import { demoGroups, demos, localizeDemo, type DemoGroup } from "@/content/demos";
+import type { DemoCopy } from "@/content/demo-copy";
+import { demoGroups, type DemoGroup, type DemoView } from "@/content/demo-groups";
 import { demoHref, type Lang } from "@/lib/routes";
 import { kicker, press, pressFlat } from "@/lib/ui";
 import { ArrowIcon } from "../Icons";
-import { DemoSite } from "./DemoSite";
+import { DemoPreview } from "./DemoPreview";
 import { PreviewBar } from "./PreviewBar";
 import { ScaledPreview } from "./ScaledPreview";
 
@@ -24,15 +25,27 @@ function addressSlug(label: string) {
     .replace(/^-|-$/g, "");
 }
 
-export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
+export function DemoGallery({
+  lang,
+  items,
+  copy,
+  labels,
+}: {
+  lang: Lang;
+  /** Alle eksemplene, ferdig oversatt på serveren (demoViews). Galleriet laster aldri demos.ts selv. */
+  items: DemoView[];
+  /** Den faste teksten i eksemplene på språket (demoCopy). */
+  copy: DemoCopy;
+  labels: Labels;
+}) {
   const [group, setGroup] = useState<DemoGroup | "all">("all");
-  const [slug, setSlug] = useState(demos[0].slug);
-  const visible = group === "all" ? demos : demos.filter((d) => d.group === group);
-  const current = localizeDemo(demos.find((d) => d.slug === slug) ?? demos[0], lang);
+  const [slug, setSlug] = useState(items[0].slug);
+  const visible = group === "all" ? items : items.filter((d) => d.group === group);
+  const current = items.find((d) => d.slug === slug) ?? items[0];
 
   const chooseGroup = (g: DemoGroup | "all") => {
     setGroup(g);
-    const first = g === "all" ? demos[0] : demos.find((d) => d.group === g);
+    const first = g === "all" ? items[0] : items.find((d) => d.group === g);
     if (first && g !== "all" && current.group !== g) setSlug(first.slug);
   };
 
@@ -46,7 +59,7 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
       {/* Kategorier */}
       <div role="group" aria-label={labels.choose} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
         <button type="button" aria-pressed={group === "all"} onClick={() => chooseGroup("all")} className={tab(group === "all")}>
-          {labels.all} · {demos.length}
+          {labels.all} · {items.length}
         </button>
         {demoGroups.map((g) => (
           <button key={g.key} type="button" aria-pressed={group === g.key} onClick={() => chooseGroup(g.key)} className={tab(group === g.key)}>
@@ -72,7 +85,7 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
                       active ? "bg-navy text-cream" : "text-ink-muted hover:bg-navy/5 hover:text-navy"
                     }`}
                   >
-                    {d.label[lang]}
+                    {d.label}
                   </button>
                 </li>
               );
@@ -86,18 +99,18 @@ export function DemoGallery({ lang, labels }: { lang: Lang; labels: Labels }) {
             <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
               <PreviewBar badge={labels.badge}>
                 <span className="min-w-0 flex-1 truncate rounded-full bg-sand px-3 py-1 text-center text-xs text-ink-muted">
-                  demo.{brand.domain}/{lang === "no" ? current.slug : addressSlug(current.label[lang])}
+                  demo.{brand.domain}/{lang === "no" ? current.slug : addressSlug(current.label)}
                 </span>
               </PreviewBar>
               <ScaledPreview id={current.slug}>
-                <DemoSite demo={current} lang={lang} fictionalLabel={labels.fictional} />
+                <DemoPreview d={current} copy={copy} lang={lang} fictional={labels.fictional} />
               </ScaledPreview>
             </div>
           </div>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-ink-muted" aria-live="polite">
-              {labels.showing} <span className="font-medium text-navy">{current.label[lang]}</span> · {current.name} ·{" "}
+              {labels.showing} <span className="font-medium text-navy">{current.label}</span> · {current.name} ·{" "}
               <span className="text-sm">{labels.fictional}</span>
             </p>
             <Link

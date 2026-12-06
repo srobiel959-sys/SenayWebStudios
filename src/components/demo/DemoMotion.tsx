@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { reveal, revealWithCss } from "@/lib/motion/engine";
 import "./demo-motion.css";
+import "./demo.css";
 
 // Bevegelse i eksempelsidene, på samme motor og med samme verdier som Frontdor-siden
 // (src/lib/motion). Merk elementer i DemoSite med:
@@ -10,7 +11,7 @@ import "./demo-motion.css";
 //   data-motion="stagger"  barna kommer inn etter hverandre
 //   data-motion="image"    bildet avsløres nedenfra (CSS i demo-motion.css)
 // Innhold som allerede er synlig ved lasting, skjules aldri, og ved «redusert bevegelse»
-// står alt stille. Løkkene (den pulserende «åpent»-prikken, lysstripen og illustrasjonene) står
+// står alt stille. Løkkene (den pulserende «åpent»-prikken og lysstripen) står
 // på pause når de er utenfor skjermen eller klippet bort i en forhåndsvisning.
 
 export function DemoMotion({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
@@ -25,7 +26,7 @@ export function DemoMotion({ children, className, style }: { children: ReactNode
       ...all('[data-motion="stagger"]').map((list) => reveal(list.children)),
       revealWithCss(all('[data-motion="image"]')),
     ];
-    const loops = all(".dm-pulse, .dm-sheen, .demo-scene");
+    const loops = all(".dm-pulse, .dm-sheen");
     const io =
       loops.length && "IntersectionObserver" in window
         ? new IntersectionObserver((entries) => {

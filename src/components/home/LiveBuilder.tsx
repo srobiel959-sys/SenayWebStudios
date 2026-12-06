@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/content";
-import { demoGroups, demos, industryPhrase, localizeDemo } from "@/content/demos";
+import type { DemoCopy } from "@/content/demo-copy";
+import { demoGroups, type DemoView } from "@/content/demo-groups";
 import type { Lang } from "@/lib/routes";
 import { saveSketch } from "@/lib/sketch";
 import { btnArrow } from "@/lib/ui";
-import { DemoSite } from "../demo/DemoSite";
+import { DemoPreview } from "../demo/DemoPreview";
 import { PreviewBar } from "../demo/PreviewBar";
 import { ScaledPreview } from "../demo/ScaledPreview";
 import { ArrowCircle } from "../Icons";
@@ -49,12 +50,18 @@ type Labels = Content["builder"];
 
 export function LiveBuilder({
   lang,
+  items,
+  copy,
   labels,
   fictionalLabel,
   exampleBadge,
   contactPath,
 }: {
   lang: Lang;
+  /** Alle eksemplene, ferdig oversatt på serveren (demoViews). Byggeren laster aldri demos.ts selv. */
+  items: DemoView[];
+  /** Den faste teksten i eksemplene på språket (demoCopy). */
+  copy: DemoCopy;
   labels: Labels;
   fictionalLabel: string;
   /** «Eksempel» i nettleserlinja. */
@@ -62,7 +69,7 @@ export function LiveBuilder({
   contactPath: string;
 }) {
   const [name, setName] = useState("");
-  const [slug, setSlug] = useState(demos[0].slug);
+  const [slug, setSlug] = useState(items[0].slug);
   const [run, setRun] = useState(0);
   const [stage, setStage] = useState(-1);
   const [typing, setTyping] = useState(false);
@@ -83,9 +90,9 @@ export function LiveBuilder({
     return () => section.removeAttribute("data-building");
   }, [building]);
 
-  const chosen = demos.find((d) => d.slug === slug) ?? demos[0];
+  const chosen = items.find((d) => d.slug === slug) ?? items[0];
   const shownName = name.trim() || labels.fallbackName;
-  const demo = { ...localizeDemo(chosen, lang), name: shownName };
+  const demo = { ...chosen, name: shownName };
   const done = stage >= labels.steps.length - 1;
 
   // Peak-end: på lave skjermer kan knappen havne under kanten når siden står ferdig. Den
@@ -104,13 +111,13 @@ export function LiveBuilder({
   }, [done, run]);
   // Rammen retter seg ut fra perspektivet så snart kunden tar byggeren i bruk.
   const active = typing || name !== "" || stage >= 0;
-  const contactHref = `${contactPath}?${new URLSearchParams({ bedrift: name.trim(), bransje: industryPhrase(chosen, lang) }).toString()}`;
+  const contactHref = `${contactPath}?${new URLSearchParams({ bedrift: name.trim(), bransje: chosen.phrase }).toString()}`;
 
   function build(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     timers.current.forEach(clearTimeout);
     // Huskes i nettleseren, så navnet kan vises igjen lenger ned og i kontaktskjemaet (src/lib/sketch.ts).
-    saveSketch({ name, industry: industryPhrase(chosen, lang), lang });
+    saveSketch({ name, industry: chosen.phrase, lang });
     setRun((r) => r + 1);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -154,11 +161,11 @@ export function LiveBuilder({
         >
           {demoGroups.map((g) => (
             <optgroup key={g.key} label={g[lang]}>
-              {demos
+              {items
                 .filter((d) => d.group === g.key)
                 .map((d) => (
                   <option key={d.slug} value={d.slug}>
-                    {d.label[lang]}
+                    {d.label}
                   </option>
                 ))}
             </optgroup>
@@ -193,7 +200,7 @@ export function LiveBuilder({
             {/* Pose til pose: hvert byggesteg gir forhåndsvisningen en egen positur (globals.css). */}
             <div className="build-stage" data-stage={building ? stage : undefined}>
               <ScaledPreview id={`${slug}-${run}`}>
-                <DemoSite demo={demo} lang={lang} fictionalLabel={fictionalLabel} caret={typing} />
+                <DemoPreview d={demo} copy={copy} lang={lang} fictional={fictionalLabel} caret={typing} />
               </ScaledPreview>
             </div>
           </div>

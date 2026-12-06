@@ -21,7 +21,9 @@ export function ScaledPreview({
     if (!el) return;
     const measure = () => {
       const w = el.clientWidth;
-      const base = w < 640 ? 390 : 1280;
+      // PC-utgaven så snart rammen er bred nok til at teksten er lesbar (halv størrelse ved 640 px).
+      // Galleriet er rundt 630 px bredt på PC, og skulle ikke vise mobilutgaven forstørret.
+      const base = w < 480 ? 390 : 1280;
       setSize({ base, scale: w / base });
     };
     measure();

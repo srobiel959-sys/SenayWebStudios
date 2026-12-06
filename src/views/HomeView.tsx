@@ -13,7 +13,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { Reveal, Stagger } from "@/components/motion";
 import { PersonalText } from "@/components/personal/PersonalText";
 import { RandomDemoLink } from "@/components/personal/RandomDemoLink";
-import { demos } from "@/content/demos";
+import { demoCopy } from "@/content/demo-copy";
+import { demos, demoViews } from "@/content/demos";
 import { SectionHeading } from "@/components/SectionHeading";
 import { WhyReasons } from "@/components/WhyReasons";
 import { getContent } from "@/content";
@@ -63,7 +64,15 @@ export function HomeView({ lang }: { lang: Lang }) {
             <p className="hero-in hero-in-3 mt-5 max-w-xl text-balance text-base leading-relaxed text-ink-muted sm:mt-8 sm:text-xl">{hero.lead}</p>
           </div>
           <div className="hero-in hero-in-4 mt-7 w-full sm:mt-10">
-            <LiveBuilder lang={lang} labels={c.builder} fictionalLabel={c.demos.fictional} exampleBadge={c.demos.badge} contactPath={href(lang, "contact")} />
+            <LiveBuilder
+              lang={lang}
+              items={demoViews(lang)}
+              copy={demoCopy(lang)}
+              labels={c.builder}
+              fictionalLabel={c.demos.fictional}
+              exampleBadge={c.demos.badge}
+              contactPath={href(lang, "contact")}
+            />
             {/* Risikoen tas bort med en gang: det viktigste står i de to første skjermene, der det meste av oppmerksomheten er. */}
             <p className="mt-4 text-sm text-ink-muted">{hero.reassurance}</p>
           </div>

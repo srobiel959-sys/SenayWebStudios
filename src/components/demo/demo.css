@@ -1,0 +1,197 @@
+/* Utseendet til de fem malene i eksempelsidene (src/components/demo). Bare klasser som Tailwind
+   ikke gir: skriftene, tekststørrelser som følger eksempelets bredde (cqi) og malenes egne flater.
+   Bevegelsen står i demo-motion.css. Alt bruker samme kurve og varigheter som resten av siden. */
+
+/* ------------------------------------------------------------------ Skriftene */
+/* Hvert eksempel velger visningsskrift med en .dd-*-klasse på roten (displayClass i fonts.ts). */
+.dd-bodoni {
+  --d-display: var(--font-bodoni), "Bodoni Moda", Didot, Georgia, serif;
+  --d-weight: 500;
+  --d-track: -0.01em;
+  /* Fast optisk størrelse og litt mer vekt, så hårstrekene ikke blir for tynne i store størrelser. */
+  --d-settings: "opsz" 11;
+}
+.dd-instrument {
+  --d-display: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --d-weight: 400;
+  --d-track: -0.015em;
+}
+.dd-fraunces {
+  --d-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --d-weight: 460;
+  --d-track: -0.02em;
+  --d-settings: "SOFT" 60, "opsz" 72;
+}
+.dd-grotesk {
+  --d-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --d-weight: 600;
+  --d-track: -0.035em;
+}
+.dd-bricolage {
+  --d-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --d-weight: 740;
+  --d-track: -0.015em;
+  /* Optisk størrelse følger skriftstørrelsen, så små overskrifter får luft mellom bokstavene. */
+  --d-settings: "wdth" 84;
+}
+.dd-manrope {
+  --d-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --d-weight: 600;
+  --d-track: -0.03em;
+}
+
+.d-display {
+  font-family: var(--d-display);
+  font-weight: var(--d-weight);
+  letter-spacing: var(--d-track);
+  font-variation-settings: var(--d-settings, normal);
+}
+.d-display em {
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------------ Tekststørrelser */
+/* I cqi (prosent av eksempelets bredde), så forhåndsvisningene ser ut som hele siden, bare mindre. */
+.d-t-hero { font-size: clamp(2.5rem, 6cqi, 5.4rem); line-height: 1.03; }
+.d-t-hero-long { font-size: clamp(2.25rem, 5cqi, 4.6rem); line-height: 1.05; }
+.d-t-mega { font-size: clamp(2.75rem, 7.4cqi, 7rem); line-height: 0.98; }
+.d-t-bento { font-size: clamp(2.4rem, 5.2cqi, 5rem); line-height: 1.03; }
+.d-t-bento-long { font-size: clamp(2.2rem, 4.4cqi, 4.2rem); line-height: 1.05; }
+.d-t-mag { font-size: clamp(2.4rem, 4.6cqi, 4.6rem); line-height: 1.04; }
+.d-t-h2 { font-size: clamp(2.1rem, 4.4cqi, 4.2rem); line-height: 1.04; }
+.d-t-quote { font-size: clamp(1.55rem, 3cqi, 2.9rem); line-height: 1.22; }
+.d-t-foot { font-size: clamp(3rem, 11cqi, 10rem); line-height: 0.9; }
+
+/* ------------------------------------------------------------------ Editorial */
+/* Tynne kolonnelinjer i bakgrunnen, som en trykt side. Bare på brede flater: på mobil ville de gått gjennom teksten. */
+@container (min-width: 48rem) {
+.ed-lines {
+  background-image:
+    linear-gradient(to right, transparent calc(25% - 0.5px), color-mix(in srgb, var(--d-fg) 7%, transparent) calc(25% - 0.5px), color-mix(in srgb, var(--d-fg) 7%, transparent) calc(25% + 0.5px), transparent calc(25% + 0.5px)),
+    linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in srgb, var(--d-fg) 7%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--d-fg) 7%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to right, transparent calc(75% - 0.5px), color-mix(in srgb, var(--d-fg) 7%, transparent) calc(75% - 0.5px), color-mix(in srgb, var(--d-fg) 7%, transparent) calc(75% + 0.5px), transparent calc(75% + 0.5px));
+}
+}
+.ed-photo {
+  border-radius: 1.75rem;
+}
+@container (min-width: 48rem) {
+  .ed-photo {
+    border-radius: 2.5rem 2.5rem 2.5rem 2.5rem;
+    border-top-left-radius: 12rem;
+  }
+}
+
+/* ------------------------------------------------------------------ Cinematic */
+/* Bildet fyller første skjerm, men aldri mer enn 56rem (og aldri under 36rem på mobil). */
+.cin {
+  min-height: max(36rem, min(60cqi, 56rem));
+}
+/* Skyggen tar den mørkeste fargen i paletten, nedenfra og fra venstre, så teksten alltid er lesbar. */
+.cin-shade {
+  background:
+    linear-gradient(to top, var(--d-shade-90) 0%, var(--d-shade-60) 38%, var(--d-shade-0) 72%),
+    linear-gradient(to bottom, var(--d-shade-60) 0%, var(--d-shade-0) 22%);
+}
+@container (min-width: 48rem) {
+  .cin-shade {
+    background:
+      linear-gradient(90deg, var(--d-shade-90) 0%, var(--d-shade-60) 42%, var(--d-shade-0) 75%),
+      linear-gradient(to top, var(--d-shade-60) 0%, var(--d-shade-0) 45%),
+      linear-gradient(to bottom, var(--d-shade-60) 0%, var(--d-shade-0) 18%);
+  }
+}
+
+/* ------------------------------------------------------------------ Poster */
+.poster-name {
+  line-height: 0.86;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.poster-badge svg {
+  transition: rotate 300ms var(--motion-ease);
+}
+.poster-badge:hover svg {
+  rotate: 25deg;
+}
+
+/* ------------------------------------------------------------------ Bento, kort og lister */
+/* Ruter og kort løfter seg litt ved hover (200 ms, ingen sprett). */
+.bento-tile,
+.d-lift {
+  transition:
+    translate var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+}
+.bento-tile:hover,
+.d-lift:hover {
+  translate: 0 -3px;
+  box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.35);
+}
+
+/* Blueprint-rutenett bak prosessen (håndverk og tjenester). */
+.d-blueprint {
+  background-color: var(--d-soft);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--d-fg) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--d-fg) 7%, transparent) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
+/* Prikkede linjer i menyen («Dagens fisk ........ 289 kr»). */
+.d-leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--d-fg) 35%, transparent);
+  translate: 0 -0.3em;
+}
+
+/* ------------------------------------------------------------------ Knapper og lenker */
+/* Samme følelse som Frontdor-knappene (press i src/lib/ui.ts): løft ved hover, 97 % ved trykk, 200 ms. */
+.d-press {
+  transition:
+    translate var(--motion-fast) var(--motion-ease),
+    scale var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+.d-press:hover {
+  translate: 0 -2px;
+  box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.45);
+}
+.d-press:active {
+  scale: 0.97;
+  transition-duration: 100ms;
+}
+.d-underline {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color var(--motion-fast) var(--motion-ease);
+}
+.d-underline:hover {
+  text-decoration-color: currentColor;
+}
+.demo-motion a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-tile,
+  .d-lift,
+  .d-press,
+  .poster-badge svg {
+    transition: none;
+  }
+  .bento-tile:hover,
+  .d-lift:hover,
+  .d-press:hover,
+  .d-press:active,
+  .poster-badge:hover svg {
+    translate: none;
+    scale: none;
+    rotate: none;
+  }
+}

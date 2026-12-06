@@ -3,7 +3,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { DemoGallery } from "@/components/demo/DemoGallery";
 import { PageHero } from "@/components/PageHero";
 import { getContent } from "@/content";
-import { demoGroups, demos, localizeDemo } from "@/content/demos";
+import { demoCopy } from "@/content/demo-copy";
+import { demoGroups, demos, demoViews, localizeDemo } from "@/content/demos";
 import { industryHref, type Lang } from "@/lib/routes";
 import { card, container, kicker } from "@/lib/ui";
 
@@ -15,7 +16,7 @@ export function DemosView({ lang }: { lang: Lang }) {
 
       <section aria-label={c.demos.choose} className="py-14 sm:py-28">
         <div className={container}>
-          <DemoGallery lang={lang} labels={c.demos} />
+          <DemoGallery lang={lang} items={demoViews(lang)} copy={demoCopy(lang)} labels={c.demos} />
         </div>
       </section>
 

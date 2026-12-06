@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
-import { DemoSite } from "@/components/demo/DemoSite";
+import { DemoPreview } from "@/components/demo/DemoPreview";
 import { PreviewBar } from "@/components/demo/PreviewBar";
 import { ScaledPreview } from "@/components/demo/ScaledPreview";
 import { Faq } from "@/components/Faq";
@@ -11,7 +11,8 @@ import { PricingCards } from "@/components/PricingCards";
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getContent } from "@/content";
-import { demos, getDemo, industryPhrase, type Demo } from "@/content/demos";
+import { demoCopy } from "@/content/demo-copy";
+import { demos, getDemo, getDemoView, industryPhrase, type Demo } from "@/content/demos";
 import { demoHref, href, industryHref, type Lang } from "@/lib/routes";
 import { card, btnArrow, btnSecondary, container, kicker, press } from "@/lib/ui";
 
@@ -25,7 +26,8 @@ export function fillIndustry(text: string, demo: Demo, lang: Lang) {
 
 export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
   const demo = getDemo(slug, lang);
-  if (!demo) notFound();
+  const view = getDemoView(slug, lang);
+  if (!demo || !view) notFound();
   const c = getContent(lang);
   const t = c.industry;
   const fill = (text: string) => fillIndustry(text, demo, lang);
@@ -76,7 +78,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
             <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
               <PreviewBar badge={c.demos.badge} />
               <ScaledPreview id={demo.slug}>
-                <DemoSite demo={demo} lang={lang} fictionalLabel={c.demos.fictional} />
+                <DemoPreview d={view} copy={demoCopy(lang)} lang={lang} fictional={c.demos.fictional} />
               </ScaledPreview>
             </div>
           </div>

@@ -112,8 +112,7 @@
 
 /* Løkkene står på pause utenfor skjermen (DemoMotion.tsx setter data-paused). */
 .dm-pulse[data-paused],
-.dm-sheen[data-paused]::before,
-.demo-scene[data-paused] [class*="scene-"] {
+.dm-sheen[data-paused]::before {
   animation-play-state: paused;
 }
 

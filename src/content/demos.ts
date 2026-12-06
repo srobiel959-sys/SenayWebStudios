@@ -3,31 +3,16 @@
 // og localizeDemo() slår dem sammen når siden vises på det språket.
 
 import type { Lang } from "@/lib/routes";
+import { demoPhotos } from "./demo-photos";
+import type { DemoGroup, DemoService, DemoTheme, DemoView, Display, Template } from "./demo-groups";
 import { demoDa } from "./demos.da";
 import { demoEn } from "./demos.en";
 import { demoFi } from "./demos.fi";
 import { demoSv } from "./demos.sv";
 
-export type DemoGroup = "beauty" | "health" | "food" | "trades" | "services" | "retail";
-
-export const demoGroups: ({ key: DemoGroup } & Record<Lang, string>)[] = [
-  { key: "beauty", no: "Skjønnhet", en: "Beauty", sv: "Skönhet", da: "Skønhed", fi: "Kauneus" },
-  { key: "health", no: "Helse og trening", en: "Health and fitness", sv: "Hälsa och träning", da: "Sundhed og træning", fi: "Terveys ja liikunta" },
-  { key: "food", no: "Mat og drikke", en: "Food and drink", sv: "Mat och dryck", da: "Mad og drikke", fi: "Ruoka ja juoma" },
-  { key: "trades", no: "Håndverk", en: "Trades", sv: "Hantverk", da: "Håndværk", fi: "Rakentaminen ja korjaus" },
-  { key: "services", no: "Tjenester", en: "Services", sv: "Tjänster", da: "Service og rådgivning", fi: "Palvelut" },
-  { key: "retail", no: "Butikk", en: "Retail", sv: "Butik", da: "Butik", fi: "Kaupat" },
-];
-
-export type DemoTheme = {
-  bg: string; // sidebakgrunn
-  fg: string; // tekst
-  muted: string; // dempet tekst
-  primary: string; // knapper og flater
-  onPrimary: string; // tekst på primary
-  soft: string; // kort og seksjoner
-  accent: string; // detaljer
-};
+// Typene og gruppene ligger i demo-groups.ts, så klienten kan bruke dem uten å laste denne filen.
+export { demoGroups } from "./demo-groups";
+export type { DemoGroup, DemoTheme, DemoView } from "./demo-groups";
 
 export type Demo = {
   slug: string;
@@ -39,11 +24,15 @@ export type Demo = {
   title: string;
   text: string;
   cta: string;
-  services: { name: string; price: string }[];
+  services: DemoService[];
   about: string;
   hours: string[];
-  layout: "split" | "center" | "bold";
-  font: "serif" | "sans";
+  /** Malen (se docs/design-retning.md og src/components/demo/heroes/). */
+  template: Template;
+  /** Visningsskriften til overskriftene (src/components/demo/fonts.ts). */
+  display: Display;
+  /** Fokuspunktet i toppbildet (CSS object-position). Standard er midten. */
+  focus?: string;
   theme: DemoTheme;
 };
 
@@ -74,6 +63,10 @@ const t = {
   garage: { bg: "#15181C", fg: "#F2F2F2", muted: "#A9AEB5", primary: "#C64C28", onPrimary: "#FFFFFF", soft: "#20252B", accent: "#E4572E" },
   road: { bg: "#F6F7F9", fg: "#121821", muted: "#525D6B", primary: "#2B59C3", onPrimary: "#FFFFFF", soft: "#E4E9F3", accent: "#F4B400" },
   flower: { bg: "#FDF7F8", fg: "#2A1A20", muted: "#6D5660", primary: "#A63D5E", onPrimary: "#FFFFFF", soft: "#F6E3E8", accent: "#6F9A5B" },
+  // Kald og rolig, til massasje (yoga har sand, så de to magasinsidene ikke blir like).
+  mist: { bg: "#F3F5F6", fg: "#1C2428", muted: "#56626A", primary: "#3F5F6B", onPrimary: "#FFFFFF", soft: "#E3E9EC", accent: "#9DB8C2" },
+  // Oliven og messing, til catering (murer har tegl, så de to bento-sidene ikke blir like).
+  olive: { bg: "#F6F5EE", fg: "#1E2116", muted: "#595F4E", primary: "#4A5A2A", onPrimary: "#FFFFFF", soft: "#E9E9DA", accent: "#C8A04A" },
   boutique: { bg: "#F6F3EF", fg: "#1E1B18", muted: "#625B53", primary: "#1E1B18", onPrimary: "#F6F3EF", soft: "#EBE5DD", accent: "#A8876A" },
 } satisfies Record<string, DemoTheme>;
 
@@ -93,15 +86,15 @@ export const demos: Demo[] = [
     text: "Dameklipp, herreklipp, farge og styling. Du bestiller time på nett på under ett minutt.",
     cta: "Book time",
     services: [
-      { name: "Dameklipp", price: "fra 690 kr" },
-      { name: "Herreklipp", price: "fra 490 kr" },
-      { name: "Farge og striper", price: "fra 1 290 kr" },
-      { name: "Oppsett og styling", price: "fra 850 kr" },
+      { name: "Dameklipp", price: "fra 690 kr", desc: "Vask, klipp og føning, tilpasset håret ditt." },
+      { name: "Herreklipp", price: "fra 490 kr", desc: "Klipp med saks eller maskin, med vask." },
+      { name: "Farge og striper", price: "fra 1 290 kr", desc: "Helfarge, striper eller balayage, med pleie." },
+      { name: "Oppsett og styling", price: "fra 850 kr", desc: "Til bryllup, ball og andre store dager." },
     ],
     about: "Vi er tre frisører som har klippet i sentrum i mange år. Si hva du ønsker deg, så sier vi hva som passer håret ditt.",
     hours: ["Tir–fre 09–18", "Lør 09–15", "Søn–man stengt"],
-    layout: "split",
-    font: "serif",
+    template: "editorial",
+    display: "bodoni",
     theme: t.blush,
   },
   {
@@ -114,15 +107,15 @@ export const demos: Demo[] = [
     text: "Klassiske og moderne herreklipp, skjeggtrim og barbering med varm kniv.",
     cta: "Book stol",
     services: [
-      { name: "Herreklipp", price: "450 kr" },
-      { name: "Skjeggtrim", price: "300 kr" },
-      { name: "Klipp og skjegg", price: "650 kr" },
-      { name: "Barbering med varm kniv", price: "400 kr" },
+      { name: "Herreklipp", price: "450 kr", desc: "Klipp, vask og styling med voks eller pomade." },
+      { name: "Skjeggtrim", price: "300 kr", desc: "Form, kontur og varmt håndkle." },
+      { name: "Klipp og skjegg", price: "650 kr", desc: "Begge deler i samme time." },
+      { name: "Barbering med varm kniv", price: "400 kr", desc: "Varme håndklær, skum og rakekniv." },
     ],
     about: "Drop-in når vi har ledig, ellers booker du stol på nett. Kaffen står klar.",
     hours: ["Man–fre 10–19", "Lør 10–16", "Søn stengt"],
-    layout: "bold",
-    font: "sans",
+    template: "cinematic",
+    display: "bodoni",
     theme: t.charcoal,
   },
   {
@@ -135,15 +128,15 @@ export const demos: Demo[] = [
     text: "Gelélakk, forlengelse, nail art og vippeløft. Alt utstyr steriliseres mellom hver kunde.",
     cta: "Book behandling",
     services: [
-      { name: "Gelélakk hender", price: "590 kr" },
-      { name: "Forlengelse", price: "fra 890 kr" },
-      { name: "Nail art", price: "fra 100 kr" },
-      { name: "Vippeløft", price: "650 kr" },
+      { name: "Gelélakk hender", price: "590 kr", desc: "Neglebånd, form og gelélakk som sitter." },
+      { name: "Forlengelse", price: "fra 890 kr", desc: "Gelé eller akryl, i lengden og formen du vil." },
+      { name: "Nail art", price: "fra 100 kr", desc: "Mønstre, glitter og detaljer per negl." },
+      { name: "Vippeløft", price: "650 kr", desc: "Løft og farge på dine egne vipper." },
     ],
     about: "Vi er en liten salong med mange faste kunder. Du får samme negltekniker hver gang hvis du vil.",
     hours: hoursShop,
-    layout: "center",
-    font: "serif",
+    template: "magazine",
+    display: "instrument",
     theme: t.lilac,
   },
   {
@@ -156,15 +149,15 @@ export const demos: Demo[] = [
     text: "Først en hudanalyse, så velger vi behandling: dyprens, kjemisk peeling eller microneedling.",
     cta: "Book hudanalyse",
     services: [
-      { name: "Hudanalyse", price: "450 kr" },
-      { name: "Dyprens ansikt", price: "990 kr" },
-      { name: "Kjemisk peeling", price: "fra 1 190 kr" },
-      { name: "Microneedling", price: "fra 1 890 kr" },
+      { name: "Hudanalyse", price: "450 kr", desc: "Vi ser på huden og lager en plan med deg." },
+      { name: "Dyprens ansikt", price: "990 kr", desc: "Rens, damp, uttrekk og maske." },
+      { name: "Kjemisk peeling", price: "fra 1 190 kr", desc: "Jevnere hud, tilpasset hudtypen din." },
+      { name: "Microneedling", price: "fra 1 890 kr", desc: "Stimulerer huden. Gir best resultat som kur." },
     ],
     about: "Vi er utdannede hudterapeuter. Vi ser på huden din før vi anbefaler noe, og sier fra hvis du ikke trenger behandling.",
     hours: hoursWeek,
-    layout: "split",
-    font: "serif",
+    template: "editorial",
+    display: "instrument",
     theme: t.sage,
   },
   {
@@ -177,16 +170,16 @@ export const demos: Demo[] = [
     text: "Klassisk massasje, idrettsmassasje og hot stone i rolige behandlingsrom.",
     cta: "Book massasje",
     services: [
-      { name: "Klassisk massasje 60 min", price: "890 kr" },
-      { name: "Idrettsmassasje 60 min", price: "950 kr" },
-      { name: "Hot stone 75 min", price: "1 150 kr" },
-      { name: "Gavekort", price: "valgfritt beløp" },
+      { name: "Klassisk massasje 60 min", price: "890 kr", desc: "Løsner stiv nakke, skuldre og rygg." },
+      { name: "Idrettsmassasje 60 min", price: "950 kr", desc: "Dypere trykk før eller etter trening." },
+      { name: "Hot stone 75 min", price: "1 150 kr", desc: "Varme steiner og rolige strøk." },
+      { name: "Gavekort", price: "valgfritt beløp", desc: "Sendes på e-post eller i fin konvolutt." },
     ],
     about: "Autoriserte massører. Si fra hvor det er stivt eller vondt, så tilpasser vi trykket.",
     hours: ["Man–fre 10–20", "Lør 10–16", "Søn stengt"],
-    layout: "center",
-    font: "serif",
-    theme: t.sand,
+    template: "magazine",
+    display: "fraunces",
+    theme: t.mist,
   },
 
   // ------------------------------------------------------------ Helse og trening
@@ -200,15 +193,15 @@ export const demos: Demo[] = [
     text: "Undersøkelse, rens, fyllinger og bleking. Vi tar imot nye pasienter.",
     cta: "Bestill time",
     services: [
-      { name: "Undersøkelse og røntgen", price: "fra 890 kr" },
-      { name: "Tannrens", price: "fra 690 kr" },
-      { name: "Fylling", price: "fra 1 150 kr" },
-      { name: "Tannbleking", price: "fra 3 500 kr" },
+      { name: "Undersøkelse og røntgen", price: "fra 890 kr", desc: "Full sjekk av tenner og tannkjøtt." },
+      { name: "Tannrens", price: "fra 690 kr", desc: "Fjerner tannstein og misfarging." },
+      { name: "Fylling", price: "fra 1 150 kr", desc: "Tannfarget fylling, med bedøvelse om du vil." },
+      { name: "Tannbleking", price: "fra 3 500 kr", desc: "Hvitere tenner, med skinner til hjemmebruk." },
     ],
     about: "Vi forklarer hva vi gjør før vi gjør det, og stopper når du ber om det. Ingen har det travelt med deg i stolen.",
     hours: ["Man–fre 08–16", "Tor 08–19"],
-    layout: "split",
-    font: "sans",
+    template: "bento",
+    display: "grotesk",
     theme: t.clinic,
   },
   {
@@ -221,15 +214,15 @@ export const demos: Demo[] = [
     text: "Undersøkelse, behandling og treningsopplegg ved smerter og skader.",
     cta: "Bestill time",
     services: [
-      { name: "Førstegangskonsultasjon", price: "750 kr" },
-      { name: "Oppfølgingstime", price: "590 kr" },
-      { name: "Idrettsskade", price: "fra 590 kr" },
-      { name: "Treningsveiledning", price: "650 kr" },
+      { name: "Førstegangskonsultasjon", price: "750 kr", desc: "Undersøkelse, vurdering og en plan videre." },
+      { name: "Oppfølgingstime", price: "590 kr", desc: "Behandling og øvelser, justert etter fremgangen." },
+      { name: "Idrettsskade", price: "fra 590 kr", desc: "Fra skade til trening igjen, steg for steg." },
+      { name: "Treningsveiledning", price: "650 kr", desc: "Et program du faktisk klarer å følge." },
     ],
     about: "Fysioterapeuter med erfaring fra idrett, rygg og nakke. Vi leter etter årsaken til plagene før vi behandler.",
     hours: ["Man–fre 07–19"],
-    layout: "center",
-    font: "sans",
+    template: "editorial",
+    display: "manrope",
     theme: t.teal,
   },
   {
@@ -242,15 +235,15 @@ export const demos: Demo[] = [
     text: "Vaksiner, helsesjekk, tannbehandling og akutt hjelp for hund, katt og smådyr.",
     cta: "Bestill time",
     services: [
-      { name: "Helsesjekk og vaksine", price: "fra 790 kr" },
-      { name: "Konsultasjon", price: "fra 650 kr" },
-      { name: "Tannrens", price: "fra 2 400 kr" },
-      { name: "Kastrering", price: "fra 2 900 kr" },
+      { name: "Helsesjekk og vaksine", price: "fra 790 kr", desc: "Grundig sjekk og vaksiner etter alder." },
+      { name: "Konsultasjon", price: "fra 650 kr", desc: "Når dyret er sykt eller ikke helt seg selv." },
+      { name: "Tannrens", price: "fra 2 400 kr", desc: "I narkose, med sjekk av hele munnen." },
+      { name: "Kastrering", price: "fra 2 900 kr", desc: "Trygg operasjon og oppfølging etterpå." },
     ],
     about: "Dyret får bli kjent med rommet før undersøkelsen. Du får en forklaring du forstår, og et prisoverslag før vi behandler.",
     hours: ["Man–fre 08–18", "Lør 10–14"],
-    layout: "split",
-    font: "sans",
+    template: "bento",
+    display: "manrope",
     theme: t.sage,
   },
   {
@@ -263,15 +256,15 @@ export const demos: Demo[] = [
     text: "Trening i små grupper, med personlig trener og et program laget for deg.",
     cta: "Prøv gratis time",
     services: [
-      { name: "Medlemskap", price: "549 kr/mnd" },
-      { name: "PT-time", price: "750 kr" },
-      { name: "Småtrening (4 pers.)", price: "290 kr" },
-      { name: "Oppstartspakke", price: "1 490 kr" },
+      { name: "Medlemskap", price: "549 kr/mnd", desc: "Fri tilgang og en trener som setter deg i gang." },
+      { name: "PT-time", price: "750 kr", desc: "Én til én, med program og oppfølging." },
+      { name: "Småtrening (4 pers.)", price: "290 kr", desc: "PT i liten gruppe, til lavere pris." },
+      { name: "Oppstartspakke", price: "1 490 kr", desc: "Tre PT-timer og et program laget for deg." },
     ],
     about: "Vi tar inn et begrenset antall medlemmer, så du slipper kø ved stativet.",
     hours: ["Alle dager 05–23"],
-    layout: "bold",
-    font: "sans",
+    template: "poster",
+    display: "bricolage",
     theme: t.energy,
   },
   {
@@ -284,15 +277,15 @@ export const demos: Demo[] = [
     text: "Vinyasa, yin og meditasjon, for nybegynnere og viderekomne.",
     cta: "Se timeplan",
     services: [
-      { name: "Drop-in", price: "220 kr" },
-      { name: "Klippekort 10", price: "1 900 kr" },
-      { name: "Månedskort", price: "790 kr" },
-      { name: "Nybegynnerkurs", price: "1 200 kr" },
+      { name: "Drop-in", price: "220 kr", desc: "Én time, uten binding." },
+      { name: "Klippekort 10", price: "1 900 kr", desc: "Ti timer, brukes når det passer deg." },
+      { name: "Månedskort", price: "790 kr", desc: "Alle timer i en måned." },
+      { name: "Nybegynnerkurs", price: "1 200 kr", desc: "Grunnstillinger og pust, i rolig tempo." },
     ],
     about: "Du trenger ikke kunne noe fra før. Matte og utstyr låner du hos oss.",
     hours: ["Man–fre 07–21", "Lør–søn 09–13"],
-    layout: "center",
-    font: "serif",
+    template: "magazine",
+    display: "instrument",
     theme: t.sand,
   },
 
@@ -307,15 +300,15 @@ export const demos: Demo[] = [
     text: "Nybrent kaffe, hjemmebakst og lunsj laget fra bunnen hver dag.",
     cta: "Se menyen",
     services: [
-      { name: "Cappuccino", price: "52 kr" },
-      { name: "Kanelbolle", price: "45 kr" },
-      { name: "Dagens suppe", price: "129 kr" },
-      { name: "Surdeigsmacka", price: "119 kr" },
+      { name: "Cappuccino", price: "52 kr", desc: "Bønner fra et lokalt brenneri." },
+      { name: "Kanelbolle", price: "45 kr", desc: "Bakt her hver morgen." },
+      { name: "Dagens suppe", price: "129 kr", desc: "Med surdeigsbrød og smør." },
+      { name: "Surdeigsmacka", price: "119 kr", desc: "Skiftende fyll, alltid et vegetaralternativ." },
     ],
     about: "Vi brenner kaffen i bakrommet og baker alt selv. Sett deg ned, så tar vi bestillingen ved bordet.",
     hours: ["Man–fre 07–17", "Lør–søn 09–17"],
-    layout: "split",
-    font: "serif",
+    template: "magazine",
+    display: "fraunces",
     theme: t.espresso,
   },
   {
@@ -328,15 +321,15 @@ export const demos: Demo[] = [
     text: "Menyen følger sesongen. Treretters, dagens fisk og vin som passer til.",
     cta: "Bestill bord",
     services: [
-      { name: "Treretters meny", price: "695 kr" },
-      { name: "Dagens fisk", price: "345 kr" },
-      { name: "Vinpakke", price: "450 kr" },
-      { name: "Selskap og catering", price: "på forespørsel" },
+      { name: "Treretters meny", price: "695 kr", desc: "Sesongens beste, satt sammen av kjøkkensjefen." },
+      { name: "Dagens fisk", price: "345 kr", desc: "Det som kom inn på brygga i dag." },
+      { name: "Vinpakke", price: "450 kr", desc: "Et glass til hver rett." },
+      { name: "Selskap og catering", price: "på forespørsel", desc: "Hele lokalet, eller maten levert til dere." },
     ],
     about: "Kjøkkenet er lite, og vi lager det meste fra bunnen hver dag. Bestill bord, særlig i helgene.",
     hours: ["Tir–lør 16–23", "Søn 14–21", "Man stengt"],
-    layout: "bold",
-    font: "serif",
+    template: "cinematic",
+    display: "fraunces",
     theme: t.bistro,
   },
   {
@@ -349,15 +342,15 @@ export const demos: Demo[] = [
     text: "Vi står opp klokka fire. Surdeigsbrød, wienerbrød og kaker, bakt for hånd.",
     cta: "Bestill kake",
     services: [
-      { name: "Surdeigsbrød", price: "69 kr" },
-      { name: "Skolebolle", price: "39 kr" },
-      { name: "Bløtkake (12 pers.)", price: "fra 590 kr" },
-      { name: "Frokostkurv", price: "fra 399 kr" },
+      { name: "Surdeigsbrød", price: "69 kr", desc: "Langtidshevet og steinovnsbakt." },
+      { name: "Skolebolle", price: "39 kr", desc: "Vaniljekrem og kokos, som den skal være." },
+      { name: "Bløtkake (12 pers.)", price: "fra 590 kr", desc: "Bestill to dager før, med pynten du vil ha." },
+      { name: "Frokostkurv", price: "fra 399 kr", desc: "Brød, bakst og pålegg, levert på døra." },
     ],
     about: "Vi baker alt i butikken og lar deigen heve lenge.",
     hours: ["Man–fre 07–17", "Lør 08–15", "Søn stengt"],
-    layout: "center",
-    font: "serif",
+    template: "editorial",
+    display: "fraunces",
     theme: t.sand,
   },
   {
@@ -370,15 +363,15 @@ export const demos: Demo[] = [
     text: "Deigen hever i 48 timer. Pizzaen står 90 sekunder i ovnen.",
     cta: "Bestill takeaway",
     services: [
-      { name: "Margherita", price: "179 kr" },
-      { name: "Diavola", price: "199 kr" },
-      { name: "Tartufo", price: "229 kr" },
-      { name: "Tiramisu", price: "89 kr" },
+      { name: "Margherita", price: "179 kr", desc: "Tomat, fior di latte og basilikum." },
+      { name: "Diavola", price: "199 kr", desc: "Sterk salami, chili og honning." },
+      { name: "Tartufo", price: "229 kr", desc: "Trøffelkrem, sopp og parmesan." },
+      { name: "Tiramisu", price: "89 kr", desc: "Laget i huset, med espresso." },
     ],
     about: "Et familiedrevet pizzeria. Vi tar ingen snarveier med deigen.",
     hours: ["Alle dager 14–22"],
-    layout: "split",
-    font: "sans",
+    template: "poster",
+    display: "bricolage",
     theme: t.tomato,
   },
   {
@@ -391,16 +384,16 @@ export const demos: Demo[] = [
     text: "Lunsj til møter, tapas til fest og buffet til store selskap. Levert og ferdig anrettet.",
     cta: "Be om tilbud",
     services: [
-      { name: "Møtelunsj", price: "fra 189 kr/pers." },
-      { name: "Tapasbord", price: "fra 329 kr/pers." },
-      { name: "Festbuffet", price: "fra 449 kr/pers." },
-      { name: "Servering", price: "på forespørsel" },
+      { name: "Møtelunsj", price: "fra 189 kr/pers.", desc: "Salater, baguetter og frukt, levert til kontoret." },
+      { name: "Tapasbord", price: "fra 329 kr/pers.", desc: "Små retter til mingling og fest." },
+      { name: "Festbuffet", price: "fra 449 kr/pers.", desc: "Varme og kalde retter, med dessert." },
+      { name: "Servering", price: "på forespørsel", desc: "Folk som serverer og rydder etterpå." },
     ],
     about: "Vi lager maten, leverer den og rydder etterpå.",
     hours: hoursWeek,
-    layout: "center",
-    font: "sans",
-    theme: t.brick,
+    template: "bento",
+    display: "fraunces",
+    theme: t.olive,
   },
 
   // ----------------------------------------------------------------- Håndverk
@@ -414,15 +407,15 @@ export const demos: Demo[] = [
     text: "Installasjon, feilsøking, elbillader og smarthus, for privat og bedrift.",
     cta: "Få gratis befaring",
     services: [
-      { name: "Elbillader montert", price: "fra 12 900 kr" },
-      { name: "Nytt sikringsskap", price: "fra 18 500 kr" },
-      { name: "Feilsøking", price: "fra 990 kr" },
-      { name: "Smarthus", price: "på forespørsel" },
+      { name: "Elbillader montert", price: "fra 12 900 kr", desc: "Lader, kurs og montering til fast pris." },
+      { name: "Nytt sikringsskap", price: "fra 18 500 kr", desc: "Moderne vern og jordfeilbrytere." },
+      { name: "Feilsøking", price: "fra 990 kr", desc: "Vi finner feilen og sier hva den koster å fikse." },
+      { name: "Smarthus", price: "på forespørsel", desc: "Lys, varme og styring fra mobilen." },
     ],
     about: "Autoriserte elektrikere. Du får pris før vi starter, og vi rydder etter oss.",
     hours: hoursCraft,
-    layout: "bold",
-    font: "sans",
+    template: "poster",
+    display: "grotesk",
     theme: t.volt,
   },
   {
@@ -435,15 +428,15 @@ export const demos: Demo[] = [
     text: "Bad, kjøkken, varmtvannsbereder og akutte lekkasjer. Fast pris på vanlige jobber.",
     cta: "Ring oss",
     services: [
-      { name: "Ny varmtvannsbereder", price: "fra 14 900 kr" },
-      { name: "Nytt toalett", price: "fra 6 900 kr" },
-      { name: "Akutt lekkasje", price: "fra 1 490 kr" },
-      { name: "Totalrenovering bad", price: "på forespørsel" },
+      { name: "Ny varmtvannsbereder", price: "fra 14 900 kr", desc: "Vi tar ut den gamle og kobler til den nye." },
+      { name: "Nytt toalett", price: "fra 6 900 kr", desc: "Vegghengt eller gulvstående, montert og tett." },
+      { name: "Akutt lekkasje", price: "fra 1 490 kr", desc: "Vi kommer så fort vi kan og stopper vannet." },
+      { name: "Totalrenovering bad", price: "på forespørsel", desc: "Rør, sluk og membran, med én kontaktperson." },
     ],
     about: "Godkjente rørleggere med våtromssertifikat. Du får prisen før vi starter.",
     hours: ["Man–fre 07–16", "Døgnvakt ved akutt lekkasje"],
-    layout: "split",
-    font: "sans",
+    template: "bento",
+    display: "manrope",
     theme: t.water,
   },
   {
@@ -456,15 +449,15 @@ export const demos: Demo[] = [
     text: "Du har én snekker å forholde deg til, fra tegning til ferdig jobb.",
     cta: "Be om befaring",
     services: [
-      { name: "Terrasse", price: "fra 1 900 kr/m²" },
-      { name: "Vindusbytte", price: "fra 9 900 kr" },
-      { name: "Kjøkkenmontering", price: "fra 14 900 kr" },
-      { name: "Tilbygg", price: "på forespørsel" },
+      { name: "Terrasse", price: "fra 1 900 kr/m²", desc: "Trykkimpregnert eller oljet tre, bygget for været." },
+      { name: "Vindusbytte", price: "fra 9 900 kr", desc: "Nye vinduer, tettet og listet." },
+      { name: "Kjøkkenmontering", price: "fra 14 900 kr", desc: "Vi monterer kjøkkenet du har kjøpt." },
+      { name: "Tilbygg", price: "på forespørsel", desc: "Fra tegning og søknad til ferdig rom." },
     ],
     about: "Et lite snekkerfirma. Alle jobber gjøres av våre egne fagfolk, ikke av underleverandører.",
     hours: hoursCraft,
-    layout: "split",
-    font: "serif",
+    template: "editorial",
+    display: "fraunces",
     theme: t.timber,
   },
   {
@@ -477,15 +470,15 @@ export const demos: Demo[] = [
     text: "Innvendig og utvendig maling, tapetsering og sparkling.",
     cta: "Få pris",
     services: [
-      { name: "Maling av rom", price: "fra 4 900 kr" },
-      { name: "Utvendig husmaling", price: "på forespørsel" },
-      { name: "Tapetsering", price: "fra 3 900 kr" },
-      { name: "Fargerådgivning", price: "gratis" },
+      { name: "Maling av rom", price: "fra 4 900 kr", desc: "Sparkling, tape og to strøk." },
+      { name: "Utvendig husmaling", price: "på forespørsel", desc: "Vask, skraping og maling som tåler været." },
+      { name: "Tapetsering", price: "fra 3 900 kr", desc: "Rette skjøter, også på gamle vegger." },
+      { name: "Fargerådgivning", price: "gratis", desc: "Vi hjelper deg å velge farger som passer." },
     ],
     about: "Vi dekker til, maler og rydder etter oss.",
     hours: hoursCraft,
-    layout: "center",
-    font: "sans",
+    template: "poster",
+    display: "bricolage",
     theme: t.paint,
   },
   {
@@ -498,15 +491,15 @@ export const demos: Demo[] = [
     text: "Nytt tak, reparasjon, takrenner og inspeksjon. Garanti på arbeidet.",
     cta: "Få gratis befaring",
     services: [
-      { name: "Takinspeksjon", price: "1 490 kr" },
-      { name: "Reparasjon", price: "fra 3 900 kr" },
-      { name: "Nye takrenner", price: "fra 9 500 kr" },
-      { name: "Nytt tak", price: "på forespørsel" },
+      { name: "Takinspeksjon", price: "1 490 kr", desc: "Vi går over taket og gir deg en skriftlig rapport." },
+      { name: "Reparasjon", price: "fra 3 900 kr", desc: "Lekkasjer, løse takstein og beslag." },
+      { name: "Nye takrenner", price: "fra 9 500 kr", desc: "Renner og nedløp i stål eller aluminium." },
+      { name: "Nytt tak", price: "på forespørsel", desc: "Takstein, shingel eller papp, fra riving til ferdig." },
     ],
     about: "Taktekkere med lang erfaring fra kystvær. Du får bilder av taket før og etter.",
     hours: hoursCraft,
-    layout: "bold",
-    font: "sans",
+    template: "cinematic",
+    display: "bricolage",
     theme: t.slate,
   },
   {
@@ -519,15 +512,15 @@ export const demos: Demo[] = [
     text: "Belegningsstein, plen, beplantning og støttemurer.",
     cta: "Be om befaring",
     services: [
-      { name: "Belegningsstein", price: "fra 1 450 kr/m²" },
-      { name: "Ferdigplen", price: "fra 290 kr/m²" },
-      { name: "Hageplanlegging", price: "fra 2 900 kr" },
-      { name: "Hagestell", price: "fra 690 kr/t" },
+      { name: "Belegningsstein", price: "fra 1 450 kr/m²", desc: "Grunnarbeid, kantstein og legging." },
+      { name: "Ferdigplen", price: "fra 290 kr/m²", desc: "Grønn plen samme dag." },
+      { name: "Hageplanlegging", price: "fra 2 900 kr", desc: "En tegning av hagen før vi begynner." },
+      { name: "Hagestell", price: "fra 690 kr/t", desc: "Klipping, beskjæring og luking." },
     ],
     about: "Vi planlegger hagen sammen med deg før vi begynner å grave.",
     hours: ["Man–fre 07–16 (april–november)"],
-    layout: "split",
-    font: "serif",
+    template: "cinematic",
+    display: "fraunces",
     theme: t.garden,
   },
   {
@@ -540,15 +533,15 @@ export const demos: Demo[] = [
     text: "Bad, pipe, grunnmur og peis. Vi har våtromssertifikat.",
     cta: "Få pris",
     services: [
-      { name: "Flislegging bad", price: "fra 890 kr/m²" },
-      { name: "Pipehatt og pusse pipe", price: "fra 7 900 kr" },
-      { name: "Grunnmursreparasjon", price: "på forespørsel" },
-      { name: "Peismontering", price: "fra 12 900 kr" },
+      { name: "Flislegging bad", price: "fra 890 kr/m²", desc: "Membran og fliser, etter våtromsnormen." },
+      { name: "Pipehatt og pusse pipe", price: "fra 7 900 kr", desc: "Ny hatt og puss, så pipa tåler vinteren." },
+      { name: "Grunnmursreparasjon", price: "på forespørsel", desc: "Sprekker og fukt, utbedret fra utsiden." },
+      { name: "Peismontering", price: "fra 12 900 kr", desc: "Peis eller ovn, montert og meldt til brannvesenet." },
     ],
     about: "Vi måler opp nøye, og legger ikke en flis før underlaget er rett.",
     hours: hoursCraft,
-    layout: "center",
-    font: "sans",
+    template: "bento",
+    display: "bricolage",
     theme: t.brick,
   },
 
@@ -563,15 +556,15 @@ export const demos: Demo[] = [
     text: "Bokføring, lønn, MVA og årsoppgjør for små og mellomstore bedrifter.",
     cta: "Book en prat",
     services: [
-      { name: "Bokføring", price: "fra 1 490 kr/mnd" },
-      { name: "Lønn", price: "fra 290 kr/ansatt" },
-      { name: "Årsoppgjør", price: "fra 7 900 kr" },
-      { name: "Oppstartshjelp", price: "gratis første time" },
+      { name: "Bokføring", price: "fra 1 490 kr/mnd", desc: "Vi fører løpende, du sender bilagene." },
+      { name: "Lønn", price: "fra 290 kr/ansatt", desc: "Lønnskjøring, a-melding og feriepenger." },
+      { name: "Årsoppgjør", price: "fra 7 900 kr", desc: "Regnskap, skattemelding og aksjonærregister." },
+      { name: "Oppstartshjelp", price: "gratis første time", desc: "Selskapsform, MVA og det du må vite først." },
     ],
     about: "Autoriserte regnskapsførere. Du får svar på e-post samme dag, forklart uten faguttrykk.",
     hours: ["Man–fre 08–16"],
-    layout: "split",
-    font: "sans",
+    template: "bento",
+    display: "grotesk",
     theme: t.finance,
   },
   {
@@ -584,15 +577,15 @@ export const demos: Demo[] = [
     text: "Arbeidsrett, kontrakter, eiendom og familierett, for privatpersoner og bedrifter.",
     cta: "Bestill konsultasjon",
     services: [
-      { name: "Første samtale", price: "30 min gratis" },
-      { name: "Kontraktsgjennomgang", price: "fra 3 900 kr" },
-      { name: "Arbeidsrett", price: "timepris" },
-      { name: "Arv og skifte", price: "timepris" },
+      { name: "Første samtale", price: "30 min gratis", desc: "Vi hører på saken og sier hva vi kan gjøre." },
+      { name: "Kontraktsgjennomgang", price: "fra 3 900 kr", desc: "Vi leser avtalen før du skriver under." },
+      { name: "Arbeidsrett", price: "timepris", desc: "Oppsigelse, avskjed og arbeidsavtaler." },
+      { name: "Arv og skifte", price: "timepris", desc: "Testament, skifte og tvister i familien." },
     ],
     about: "Du får vite hvor saken din står og hva den vil koste, før vi går videre.",
     hours: ["Man–fre 08–17"],
-    layout: "bold",
-    font: "serif",
+    template: "editorial",
+    display: "bodoni",
     theme: t.law,
   },
   {
@@ -605,15 +598,15 @@ export const demos: Demo[] = [
     text: "I studio eller der du er. Du får bildene innen to uker.",
     cta: "Book fotografering",
     services: [
-      { name: "Portrett", price: "fra 2 490 kr" },
-      { name: "Bedriftsportretter", price: "fra 3 900 kr" },
-      { name: "Bryllup", price: "fra 14 900 kr" },
-      { name: "Produktbilder", price: "fra 490 kr/bilde" },
+      { name: "Portrett", price: "fra 2 490 kr", desc: "I studio eller ute, med ferdig redigerte bilder." },
+      { name: "Bedriftsportretter", price: "fra 3 900 kr", desc: "Like bilder av hele teamet, på kontoret." },
+      { name: "Bryllup", price: "fra 14 900 kr", desc: "Fra forberedelsene til første dans." },
+      { name: "Produktbilder", price: "fra 490 kr/bilde", desc: "Hvit bakgrunn eller miljø, klare for nettbutikk." },
     ],
     about: "Én fotograf gjør hele jobben, fra planlegging til ferdige bilder.",
     hours: ["Etter avtale"],
-    layout: "center",
-    font: "serif",
+    template: "cinematic",
+    display: "instrument",
     theme: t.mono,
   },
   {
@@ -626,15 +619,15 @@ export const demos: Demo[] = [
     text: "Fast vask, flyttevask, vindusvask og kontorrenhold.",
     cta: "Få pris",
     services: [
-      { name: "Fast vask", price: "fra 590 kr/gang" },
-      { name: "Flyttevask", price: "fra 3 490 kr" },
-      { name: "Vindusvask", price: "fra 990 kr" },
-      { name: "Kontorrenhold", price: "på forespørsel" },
+      { name: "Fast vask", price: "fra 590 kr/gang", desc: "Samme person hver gang, når det passer deg." },
+      { name: "Flyttevask", price: "fra 3 490 kr", desc: "Grundig vask, klar til overtakelse." },
+      { name: "Vindusvask", price: "fra 990 kr", desc: "Innvendig og utvendig, uten striper." },
+      { name: "Kontorrenhold", price: "på forespørsel", desc: "Kveld eller morgen, så det er rent når dere kommer." },
     ],
     about: "Godkjent renholdsbedrift. Du får faste renholdere som kjenner hjemmet ditt.",
     hours: ["Man–lør 07–20"],
-    layout: "split",
-    font: "sans",
+    template: "bento",
+    display: "manrope",
     theme: t.fresh,
   },
   {
@@ -647,15 +640,15 @@ export const demos: Demo[] = [
     text: "Service, EU-kontroll, dekkskift og reparasjoner.",
     cta: "Bestill time",
     services: [
-      { name: "EU-kontroll", price: "890 kr" },
-      { name: "Service", price: "fra 2 490 kr" },
-      { name: "Dekkskift", price: "590 kr" },
-      { name: "Elbilservice", price: "fra 1 990 kr" },
+      { name: "EU-kontroll", price: "890 kr", desc: "Kontroll og utbedring på samme sted." },
+      { name: "Service", price: "fra 2 490 kr", desc: "Etter bilprodusentens serviceplan." },
+      { name: "Dekkskift", price: "590 kr", desc: "Skift, balansering og dekkhotell." },
+      { name: "Elbilservice", price: "fra 1 990 kr", desc: "Bremser, filter og sjekk av batteriet." },
     ],
     about: "Mekanikerne forklarer hva som må gjøres nå, og hva som kan vente.",
     hours: ["Man–fre 07–16"],
-    layout: "bold",
-    font: "sans",
+    template: "poster",
+    display: "bricolage",
     theme: t.garage,
   },
   {
@@ -668,15 +661,15 @@ export const demos: Demo[] = [
     text: "Trafikalt grunnkurs, kjøretimer og oppkjøring for klasse B og BE.",
     cta: "Meld deg på",
     services: [
-      { name: "Trafikalt grunnkurs", price: "3 200 kr" },
-      { name: "Kjøretime (45 min)", price: "790 kr" },
-      { name: "Sikkerhetskurs bane", price: "4 900 kr" },
-      { name: "Oppkjøringspakke", price: "2 900 kr" },
+      { name: "Trafikalt grunnkurs", price: "3 200 kr", desc: "Obligatorisk før du kan øvelseskjøre." },
+      { name: "Kjøretime (45 min)", price: "790 kr", desc: "Henting hjemme, på skolen eller jobben." },
+      { name: "Sikkerhetskurs bane", price: "4 900 kr", desc: "Glattkjøring og bremsing på øvingsbane." },
+      { name: "Oppkjøringspakke", price: "2 900 kr", desc: "Leie av bil og en time før prøven." },
     ],
     about: "Tålmodige lærere og nye biler. Vi øver til du er trygg bak rattet.",
     hours: ["Man–fre 08–20", "Lør 09–15"],
-    layout: "center",
-    font: "sans",
+    template: "poster",
+    display: "grotesk",
     theme: t.road,
   },
 
@@ -691,15 +684,15 @@ export const demos: Demo[] = [
     text: "Buketter, bryllup, begravelse og planter.",
     cta: "Bestill bukett",
     services: [
-      { name: "Sesongbukett", price: "fra 395 kr" },
-      { name: "Brudebukett", price: "fra 1 490 kr" },
-      { name: "Sørgebinderi", price: "fra 890 kr" },
-      { name: "Levering", price: "fra 149 kr" },
+      { name: "Sesongbukett", price: "fra 395 kr", desc: "Bundet av det som er finest denne uka." },
+      { name: "Brudebukett", price: "fra 1 490 kr", desc: "Vi planlegger den sammen med deg." },
+      { name: "Sørgebinderi", price: "fra 890 kr", desc: "Krans, dekorasjon og bånd med tekst." },
+      { name: "Levering", price: "fra 149 kr", desc: "Samme dag om du bestiller før kl. 12." },
     ],
     about: "Floristene binder buketten når du bestiller, med blomster som holder lenge.",
     hours: hoursShop,
-    layout: "split",
-    font: "serif",
+    template: "magazine",
+    display: "instrument",
     theme: t.flower,
   },
   {
@@ -712,15 +705,15 @@ export const demos: Demo[] = [
     text: "Få merker, naturlige materialer. Til hverdag og fest.",
     cta: "Se kolleksjonen",
     services: [
-      { name: "Ullgensere", price: "fra 1 299 kr" },
-      { name: "Kåper og jakker", price: "fra 2 499 kr" },
-      { name: "Skjorter", price: "fra 899 kr" },
-      { name: "Personlig styling", price: "gratis i butikk" },
+      { name: "Ullgensere", price: "fra 1 299 kr", desc: "Norsk ull, strikket for mange vintre." },
+      { name: "Kåper og jakker", price: "fra 2 499 kr", desc: "Tidløse snitt i ull og bomull." },
+      { name: "Skjorter", price: "fra 899 kr", desc: "Bomull og lin, i klassisk og løs passform." },
+      { name: "Personlig styling", price: "gratis i butikk", desc: "Book en stund med oss i butikken." },
     ],
     about: "En liten butikk der vi har tid til å hjelpe deg med å finne riktig størrelse.",
     hours: hoursShop,
-    layout: "bold",
-    font: "serif",
+    template: "cinematic",
+    display: "instrument",
     theme: t.boutique,
   },
 ];
@@ -754,4 +747,39 @@ export function industryPhrase(demo: Demo, lang: Lang) {
   // «Frisør» → «frisør», men «Treningssenter / PT» beholder «PT».
   if (lang === "no") return demo.label.no.charAt(0).toLowerCase() + demo.label.no.slice(1);
   return translations[lang][demo.slug]?.plural ?? demo.label[lang].toLowerCase();
+}
+
+/** Eksemplet ferdig oversatt og med bildene: det komponentene i src/components/demo trenger. */
+export function demoView(demo: Demo, lang: Lang): DemoView {
+  const local = localizeDemo(demo, lang);
+  return {
+    slug: demo.slug,
+    group: demo.group,
+    label: demo.label[lang],
+    phrase: industryPhrase(demo, lang),
+    name: local.name,
+    tagline: local.tagline,
+    title: local.title,
+    text: local.text,
+    cta: local.cta,
+    services: local.services,
+    about: local.about,
+    hours: local.hours,
+    template: demo.template,
+    display: demo.display,
+    ...(demo.focus ? { focus: demo.focus } : {}),
+    theme: demo.theme,
+    photos: demoPhotos[demo.slug] ?? {},
+  };
+}
+
+/** Ett eksempel ferdig oversatt, eller undefined hvis bransjen ikke finnes. */
+export function getDemoView(slug: string, lang: Lang) {
+  const demo = demos.find((d) => d.slug === slug);
+  return demo ? demoView(demo, lang) : undefined;
+}
+
+/** Alle eksemplene på ett språk, til byggeren og galleriet (sendes som props, ikke som kode). */
+export function demoViews(lang: Lang) {
+  return demos.map((d) => demoView(d, lang));
 }
