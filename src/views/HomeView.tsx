@@ -8,7 +8,7 @@ import { LiveBuilder } from "@/components/home/LiveBuilder";
 import { LighthouseScores } from "@/components/home/LighthouseScores";
 import { ProcessLine } from "@/components/home/ProcessLine";
 import { WordReveal } from "@/components/home/WordReveal";
-import { ArrowIcon, CheckIcon } from "@/components/Icons";
+import { ArrowCircle, ArrowIcon, CheckIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal, Stagger } from "@/components/motion";
 import { PersonalText } from "@/components/personal/PersonalText";
@@ -20,7 +20,7 @@ import { WhyReasons } from "@/components/WhyReasons";
 import { getContent } from "@/content";
 import { demoHref, href, type Lang } from "@/lib/routes";
 import { businessSchema } from "@/lib/schema";
-import { container } from "@/lib/ui";
+import { btnArrowLight, container } from "@/lib/ui";
 
 /** Ordene i overskriften reiser seg ett og ett (se .word-rise i globals.css). */
 function RisingWords({ text, start = 0 }: { text: string; start?: number }) {
@@ -98,35 +98,36 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* 4. Eksempler */}
-      <section id="eksempler" aria-labelledby="eksempler-tittel" className="scroll-mt-24 border-t border-line py-14 sm:py-28">
-        <div className={container}>
+      {/* 4. Eksempler: ekte skjermbilder av eksempelsidene på mørk bunn (det første «wow» etter byggeren) */}
+      <section id="eksempler" aria-labelledby="eksempler-tittel" className="scroll-mt-24 overflow-x-clip bg-navy py-16 text-cream sm:py-32">
+        <div className={`${container} flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16`}>
           <Reveal>
-            <SectionHeading id="eksempler-tittel" title={c.demos.homeTitle} lead={c.demos.homeLead} />
+            <SectionHeading id="eksempler-tittel" title={c.demos.homeTitle} lead={c.demos.homeLead} tone="dark" size="xl" />
           </Reveal>
-          <div className="mt-8 sm:mt-14">
-            <DemoShowcase lang={lang} />
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-            <Link
-              href={href(lang, "demos")}
-              className="group inline-flex min-h-11 items-center gap-2 font-medium underline decoration-navy/25 underline-offset-8 transition-colors duration-150 hover:decoration-navy"
-            >
+          <Reveal delay={100} className="flex shrink-0 flex-col items-start gap-2 lg:items-end lg:pb-2">
+            <Link href={href(lang, "demos")} className={btnArrowLight}>
               {c.demos.allExamples}
-              <ArrowIcon className="h-4 w-4 transition-transform duration-200 ease-calm group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
+              <ArrowCircle tone="light" />
             </Link>
             {/* Et lite overraskelsesmoment: hvilken bransje kommer? */}
             <RandomDemoLink
               hrefs={demos.map((d) => demoHref(lang, d.slug))}
-              className="inline-flex min-h-11 items-center gap-2 text-ink-muted underline decoration-silver underline-offset-8 transition-colors duration-150 hover:text-navy hover:decoration-navy"
+              className="inline-flex min-h-11 items-center gap-2 text-cream-muted underline decoration-white/30 underline-offset-8 transition-colors duration-150 hover:text-cream hover:decoration-white"
             >
               {c.demos.random}
             </RandomDemoLink>
-          </div>
+          </Reveal>
+        </div>
+        {/* Litt bredere enn resten av siden, så skjermbildene får plass. */}
+        <div className="mx-auto mt-12 w-full max-w-[96rem] px-5 sm:mt-20 sm:px-8">
+          <DemoShowcase lang={lang} badge={c.demos.badge} />
         </div>
       </section>
 
-      {/* 5. Prisen: «0 kr» som blikkfang på mørk bunn, resten teller opp */}
+      {/* 5. Målte tall: bevis i stedet for skryt (hvit mellom de to mørke seksjonene) */}
+      <LighthouseScores proof={c.proof} />
+
+      {/* 6. Prisen: «0 kr» som blikkfang på mørk bunn, resten teller opp */}
       <section aria-labelledby="pris-tittel" className="relative overflow-hidden bg-navy py-14 text-cream sm:py-28">
         <div className={`${container} relative grid items-center gap-10 sm:gap-14 lg:grid-cols-12`}>
           <Reveal className="lg:col-span-7">
@@ -165,10 +166,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Målte tall: bevis i stedet for skryt */}
-      <LighthouseScores proof={c.proof} />
-
-      {/* 6. Prosessen langs en linje som fylles opp */}
+      {/* 7. Prosessen langs en linje som fylles opp */}
       <section id="prosess" aria-labelledby="prosess-tittel" className="scroll-mt-24 border-t border-line py-14 sm:py-28">
         <div className={`${container} grid gap-10 sm:gap-16 lg:grid-cols-12`}>
           <Reveal className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
@@ -180,7 +178,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* 7. Avslutning: logoen og slagordet (der det finnes) over oppfordringen, så navnet sitter igjen */}
+      {/* 8. Avslutning: logoen og slagordet (der det finnes) over oppfordringen, så navnet sitter igjen */}
       <CtaBand lang={lang} c={c} signature={{ slogan: c.slogan }} />
     </>
   );

@@ -35,7 +35,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
 
   return (
     <>
-      <PageHero title={fill(t.title)} lead={t.lead}>
+      <PageHero title={fill(t.title)} lead={t.lead} kicker={demo.label[lang]}>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
           <Link href={href(lang, "contact")} className={btnArrow}>
             {t.primaryCta}

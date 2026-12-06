@@ -161,8 +161,37 @@ body {
   animation-delay: 180ms;
 }
 html[data-intro="done"] .hero-in,
-html[data-intro="done"] .word-rise {
+html[data-intro="done"] .word-rise,
+html[data-intro="done"] .door-draw > * {
   animation: none;
+}
+
+/* Undersidene: dørkarmen i toppen (PageHero) tegner seg fra terskelen, ferdig på 500 ms:
+   venstre stolpe opp, overliggeren bortover, høyre stolpe ned (200 ms hver, 150 ms mellom). */
+@keyframes door-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes door-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+.door-draw > * {
+  animation: door-up var(--motion-fast) var(--motion-ease) both;
+}
+.door-draw > .door-l {
+  transform-origin: bottom;
+}
+.door-draw > .door-t {
+  transform-origin: left;
+  animation-name: door-across;
+  animation-delay: 150ms;
+}
+.door-draw > .door-r {
+  transform-origin: top;
+  animation-delay: 300ms;
 }
 
 /* Forsiden: ordene i overskriften reiser seg ett og ett bak en usynlig maske. */
@@ -430,6 +459,7 @@ html[data-intro="done"] .word-rise {
   .build-done,
   .shake,
   .check-draw path,
+  .door-draw > *,
   .pop,
   .build-chip[data-on],
   .url-flash,

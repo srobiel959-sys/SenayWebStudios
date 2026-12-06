@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/demo-photos.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/demo-photos.mjs && node scripts/check-blanks.mjs",
+    "prebuild": "node scripts/demo-photos.mjs && node scripts/check-blanks.mjs && node scripts/demo-shots.mjs --check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -6,13 +6,15 @@ import { scroll } from "motion";
 import { animate } from "motion/mini";
 
 /**
- * Flytter `layer` fra +amount til −amount piksler mens `target` passerer skjermen.
+ * Flytter `layer` fra +amount til −amount piksler mens `target` passerer skjermen: loddrett
+ * (axis "y") eller sidelengs ("x"). Et negativt amount snur retningen.
  * Bruker nettleserens egen scroll-tidslinje når den finnes (går på skjermkortet).
  */
-export function parallax(target: HTMLElement, layer: HTMLElement, amount: number) {
+export function parallax(target: HTMLElement, layer: HTMLElement, amount: number, axis: "x" | "y" = "y") {
+  const at = (px: number) => (axis === "x" ? `translate3d(${px}px, 0, 0)` : `translate3d(0, ${px}px, 0)`);
   const controls = animate(
     layer,
-    { transform: [`translate3d(0, ${amount}px, 0)`, `translate3d(0, ${-amount}px, 0)`] },
+    { transform: [at(amount), at(-amount)] },
     { ease: "linear", duration: 1 },
   );
   const stop = scroll(controls, { target, offset: ["start end", "end start"] });

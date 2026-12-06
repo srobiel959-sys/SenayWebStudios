@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { FillText } from "@/components/Fill";
+import { Kicker } from "@/components/Kicker";
 import { ArrowCircle } from "@/components/Icons";
 import { Logo } from "@/components/Logo";
 import { Reveal, Stagger } from "@/components/motion";
@@ -12,16 +13,6 @@ import { btnArrow, card, container } from "@/lib/ui";
 
 // Om oss: hvem som står bak (Senay), hvorfor Frontdor finnes og hvordan vi jobber.
 // Tekstene står i content/<språk>.ts (about). Tomrom («[fyll inn: …]») vises med FillText.
-
-/** Kort overskrift med en sølvstrek foran (pynt, så sølv er greit også på hvitt). */
-function Kicker({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return (
-    <p className={`flex items-center gap-3 text-sm font-medium ${light ? "text-silver" : "text-ink-muted"}`}>
-      <span className="h-px w-10 bg-silver" aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
 
 export function AboutView({ lang }: { lang: Lang }) {
   const c = getContent(lang);

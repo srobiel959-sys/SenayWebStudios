@@ -17,11 +17,13 @@ import { LARGE_SCREEN, REDUCED_MOTION } from "@/lib/motion/presets";
 type Props = {
   children: ReactNode;
   className?: string;
-  /** Hvor langt innholdet flyttes hver vei, i piksler. Hold det lite (20–48). */
+  /** Hvor langt innholdet flyttes hver vei, i piksler. Hold det lite (20–48). Negativt snur retningen. */
   amount?: number;
+  /** "y" (standard): loddrett. "x": sidelengs, f.eks. rader som glir hver sin vei. */
+  axis?: "x" | "y";
 };
 
-export function ScrollParallax({ children, className, amount = 32 }: Props) {
+export function ScrollParallax({ children, className, amount = 32, axis = "y" }: Props) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
 
@@ -34,13 +36,13 @@ export function ScrollParallax({ children, className, amount = 32 }: Props) {
     let stop: (() => void) | undefined;
     let cancelled = false;
     import("@/lib/motion/parallax").then(({ parallax }) => {
-      if (!cancelled) stop = parallax(target, layer, amount);
+      if (!cancelled) stop = parallax(target, layer, amount, axis);
     });
     return () => {
       cancelled = true;
       stop?.();
     };
-  }, [amount]);
+  }, [amount, axis]);
 
   return (
     <div ref={outer} className={className}>

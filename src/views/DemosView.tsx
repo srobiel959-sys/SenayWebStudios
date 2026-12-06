@@ -12,7 +12,7 @@ export function DemosView({ lang }: { lang: Lang }) {
   const c = getContent(lang);
   return (
     <>
-      <PageHero title={c.demos.title} lead={c.demos.lead} />
+      <PageHero title={c.demos.title} lead={c.demos.lead} kicker={c.nav.demos} tone="navy" />
 
       <section aria-label={c.demos.choose} className="py-14 sm:py-28">
         <div className={container}>

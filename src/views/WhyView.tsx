@@ -14,7 +14,7 @@ export function WhyView({ lang }: { lang: Lang }) {
   const { why, comparison } = c;
   return (
     <>
-      <PageHero title={why.title} lead={why.lead} />
+      <PageHero title={why.title} lead={why.lead} kicker={c.nav.why} />
 
       <section aria-labelledby="grunner-tittel" className="py-14 sm:py-28">
         <div className={container}>

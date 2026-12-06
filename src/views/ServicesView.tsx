@@ -12,7 +12,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
   const { services } = c;
   return (
     <>
-      <PageHero title={services.title} lead={services.lead}>
+      <PageHero title={services.title} lead={services.lead} kicker={c.nav.services}>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
           <Link href={href(lang, "contact")} className={btnArrow}>
             {c.hero.primaryCta}

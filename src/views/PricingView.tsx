@@ -17,7 +17,7 @@ export function PricingView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={pricingFaqSchema(lang)} />
-      <PageHero title={pricing.title} lead={pricing.lead} />
+      <PageHero title={pricing.title} lead={pricing.lead} kicker={c.nav.pricing} tone="navy" />
 
       <section aria-labelledby="pakker-tittel" className="py-14 sm:py-28">
         <div className={container}>

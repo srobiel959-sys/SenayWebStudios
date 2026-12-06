@@ -10,7 +10,7 @@ export function ProcessView({ lang }: { lang: Lang }) {
   const { process } = c;
   return (
     <>
-      <PageHero title={process.title} lead={process.lead} />
+      <PageHero title={process.title} lead={process.lead} kicker={c.nav.process} />
 
       <section aria-label={process.listLabel} className="py-14 sm:py-28">
         <ol className={`${container} relative`}>
