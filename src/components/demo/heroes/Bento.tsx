@@ -45,7 +45,7 @@ export function BentoTop({ ctx }: { ctx: DemoCtx }) {
               <span className="dm-pulse h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
               {c.hours}
             </p>
-            <HoursList hours={d.hours.slice(0, 2)} muted="opacity-80" className="mt-4 text-xs @3xl:text-sm" />
+            <HoursList hours={d.hours.slice(0, 2)} muted="" className="mt-4 text-xs @3xl:text-sm" />
           </div>
           {first ? (
             <DemoLink

@@ -11,7 +11,7 @@ function Kicker({ children, className = "" }: { children: React.ReactNode; class
 function ServiceList({ ctx }: { ctx: DemoCtx }) {
   const { d, c } = ctx;
   return (
-    <section {...anchor(ctx, "tjenester")} className="grid scroll-mt-24 gap-12 px-5 py-16 @3xl:grid-cols-12 @3xl:gap-16 @3xl:px-12 @3xl:py-28">
+    <section {...anchor(ctx, "tjenester")} className="grid scroll-mt-24 gap-12 px-5 py-16 @3xl:grid-cols-12 @3xl:gap-10 @3xl:px-12 @3xl:py-28 @5xl:gap-16">
       <div className="@3xl:sticky @3xl:top-24 @3xl:col-span-5 @3xl:self-start">
         <Kicker className="text-[var(--d-ink)]">
           <span className="h-px w-8 bg-current" aria-hidden="true" />
@@ -92,7 +92,7 @@ function ServiceBand({ ctx }: { ctx: DemoCtx }) {
   const { d, c } = ctx;
   return (
     <section {...anchor(ctx, "tjenester")} className="scroll-mt-24 bg-[var(--d-dark)] px-5 py-16 text-[var(--d-light)] @3xl:px-12 @3xl:py-28">
-      <div className="grid gap-12 @3xl:grid-cols-12 @3xl:gap-16">
+      <div className="grid gap-12 @3xl:grid-cols-12 @3xl:gap-10 @5xl:gap-16">
         <div className="@3xl:col-span-7">
           <p className="text-xs font-medium uppercase tracking-[0.32em] text-[var(--d-light)]/70">{c.servicesKicker}</p>
           <h2 data-motion="rise" className="d-display d-t-h2 mt-4 text-balance">

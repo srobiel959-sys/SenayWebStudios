@@ -14,7 +14,8 @@ import { execSync } from "node:child_process";
 const npmRoot = process.env.NPM_ROOT ?? execSync("npm root -g").toString().trim();
 const { chromium, devices } = createRequire(npmRoot + "/")("playwright");
 const BASE = process.env.BASE ?? "http://localhost:3200";
-const pages = ["/", "/en", "/priser", "/tjenester", "/om", "/prosess", "/hvorfor", "/kontakt", "/demo/frisor", "/en/demo/restaurant", "/nettside-for/frisor", "/sv", "/da/priser", "/fi/kotisivut/kafe", "/sv/demo/frisor"];
+// Ett eksempel per mal: frisor (editorial), barber (cinematic), treningssenter (poster), tannlege (bento), neglsalong (magazine).
+const pages = ["/", "/en", "/priser", "/tjenester", "/om", "/prosess", "/hvorfor", "/kontakt", "/demoer", "/demo/frisor", "/demo/barber", "/demo/treningssenter", "/demo/tannlege", "/demo/neglsalong", "/en/demo/restaurant", "/nettside-for/frisor", "/sv", "/da/priser", "/fi/kotisivut/kafe", "/sv/demo/frisor", "/sv/demo/kafe"];
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 
@@ -122,7 +123,8 @@ for (const [name, profile] of Object.entries(profiles)) {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.evaluate(() => document.getElementById("eksempler")?.scrollIntoView());
     await page.waitForTimeout(800);
-    const layers = await page.evaluate(() => [...document.querySelectorAll("#eksempler li a > div > div")].map((el) => el.getAnimations().length + (el.style.transform ? 1 : 0)));
+    // Laget ScrollParallax flytter: li > (ramme) > (lag). Radene glir sidelengs.
+    const layers = await page.evaluate(() => [...document.querySelectorAll("#eksempler li > div > div")].map((el) => el.getAnimations().length + (el.style.transform ? 1 : 0)));
     const moving = layers.filter((n) => n > 0).length;
     if (name === "desktop") ok(moving === layers.length && moving > 0, `[desktop] parallakse: ${moving}/${layers.length} lag beveger seg`);
     else ok(moving === 0, `[mobile] parallakse skal være av, men ${moving} lag beveger seg`);

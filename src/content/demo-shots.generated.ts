@@ -1,6 +1,6 @@
 // Generert av scripts/demo-shots.mjs – ikke rediger for hånd.
 
-export const demoShotsHash = "76e9556f7dca711b";
+export const demoShotsHash = "43390cb86b7d149f";
 
 export const demoShots: Record<string, { pc: string; mob: string }> = {
   "restaurant": {

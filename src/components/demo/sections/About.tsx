@@ -6,7 +6,7 @@ export function About({ ctx }: { ctx: DemoCtx }) {
   const { d, c } = ctx;
   return (
     <section {...anchor(ctx, "om-oss")} className="scroll-mt-24 bg-[var(--d-soft)] px-5 py-16 @3xl:px-12 @3xl:py-28">
-      <div className={`grid gap-12 @3xl:gap-20 ${d.photos.om ? "@3xl:grid-cols-12 @3xl:items-center" : ""}`}>
+      <div className={`grid gap-12 @3xl:gap-10 @5xl:gap-20 ${d.photos.om ? "@3xl:grid-cols-12 @3xl:items-center" : ""}`}>
         {d.photos.om ? (
           <div data-motion="image" className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[var(--d-bg)] @3xl:col-span-5">
             <Photo src={d.photos.om} sizes="(min-width: 1024px) 38vw, 100vw" />

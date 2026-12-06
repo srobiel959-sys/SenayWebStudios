@@ -45,6 +45,8 @@
   font-weight: var(--d-weight);
   letter-spacing: var(--d-track);
   font-variation-settings: var(--d-settings, normal);
+  /* Lange ord («Førstegangskonsultasjon») brytes heller enn å gå ut over kanten på smale telefoner. */
+  overflow-wrap: break-word;
 }
 .d-display em {
   font-style: italic;

@@ -35,7 +35,7 @@ export function Contact({ ctx }: { ctx: DemoCtx }) {
   const { d, c } = ctx;
   const booking = d.group === "beauty" || d.group === "health";
   return (
-    <section {...anchor(ctx, "kontakt")} className="grid scroll-mt-24 gap-12 px-5 py-16 @3xl:grid-cols-12 @3xl:gap-16 @3xl:px-12 @3xl:py-28">
+    <section {...anchor(ctx, "kontakt")} className="grid scroll-mt-24 gap-12 px-5 py-16 @3xl:grid-cols-12 @3xl:gap-10 @3xl:px-12 @3xl:py-28 @5xl:gap-16">
       <div className="@3xl:col-span-5">
         <p className="text-sm font-medium text-[var(--d-ink)]">{c.nav.contact}</p>
         <h2 data-motion="rise" className="d-display d-t-h2 mt-4 text-balance">

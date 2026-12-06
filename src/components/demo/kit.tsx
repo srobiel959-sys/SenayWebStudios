@@ -150,9 +150,22 @@ function splitHours(line: string): [string, string] {
 // ---------------------------------------------------------------------------- Små komponenter
 
 /** Ekte lenke på hele siden. I forhåndsvisningene er rammen inert og id-ene finnes ikke, så der blir det en span. */
-export function DemoLink({ ctx, to, className, children }: { ctx: DemoCtx; to: string; className?: string; children: ReactNode }) {
+export function DemoLink({
+  ctx,
+  to,
+  className,
+  label,
+  children,
+}: {
+  ctx: DemoCtx;
+  to: string;
+  className?: string;
+  /** Navnet skjermlesere hører, når lenken ikke har synlig tekst (f.eks. det runde merket). */
+  label?: string;
+  children: ReactNode;
+}) {
   return ctx.live ? (
-    <a href={to} className={className}>
+    <a href={to} className={className} aria-label={label}>
       {children}
     </a>
   ) : (

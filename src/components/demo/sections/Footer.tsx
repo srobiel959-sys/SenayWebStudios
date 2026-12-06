@@ -47,13 +47,14 @@ export function Footer({ ctx }: { ctx: DemoCtx }) {
         </div>
       </div>
 
+      {/* Det store navnet er pynt (navnet står også under). Teksten ligger i ::before, så skjermlesere
+          og kontrastsjekken hopper over den. */}
       <p
         aria-hidden="true"
-        className="d-display mt-16 whitespace-nowrap pb-[0.14em] leading-[0.9] text-[var(--d-light)]/15 @3xl:mt-24"
+        data-text={d.name}
+        className="d-display mt-16 whitespace-nowrap pb-[0.14em] leading-[0.9] text-[var(--d-light)]/15 before:content-[attr(data-text)] @3xl:mt-24"
         style={{ fontSize: fitSize(d.name, { max: 24, min: 2, width: 86, em: letterWidth[d.display].normal, oneLine: true }) }}
-      >
-        {d.name}
-      </p>
+      />
 
       <div className="mt-8 flex flex-col gap-1 border-t border-[var(--d-light)]/15 pt-6 text-xs text-[var(--d-light)]/80 @md:flex-row @md:justify-between">
         <span>© {d.name}</span>

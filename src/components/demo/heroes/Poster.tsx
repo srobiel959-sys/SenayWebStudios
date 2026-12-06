@@ -9,7 +9,7 @@ export function PosterTop({ ctx }: { ctx: DemoCtx }) {
     <section className="relative overflow-hidden bg-[var(--d-primary)] text-[var(--d-on)]">
       <header className="flex items-center justify-between gap-4 px-5 py-4 @3xl:px-12 @3xl:py-6">
         <Brand ctx={ctx} caret={false} className="text-sm font-semibold uppercase tracking-[0.2em]" />
-        <NavLinks ctx={ctx} className="opacity-85" />
+        <NavLinks ctx={ctx} />
         <DemoLink ctx={ctx} to="#kontakt" className={`${btn} hidden bg-[var(--d-on)] px-5 text-[var(--d-primary)] @md:inline-flex`}>
           {d.cta}
         </DemoLink>
@@ -27,9 +27,9 @@ export function PosterTop({ ctx }: { ctx: DemoCtx }) {
 
       <div className="grid gap-10 px-5 pb-12 pt-8 @3xl:grid-cols-12 @3xl:items-end @3xl:gap-10 @3xl:px-12 @3xl:pb-14 @3xl:pt-10">
         <div className="@3xl:col-span-5">
-          <p className="dm-rise dm-d1 text-xs font-semibold uppercase tracking-[0.24em] opacity-80">{d.tagline}</p>
+          <p className="dm-rise dm-d1 text-xs font-semibold uppercase tracking-[0.24em]">{d.tagline}</p>
           <h1 className="dm-rise dm-d1 d-display mt-3 text-balance text-[2rem] leading-[1.04] @3xl:text-[2.75rem]">{d.title}</h1>
-          <p className="dm-rise dm-d2 mt-4 max-w-md leading-relaxed opacity-90">{d.text}</p>
+          <p className="dm-rise dm-d2 mt-4 max-w-md leading-relaxed">{d.text}</p>
           <HeroButtons
             ctx={ctx}
             className="dm-rise dm-d3 mt-7"
@@ -44,6 +44,7 @@ export function PosterTop({ ctx }: { ctx: DemoCtx }) {
           <DemoLink
             ctx={ctx}
             to="#kontakt"
+            label={d.cta}
             className="poster-badge d-press absolute -top-9 right-4 grid aspect-square w-[5.75rem] place-items-center rounded-full bg-[var(--d-dark)] text-[var(--d-light)] @3xl:-left-11 @3xl:-top-11 @3xl:right-auto @3xl:w-32"
           >
             <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
