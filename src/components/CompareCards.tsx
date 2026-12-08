@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { btnArrowLight, kicker } from "@/lib/ui";
 import { ArrowCircle, CheckIcon, CrossIcon } from "./Icons";
-import { Reveal } from "./Reveal";
+import { Reveal } from "@/components/motion";
 
 // To kort side om side: «slik er det ofte» dempet til venstre, «slik gjør vi det»
 // mørkeblått med hvit tekst til høyre. Brukes av byrå-sammenligningen og «Hvorfor nettside».
@@ -49,7 +49,7 @@ export function CompareCards({
         <ul className="relative mt-8 space-y-4 text-lg">
           {right.items.map((item) => (
             <li key={item} className="flex gap-3">
-              <CheckIcon className="mt-1.5 h-4 w-4 shrink-0 text-sky" />
+              <CheckIcon className="mt-1.5 h-4 w-4 shrink-0 text-silver" />
               <span>
                 <span className="sr-only">{upside}: </span>
                 {item}

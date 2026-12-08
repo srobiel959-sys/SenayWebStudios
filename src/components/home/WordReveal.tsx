@@ -48,7 +48,7 @@ export function WordReveal({ text, className = "" }: { text: string; className?:
   return (
     <p ref={ref} className={className}>
       {words.map((word, i) => (
-        <span key={i} data-word className="transition-opacity duration-200">
+        <span key={i} data-word className="transition-opacity duration-200 ease-calm">
           {word}
           {i < words.length - 1 ? " " : ""}
         </span>

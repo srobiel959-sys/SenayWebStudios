@@ -3,7 +3,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { DemoGallery } from "@/components/demo/DemoGallery";
 import { PageHero } from "@/components/PageHero";
 import { getContent } from "@/content";
-import { demoGroups, demos, localizeDemo } from "@/content/demos";
+import { demoCopy } from "@/content/demo-copy";
+import { demoGroups, demos, demoViews, localizeDemo } from "@/content/demos";
 import { industryHref, type Lang } from "@/lib/routes";
 import { card, container, kicker } from "@/lib/ui";
 
@@ -11,11 +12,11 @@ export function DemosView({ lang }: { lang: Lang }) {
   const c = getContent(lang);
   return (
     <>
-      <PageHero title={c.demos.title} lead={c.demos.lead} />
+      <PageHero title={c.demos.title} lead={c.demos.lead} kicker={c.nav.demos} tone="navy" />
 
       <section aria-label={c.demos.choose} className="py-14 sm:py-28">
         <div className={container}>
-          <DemoGallery lang={lang} labels={c.demos} />
+          <DemoGallery lang={lang} items={demoViews(lang)} copy={demoCopy(lang)} labels={c.demos} />
         </div>
       </section>
 
@@ -37,7 +38,7 @@ export function DemosView({ lang }: { lang: Lang }) {
                         <li key={d.slug}>
                           <Link
                             href={industryHref(lang, d.slug)}
-                            className="group flex items-center justify-between gap-4 py-3 transition-colors hover:text-accent"
+                            className="group flex items-center justify-between gap-4 py-3 transition-colors hover:text-navy"
                           >
                             <span>
                               <span className="font-medium">{d.label[lang]}</span>
@@ -45,7 +46,7 @@ export function DemosView({ lang }: { lang: Lang }) {
                             </span>
                             <span
                               aria-hidden="true"
-                              className="text-ink-muted transition-[translate,color] group-hover:translate-x-1 group-hover:text-accent"
+                              className="text-ink-muted transition-[translate,color] duration-200 ease-calm group-hover:translate-x-1 group-hover:text-navy motion-reduce:group-hover:translate-x-0"
                             >
                               →
                             </span>

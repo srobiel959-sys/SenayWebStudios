@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { ArrowCircle, CheckIcon } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/motion";
 import { getContent } from "@/content";
 import { href, type Lang } from "@/lib/routes";
 import { card, btnArrow, btnSecondary, container, kicker } from "@/lib/ui";
@@ -12,7 +12,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
   const { services } = c;
   return (
     <>
-      <PageHero title={services.title} lead={services.lead}>
+      <PageHero title={services.title} lead={services.lead} kicker={c.nav.services}>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
           <Link href={href(lang, "contact")} className={btnArrow}>
             {c.hero.primaryCta}
@@ -40,7 +40,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
                       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                         {item.includes.map((inc) => (
                           <li key={inc} className="flex gap-3">
-                            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-navy" />
                             {inc}
                           </li>
                         ))}

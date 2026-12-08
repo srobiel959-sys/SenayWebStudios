@@ -4,7 +4,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { PricingCards } from "@/components/PricingCards";
-import { Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getContent } from "@/content";
 import type { Lang } from "@/lib/routes";
@@ -17,7 +17,7 @@ export function PricingView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={pricingFaqSchema(lang)} />
-      <PageHero title={pricing.title} lead={pricing.lead} />
+      <PageHero title={pricing.title} lead={pricing.lead} kicker={c.nav.pricing} tone="navy" />
 
       <section aria-labelledby="pakker-tittel" className="py-14 sm:py-28">
         <div className={container}>

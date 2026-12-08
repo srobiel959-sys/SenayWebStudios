@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Content } from "@/content";
+import { money, type Content } from "@/content";
 import { href, type Lang } from "@/lib/routes";
 import { btnArrowLight } from "@/lib/ui";
 import { ArrowCircle, CheckIcon } from "./Icons";
@@ -8,7 +8,7 @@ import { ArrowCircle, CheckIcon } from "./Icons";
 
 function ShieldIcon() {
   return (
-    <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-sky" aria-hidden="true">
+    <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-silver" aria-hidden="true">
       <path d="M10 2.5 4 5v4.5c0 3.7 2.6 6.6 6 8 3.4-1.4 6-4.3 6-8V5l-6-2.5Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="m7.5 10 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
@@ -17,8 +17,9 @@ function ShieldIcon() {
 
 export function PricingCards({ lang, c }: { lang: Lang; c: Content }) {
   const b = c.pricing.bundle;
-  // Norsk skrives «4 599 kr», engelsk «NOK 4,599».
-  const currency = <span className="text-base font-normal text-cream-muted">{c.ui.kr}</span>;
+  // Norsk skrives «4 599 kr», engelsk «NOK 4,599», og de andre språkene med valutaen etter tallet.
+  const m = money(lang);
+  const currency = <span className="text-base font-normal text-cream-muted">{m.unit}</span>;
   return (
     <div className="relative overflow-hidden rounded-3xl bg-navy text-cream">
       <div className="relative grid lg:grid-cols-12">
@@ -32,19 +33,23 @@ export function PricingCards({ lang, c }: { lang: Lang; c: Content }) {
           <ol className="mt-10 grid gap-px overflow-hidden rounded-[1.5rem] border border-white/15 bg-white/15 sm:grid-cols-3">
             {b.steps.map((step, i) => (
               <li key={step.label} className="relative bg-navy-soft p-6">
-                <span className="text-sm font-medium text-sky">
+                <span className="text-sm font-medium text-silver">
                   {c.ui.step} {i + 1}
                 </span>
                 <p className="mt-3 flex items-baseline gap-1.5 font-display text-4xl tracking-tight">
-                  {lang === "en" ? currency : null}
+                  {m.prefix ? currency : null}
                   {step.price}
-                  {lang === "en" ? null : currency}
+                  {m.prefix ? null : currency}
                 </p>
                 <p className="mt-2 font-medium">{step.label}</p>
                 <p className="mt-2 text-sm leading-relaxed text-cream-muted">{step.note}</p>
               </li>
             ))}
           </ol>
+          {/* Mva-status og domenet ved prisene (money i shared.ts, domainNote i innholdet). */}
+          <p className="mt-4 text-sm text-cream-muted">
+            {m.vat} {c.pricing.domainNote}
+          </p>
 
           <Link href={href(lang, "contact")} className={`${btnArrowLight} mt-10`}>
             {b.cta}
@@ -68,7 +73,7 @@ export function PricingCards({ lang, c }: { lang: Lang; c: Content }) {
                 <ul className="mt-3 space-y-2.5">
                   {group.items.map((item) => (
                     <li key={item} className="flex gap-3 text-cream-muted">
-                      <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-sky" />
+                      <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-silver" />
                       <span className="text-cream">{item}</span>
                     </li>
                   ))}

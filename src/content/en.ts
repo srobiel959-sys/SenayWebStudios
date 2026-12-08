@@ -1,7 +1,12 @@
 // English content. Same shape as no.ts (enforced by the Content type).
 
 import type { Content } from "./no";
-import { draftDays, lighthouse, prices, pricesEn } from "./shared";
+import { brand, draftDays, lighthouse, money } from "./shared";
+
+// Prices written the English way: «NOK 4,599», «NOK 799/mo».
+const m = money("en");
+/** Ved prisene: kunden kjøper og betaler domenet selv, og Frontdor setter det opp gratis (Senays beslutning 08.12.2026). */
+const domainNote = "You buy and pay for the domain yourself, and we set it up for free.";
 
 // "2026-11-15" → "15 November 2026"
 const measuredDate = new Date(`${lighthouse.measured}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -13,9 +18,9 @@ const measuredDate = new Date(`${lighthouse.measured}T12:00:00Z`).toLocaleDateSt
 
 export const en: Content = {
   site: {
-    tagline: "Websites for small and large businesses",
+    tagline: brand.tagline.en,
     description:
-      `Senay Studio builds fast websites for businesses. We build your website for free. If you are happy, you pay NOK ${pricesEn.website} when it goes live and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
+      `${brand.name} builds fast websites for businesses ${brand.area.en}. We build your website for free. If you are happy, you pay ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in.`,
     locale: "en_GB",
   },
 
@@ -33,14 +38,15 @@ export const en: Content = {
 
   ui: {
     skipToContent: "Skip to content",
-    homeLabel: "Senay Studio, home",
+    homeLabel: `${brand.name}, home`,
     mainMenu: "Main menu",
     mobileMenu: "Mobile menu",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     requestQuote: "Get a free draft",
     requestQuoteShort: "Free draft",
-    switchLanguageLabel: "Switch to Norwegian",
+    language: "Language",
+    chooseLanguage: "Choose language",
     readMore: "Read more",
     getInTouch: "Get in touch",
     footerPages: "Pages",
@@ -48,6 +54,7 @@ export const en: Content = {
     sendInquiry: "Send an enquiry →",
     footerMenu: "Footer menu",
     orgNr: "Org. no.",
+    sellerHeading: "Business details",
     startHere: "Start here",
     youGet: "You get",
     you: "You",
@@ -58,15 +65,13 @@ export const en: Content = {
     whatsIncluded: "What's included",
     downside: "Downside",
     upside: "Upside",
-    kr: "NOK",
-    perMonthShort: "NOK/mo",
-    oneTime: "NOK",
     questions: "Questions",
     whatYouWonder: "Common questions",
   },
 
   meta: {
-    home: { title: "Senay Studio – Websites for small and large businesses", description: "" },
+    // TODO: engelsk tittel er en oversettelse, ikke bekreftet av eieren.
+    home: { title: `${brand.name} – websites for businesses ${brand.area.en}`, description: "" },
     why: {
       title: "Why a website",
       description:
@@ -86,27 +91,28 @@ export const en: Content = {
     },
     pricing: {
       title: "Pricing",
-      description: `One package: NOK 0 to build your website, NOK ${pricesEn.website} when it goes live and NOK ${pricesEn.hosting}/mo for hosting and maintenance. No lock-in.`,
+      description: `One package: ${m.zero} to build your website, ${m.website} when it goes live and ${m.perMonth} for hosting and maintenance. No lock-in.`,
     },
     about: {
       title: "About",
       description:
-        "Senay Studio builds fast websites for businesses. You deal with the same person all the way.",
+        `${brand.name} builds fast websites for businesses ${brand.area.en}. You deal with the same person all the way.`,
     },
     contact: {
       title: "Contact",
       description: "Tell us briefly about your business and we'll get in touch about your new website.",
     },
-    privacy: { title: "Privacy", description: "How Senay Studio handles personal data." },
+    privacy: { title: "Privacy", description: `How ${brand.name} handles personal data.` },
   },
 
   hero: {
-    title: "Customers google you.",
-    titleAccent: "What do they find?",
+    title: brand.tagline.en,
+    question: "Customers google you. What do they find?",
     lead: "Type the name of your business and see what your website could look like.",
     primaryCta: "Get a free draft",
     secondaryCta: "See how it works",
     scrollHint: "Scroll down",
+    reassurance: `${m.zero} for the draft · Usually ready within ${draftDays} business days · No lock-in`,
   },
   builder: {
     nameLabel: "Business name",
@@ -118,15 +124,15 @@ export const en: Content = {
     steps: ["Design", "Text", "Mobile", "Done"],
     srPreview: "Preview of the website for {navn}.",
     doneTitle: "This is a quick sketch.",
-    doneText: `We build the real website for free within ${draftDays} business days.`,
-    doneCta: "Build my website",
+    doneText: `We build the real website for free, usually within ${draftDays} business days.`,
+    doneCta: "Get this as a free draft",
     contactMessage: "I would like a website like the sketch for {bransje}.",
   },
   industry: {
     eyebrow: "Websites for {bransje}",
     title: "Websites for {bransje}",
-    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: NOK ${pricesEn.website} at launch and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
-    metaDescription: `Websites for {bransje}: free draft within ${draftDays} business days, NOK ${pricesEn.website} at launch and NOK ${pricesEn.hosting}/mo. No lock-in, and you own the site.`,
+    lead: `We build your website for free. You usually get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in. ${m.vat}`,
+    metaDescription: `Websites for {bransje}: free draft, usually within ${draftDays} business days, ${m.website} when it goes live and ${m.perMonth}. No lock-in, and you own the site.`,
     primaryCta: "Get a free draft",
     needsTitle: "What your website should have",
     needsLead: "This is what customers look for when they find you on Google. We build it in from the start.",
@@ -147,7 +153,7 @@ export const en: Content = {
     },
   },
   proof: {
-    title: "The scores for this website",
+    title: "How fast is this page? We measured it.",
     lead: "We measure the websites we build with Google Lighthouse. This is how the page you are reading scores.",
     outOf: "out of 100",
     labels: { performance: "Performance", accessibility: "Accessibility", bestPractices: "Best practices", seo: "SEO" },
@@ -174,21 +180,30 @@ export const en: Content = {
   },
 
   statement: "When people need what you offer, they search first. What they find decides who they call.",
+  // TODO: engelsk slagord er ikke bestemt (se brand.ts). Vises ikke før det finnes.
+  slogan: brand.slogan.en,
+
+  personal: {
+    priceTitle: "What the website for {navn} costs",
+    ctaTitle: "Get a free draft of the website for {navn}",
+    progressLead: "You've already taken the first step.",
+    progressSteps: ["Sketch", "Free draft", "Live"],
+  },
 
   numbers: {
     title: "What it costs",
     items: [
-      { value: 0, suffix: "", prefix: "NOK ", label: "to build your website" },
-      { value: Number(prices.website.replace(/\s/g, "")), suffix: "", prefix: "NOK ", label: "when it goes live" },
-      { value: Number(prices.hosting), suffix: "/mo", prefix: "NOK ", label: "for hosting and changes" },
+      { value: 0, prefix: m.prefix, suffix: m.suffix, label: "to build your website" },
+      { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "when it goes live" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for hosting and small changes" },
     ],
-    note: "No lock-in. You own the website.",
+    note: `No lock-in. You own the website. ${m.vat} ${domainNote}`,
     link: "See what's included",
   },
 
   demos: {
     title: "Example websites",
-    homeTitle: "Examples from 30 industries",
+    homeTitle: "Find your industry among 30 examples",
     homeLead: "The businesses are fictional. Your website is built from scratch.",
     lead: "Pick an industry. The businesses are fictional, and your website is built from scratch.",
     all: "All",
@@ -196,8 +211,11 @@ export const en: Content = {
     choose: "Choose an industry",
     showing: "Showing the example for",
     fictional: "Example, fictional business",
+    /** Merket i nettleserlinja over hver forhåndsvisning. */
+    badge: "Example",
     allExamples: "See all examples",
-    bannerText: "This is an example made by Senay Studio. The business is fictional.",
+    random: "Show me a random example",
+    bannerText: `This is an example made by ${brand.name}. The business is fictional.`,
     bannerCta: "Want a website like this?",
     backToExamples: "← All examples",
     count: "industries",
@@ -218,16 +236,16 @@ export const en: Content = {
     },
     us: {
       label: "",
-      title: "Senay Studio",
+      title: `${brand.name}`,
       items: [
-        "NOK 0 to get started",
-        `First draft within ${draftDays} business days`,
+        `${m.zero} to get started`,
+        `First draft, usually within ${draftDays} business days`,
         "You see the result before you pay",
         "No lock-in, no hidden fees",
         "You own the website, domain and content",
       ],
     },
-    note: `We build your website for free. You pay NOK ${pricesEn.website} only when it goes live, and then NOK ${pricesEn.hosting}/mo for hosting.`,
+    note: `We build your website for free. You pay ${m.website} only when it goes live, and then ${m.perMonth} for hosting. ${m.vat}`,
     cta: "Get a free draft",
   },
 
@@ -268,7 +286,7 @@ export const en: Content = {
       ],
     },
     with: {
-      title: "With a website from Senay Studio",
+      title: `With a website from ${brand.name}`,
       items: [
         "You show up when customers search",
         "A tidy first impression",
@@ -301,8 +319,8 @@ export const en: Content = {
       },
       {
         title: "Hosting and maintenance",
-        text: "We keep the website live and up to date, and make the changes you ask for. The website is still yours.",
-        includes: ["Hosting and uptime", "Security updates", "Changes whenever you need them"],
+        text: "We keep the website live and up to date, and make small changes to text and images, up to 1 hour a month. Larger jobs are priced separately. The website is still yours.",
+        includes: ["Hosting and uptime", "Security updates", "Small changes, up to 1 hour a month"],
       },
     ],
   },
@@ -320,7 +338,7 @@ export const en: Content = {
       },
       {
         title: "Free draft",
-        text: `Within ${draftDays} business days you get a first draft of your website. It is free and commits you to nothing.`,
+        text: `You get a first draft of your website, usually within ${draftDays} business days. It is free and commits you to nothing.`,
         you: "Look at the draft and tell us what to change.",
         we: "Make the draft and adjust it until you are happy.",
       },
@@ -341,9 +359,10 @@ export const en: Content = {
 
   pricing: {
     title: "What it costs",
-    lead: `We build your website for free. If you are happy, you pay NOK ${pricesEn.website} when it goes live, and then NOK ${pricesEn.hosting} a month for hosting and maintenance. No lock-in.`,
+    domainNote,
+    lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.perMonth} for hosting and maintenance. No lock-in. ${m.vat}`,
     packagesHeading: "The package",
-    note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first.",
+    note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first. We only sell to businesses with an organisation number.",
     faqTitle: "Questions about price",
     bundle: {
       name: "Website + hosting",
@@ -352,22 +371,22 @@ export const en: Content = {
         "We build your website for free and take care of hosting afterwards.",
       steps: [
         { price: "0", label: "to build your website", note: "You see the result before you pay" },
-        { price: pricesEn.website, label: "when the website goes live", note: "One-off payment, only if you are happy" },
-        { price: pricesEn.hosting, label: "per month", note: "Hosting and maintenance · less than NOK 27 a day" },
+        { price: m.websiteNumber, label: "when the website goes live", note: "One-off payment, only if you are happy" },
+        { price: m.hostingNumber, label: "per month", note: "Hosting and maintenance · no lock-in" },
       ],
       guarantee: {
         title: "You own the website",
-        text: "If you cancel, you take the domain, texts and images with you, and we help you move.",
+        text: "If you cancel, you get the domain, texts, images and a copy of the finished site. We hand it over free within 14 days.",
       },
       featuresTitle: "What's included",
       featureGroups: [
         {
           title: "The website",
-          items: [`First draft within ${draftDays} business days`, "A design made for you, in your colours", "Works on mobile, tablet and desktop", "Contact form"],
+          items: [`First draft, usually within ${draftDays} business days`, "A design made for you, in your colours", "Works on mobile, tablet and desktop", "Contact form"],
         },
         {
           title: "Hosting and security",
-          items: ["Basic search engine optimisation", "Hosting and uptime", "Security updates", "Changes whenever you need them"],
+          items: ["Basic search engine optimisation", "Hosting and uptime", "Security updates", "Small changes, up to 1 hour a month"],
         },
         {
           title: "You and us",
@@ -379,11 +398,11 @@ export const en: Content = {
     faq: [
       {
         q: "How much does it cost?",
-        a: `It costs NOK 0 to have your website built. If you are happy and want it live, you pay NOK ${pricesEn.website} once, and then NOK ${pricesEn.hosting} a month for hosting and maintenance. No lock-in.`,
+        a: `It costs ${m.zero} to have your website built. If you are happy and want it live, you pay ${m.website} once, and then ${m.perMonth} for hosting and maintenance. No lock-in. ${m.vat}`,
       },
       {
-        q: `What do I get for NOK ${pricesEn.hosting} a month?`,
-        a: "Hosting, security updates and the changes you need. Let us know and we'll take care of it.",
+        q: `What do I get for ${m.perMonth}?`,
+        a: "Hosting, security updates and small changes to text and images, up to 1 hour a month. Let us know and we'll take care of it. Larger jobs are priced separately.",
       },
       {
         q: "What if I'm not happy?",
@@ -395,26 +414,58 @@ export const en: Content = {
       },
       {
         q: "Is there anything extra?",
-        a: `No. NOK ${pricesEn.website} when the site goes live and NOK ${pricesEn.hosting} a month. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it.`,
+        a: `Not to us: ${m.website} when the site goes live and ${m.perMonth}, and that's it. ${domainNote} If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it. ${m.vat}`,
       },
       {
         q: "Can I cancel?",
-        a: "Yes, whenever you like. There is no lock-in on the monthly price. If you cancel, you take the domain, texts and images with you, and we help you move the website.",
+        a: "Yes, whenever you like. There is no lock-in on the monthly price. If you cancel, you take the domain, texts, images and a copy of the finished site with you, to keep using. We hand it over free within 14 days.",
       },
     ],
   },
 
+  // «[fyll inn: …]» are blanks only Senay can fill in (see no.ts). Never in `paragraphs` (the chat answer).
   about: {
-    title: "About Senay Studio",
-    sectionLabel: "About Senay Studio",
+    title: `About ${brand.name}`,
+    sectionLabel: "Who we are",
+    kicker: `About ${brand.name}`,
+    heading: "I build websites that make it easy to choose you.",
+    lead: `${brand.name} is a small agency with one person behind it: me, Senay. I design and build every website myself, and I'm the one you talk to all the way.`,
+    portraitAlt: `Senay, who runs ${brand.name}`,
+    portraitCaption: `Designer and owner of ${brand.name}`,
+    purpose: {
+      kicker: `Why ${brand.name} exists`,
+      title: "Your website is the front door to your business.",
+      paragraphs: [
+        "Before anyone calls, books or walks in, they have usually seen your website. It is the first impression, and it should be as good as the business behind it.",
+        `That is why it's called ${brand.name}. My job is to build that door: a fast, clear website that gets people in touch, at a price you know up front and with no lock-in.`,
+      ],
+    },
+    story: {
+      kicker: "Who's behind it",
+      title: "Hi, I'm Senay.",
+      paragraphs: [
+        `I started ${brand.name} because [fyll inn: why you started, in English, for example something you saw at businesses around you].`,
+        "[fyll inn: your background in English, for example education, work or how you learned to build websites.]",
+        "I design and build every website myself, from the first sketch until it goes live. If you send a message, I'm the one who answers.",
+      ],
+      signature: "Senay",
+    },
+    factsTitle: "In short",
+    facts: [
+      { label: "Based in", value: "[fyll inn: town or place]" },
+      { label: "Background", value: "[fyll inn: in short, for example education or trade]" },
+      { label: "Started", value: "[fyll inn: year]" },
+      { label: "Serves", value: `Businesses ${brand.area.en}` },
+    ],
+    emailLabel: "Email",
     paragraphs: [
-      "Senay Studio builds websites for businesses. A good website loads fast and says clearly what you offer. It rarely needs more.",
-      "When you work with us, you talk directly to the person who designs and builds your site. When you ask something, the answer comes from the person doing the work.",
+      `${brand.name} builds websites for businesses ${brand.area.en}. A good website loads fast and says clearly what you offer. It rarely needs more.`,
+      `Senay, who owns ${brand.name}, designs and builds every website. When you work with us, Senay is the person you talk to. When you ask something, the answer comes from the person doing the work.`,
     ],
     valuesHeading: "How we work",
     values: [
       { title: "One contact", text: "You talk to the same person from the first conversation to launch, and afterwards." },
-      { title: "A known price", text: "NOK 0 to build your website, no lock-in and no hidden fees." },
+      { title: "A known price", text: `${m.zero} to build your website, no lock-in and no hidden fees. ${domainNote}` },
       { title: "Measured quality", text: "We measure speed and accessibility on everything we build before it goes live." },
     ],
   },
@@ -434,7 +485,7 @@ export const en: Content = {
     },
     {
       q: "How do we get started?",
-      a: `Send a message through the contact page or by email. We'll have a chat, and within ${draftDays} business days you'll get a free draft.`,
+      a: `Send a message through the contact page or by email. We'll have a chat, and usually within ${draftDays} business days you'll get a free draft.`,
     },
   ],
 
@@ -446,7 +497,7 @@ export const en: Content = {
     nextSteps: [
       { title: "You send a message", text: "Through the form or by email. A couple of sentences is enough." },
       { title: "We get in touch", text: "We have a chat about what you need. It commits you to nothing." },
-      { title: "You get a free draft", text: `Within ${draftDays} business days. You pay nothing until you want the site live.` },
+      { title: "You get a free draft", text: `Usually within ${draftDays} business days. You pay nothing until you want the site live.` },
     ],
     form: {
       company: "Company",
@@ -456,10 +507,17 @@ export const en: Content = {
       message: "What do you need help with?",
       submit: "Get a free draft",
       sending: "Sending …",
-      sentButton: "Sent",
       contactInvalid: "Enter an email address (name@company.com) or a phone number with at least 8 digits.",
-      sent: "Thank you! We have received your enquiry and will be in touch soon.",
-      sentMailto: "Thank you! Your email app should now open with the message ready to send.",
+      // Takk-panelet når meldingen er sendt (ContactForm): {navn} er fornavnet fra skjemaet.
+      thanks: "Thank you!",
+      thanksName: "Thank you, {navn}!",
+      thanksLabel: "What happens next",
+      thanksSteps: [
+        "Senay will usually contact you within 1 business day",
+        `Free draft, usually within ${draftDays} business days`,
+        "You decide whether the site goes live",
+      ],
+      sentMailto: "Your email app opens with the message ready. It is not sent until you press Send there.",
       error: "Something went wrong and the message was not sent. Try again, or send us an email.",
       fallback: "You can also send the message directly to",
       copy: "Copy email address",
@@ -474,19 +532,19 @@ export const en: Content = {
 
   cta: {
     title: "Get a free draft of your website",
-    lead: `NOK 0 to build it. NOK ${pricesEn.website} when it goes live, and NOK ${pricesEn.hosting}/mo for hosting. No lock-in.`,
+    lead: `${m.zero} to build it. ${m.website} when it goes live, and ${m.perMonth} for hosting. No lock-in. ${m.vat}`,
     primary: "Get a free draft",
     secondary: "See what's included",
   },
 
   chat: {
     open: "Ask us",
-    openLabel: "Open chat with Senay Studio's assistant",
+    openLabel: `Open chat with ${brand.name}'s assistant`,
     close: "Close chat",
     title: "Ask about websites",
     subtitle: "Assistant · replies instantly",
     welcome:
-      "Hi! I'm Senay Studio's assistant. Ask about price, domains, Google or design, and I'll answer right away.",
+      `Hi! I'm ${brand.name}'s assistant. Ask about price, domains, Google or design, and I'll answer right away.`,
     suggestions: ["What does a website cost?", "How do I show up on Google?", "Do I need my own domain?"],
     placeholder: "Type your question …",
     send: "Send",
@@ -504,7 +562,7 @@ export const en: Content = {
     sections: [
       {
         title: "Who is responsible",
-        text: "Senay Studio is responsible for processing personal data on this website. You can reach us at the email address at the bottom of the page.",
+        text: `${brand.name} is responsible for processing personal data on this website. You can reach us at the email address at the bottom of the page.`,
       },
       {
         title: "What we collect",
@@ -528,7 +586,11 @@ export const en: Content = {
       },
       {
         title: "Your rights",
-        text: "You can request access to, correction of or deletion of the data we hold about you. If you believe we process your data unlawfully, you can complain to the Norwegian Data Protection Authority (Datatilsynet).",
+        text: "You can request access to, correction of or deletion of the data we hold about you. If you believe we process your data unlawfully, you can complain to the data protection authority in the country where you live, or to the Norwegian Data Protection Authority (Datatilsynet).",
+      },
+      {
+        title: "The name in the preview",
+        text: "If you type your business name in the preview on the home page, it is stored only in your browser until you close the tab, so we can show it again further down and fill in the contact form. It is not sent to us.",
       },
     ],
   },

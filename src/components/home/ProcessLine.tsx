@@ -45,7 +45,7 @@ export function ProcessLine({ steps }: { steps: Step[] }) {
   }, []);
 
   return (
-    <ol ref={ref} className="process-line relative space-y-14 pl-14 sm:pl-20">
+    <ol ref={ref} className="process-line relative space-y-9 pl-14 sm:space-y-12 sm:pl-20">
       <span className="absolute bottom-2 left-[1.1rem] top-2 w-px bg-line sm:left-[1.6rem]" aria-hidden="true">
         <span
           ref={fillRef}
@@ -59,8 +59,8 @@ export function ProcessLine({ steps }: { steps: Step[] }) {
             {String(i + 1).padStart(2, "0")}
           </span>
           <div className="process-body">
-            <h3 className="font-display text-3xl sm:text-4xl">{step.title}</h3>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-ink-muted">{step.text}</p>
+            <h3 className="font-display text-2xl sm:text-4xl">{step.title}</h3>
+            <p className="mt-2 max-w-xl leading-relaxed text-ink-muted sm:mt-3 sm:text-lg">{step.text}</p>
           </div>
         </li>
       ))}

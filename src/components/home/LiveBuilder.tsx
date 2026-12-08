@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/content";
-import { demoGroups, demos, industryPhrase, localizeDemo } from "@/content/demos";
+import type { DemoCopy } from "@/content/demo-copy";
+import { demoGroups, type DemoView } from "@/content/demo-groups";
 import type { Lang } from "@/lib/routes";
+import { saveSketch } from "@/lib/sketch";
 import { btnArrow } from "@/lib/ui";
-import { DemoSite } from "../demo/DemoSite";
+import { DemoPreview } from "../demo/DemoPreview";
+import { PreviewBar } from "../demo/PreviewBar";
 import { ScaledPreview } from "../demo/ScaledPreview";
 import { ArrowCircle } from "../Icons";
 
@@ -18,6 +21,15 @@ const MAX_NAME = 40;
 /** Tid per byggesteg. */
 const STEP_MS = 420;
 
+/** Toppdomene og «din bedrift» i adressefeltet, per språk. */
+const address: Record<Lang, { tld: string; fallback: string }> = {
+  no: { tld: "no", fallback: "dinbedrift" },
+  en: { tld: "no", fallback: "yourbusiness" },
+  sv: { tld: "se", fallback: "dittforetag" },
+  da: { tld: "dk", fallback: "ditfirma" },
+  fi: { tld: "fi", fallback: "yrityksesi" },
+};
+
 /** «Bjørn Rør AS» → «bjornror.no»: brukes i adressefeltet i forhåndsvisningen. */
 export function domainFor(name: string, lang: Lang = "no") {
   const base = name
@@ -27,27 +39,37 @@ export function domainFor(name: string, lang: Lang = "no") {
     .replace(/å/g, "a")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/\b(as|asa|ans|da|enk)\b/g, "")
+    // Selskapsformer: norske (AS, ENK …), svenske (AB, HB), danske (ApS, A/S, IVS) og finske (Oy, Tmi, Ky).
+    .replace(/\b(as|asa|ans|da|enk|ab|hb|kb|aps|ivs|oy|oyj|tmi|ky|ay)\b/g, "")
     .replace(/[^a-z0-9]/g, "")
     .slice(0, 30);
-  return `${base || (lang === "en" ? "yourbusiness" : "dinbedrift")}.no`;
+  return `${base || address[lang].fallback}.${address[lang].tld}`;
 }
 
 type Labels = Content["builder"];
 
 export function LiveBuilder({
   lang,
+  items,
+  copy,
   labels,
   fictionalLabel,
+  exampleBadge,
   contactPath,
 }: {
   lang: Lang;
+  /** Alle eksemplene, ferdig oversatt på serveren (demoViews). Byggeren laster aldri demos.ts selv. */
+  items: DemoView[];
+  /** Den faste teksten i eksemplene på språket (demoCopy). */
+  copy: DemoCopy;
   labels: Labels;
   fictionalLabel: string;
+  /** «Eksempel» i nettleserlinja. */
+  exampleBadge: string;
   contactPath: string;
 }) {
   const [name, setName] = useState("");
-  const [slug, setSlug] = useState(demos[0].slug);
+  const [slug, setSlug] = useState(items[0].slug);
   const [run, setRun] = useState(0);
   const [stage, setStage] = useState(-1);
   const [typing, setTyping] = useState(false);
@@ -68,17 +90,34 @@ export function LiveBuilder({
     return () => section.removeAttribute("data-building");
   }, [building]);
 
-  const chosen = demos.find((d) => d.slug === slug) ?? demos[0];
+  const chosen = items.find((d) => d.slug === slug) ?? items[0];
   const shownName = name.trim() || labels.fallbackName;
-  const demo = { ...localizeDemo(chosen, lang), name: shownName };
+  const demo = { ...chosen, name: shownName };
   const done = stage >= labels.steps.length - 1;
+
+  // Peak-end: på lave skjermer kan knappen havne under kanten når siden står ferdig. Den
+  // scrolles da så vidt inn, men bare hvis rammen fortsatt er i bildet (ingen trekking tilbake).
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const panel = doneRef.current;
+    const frame = panel?.closest(".build-frame");
+    if (!panel || !frame) return;
+    const f = frame.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    if (f.top < innerHeight && f.bottom > 0 && p.bottom > innerHeight) {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    }
+  }, [done, run]);
   // Rammen retter seg ut fra perspektivet så snart kunden tar byggeren i bruk.
   const active = typing || name !== "" || stage >= 0;
-  const contactHref = `${contactPath}?${new URLSearchParams({ bedrift: name.trim(), bransje: industryPhrase(chosen, lang) }).toString()}`;
+  const contactHref = `${contactPath}?${new URLSearchParams({ bedrift: name.trim(), bransje: chosen.phrase }).toString()}`;
 
   function build(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     timers.current.forEach(clearTimeout);
+    // Huskes i nettleseren, så navnet kan vises igjen lenger ned og i kontaktskjemaet (src/lib/sketch.ts).
+    saveSketch({ name, industry: chosen.phrase, lang });
     setRun((r) => r + 1);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -95,7 +134,7 @@ export function LiveBuilder({
     <div className="w-full">
       <form
         onSubmit={build}
-        className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-[1.75rem] border border-line bg-white p-2 text-left shadow-[0_24px_60px_-30px_rgba(7,22,48,0.35)] sm:flex-row sm:items-center sm:rounded-full"
+        className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-[1.75rem] border border-line bg-white p-2 text-left shadow-[0_24px_60px_-30px_rgba(7,24,49,0.35)] sm:flex-row sm:items-center sm:rounded-full"
       >
         <label htmlFor={`${ids}-navn`} className="px-5 pt-2 text-xs font-medium text-ink-muted sm:sr-only">
           {labels.nameLabel}
@@ -122,11 +161,11 @@ export function LiveBuilder({
         >
           {demoGroups.map((g) => (
             <optgroup key={g.key} label={g[lang]}>
-              {demos
+              {items
                 .filter((d) => d.group === g.key)
                 .map((d) => (
                   <option key={d.slug} value={d.slug}>
-                    {d.label[lang]}
+                    {d.label}
                   </option>
                 ))}
             </optgroup>
@@ -145,28 +184,23 @@ export function LiveBuilder({
         </p>
         <div
           data-active={active ? "" : undefined}
-          className="build-frame relative rounded-[1.75rem] border border-line bg-sand/70 p-1.5 text-left shadow-[0_50px_120px_-50px_rgba(7,22,48,0.45)]"
+          className="build-frame relative rounded-[1.75rem] border border-line bg-sand/70 p-1.5 text-left shadow-[0_50px_120px_-50px_rgba(7,24,49,0.45)]"
         >
           <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
-            <div className="flex items-center gap-3 border-b border-line px-4 py-3" aria-hidden="true">
-              <span className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-navy/15" />
-              </span>
+            <PreviewBar badge={exampleBadge}>
               {/* Adressefeltet blinker kort hver gang navnet endres (secondary action). */}
               <span
                 key={name ? domainFor(name, lang) : "tom"}
+                aria-hidden="true"
                 className={`min-w-0 flex-1 truncate rounded-full bg-sand px-3 py-1 text-center text-xs text-ink-muted ${name ? "url-flash" : ""}`}
               >
                 {domainFor(name, lang)}
               </span>
-              <span className="w-[2.625rem]" />
-            </div>
+            </PreviewBar>
             {/* Pose til pose: hvert byggesteg gir forhåndsvisningen en egen positur (globals.css). */}
             <div className="build-stage" data-stage={building ? stage : undefined}>
               <ScaledPreview id={`${slug}-${run}`}>
-                <DemoSite demo={demo} lang={lang} fictionalLabel={fictionalLabel} caret={typing} />
+                <DemoPreview d={demo} copy={copy} lang={lang} fictional={fictionalLabel} caret={typing} />
               </ScaledPreview>
             </div>
           </div>
@@ -190,7 +224,8 @@ export function LiveBuilder({
                 </ol>
               ) : (
                 <div
-                  className="build-done flex flex-col items-center gap-4 rounded-[1.5rem] border border-line bg-white/95 p-5 text-center shadow-[0_24px_60px_-24px_rgba(7,22,48,0.45)] backdrop-blur sm:flex-row sm:justify-between sm:text-left"
+                  ref={doneRef}
+                  className="build-done scroll-mb-20 flex flex-col items-center gap-4 rounded-[1.5rem] border border-line bg-white/95 p-5 text-center shadow-[0_24px_60px_-24px_rgba(7,24,49,0.45)] backdrop-blur sm:flex-row sm:justify-between sm:text-left"
                 >
                   <p className="text-balance">
                     <span className="font-medium">{labels.doneTitle}</span>{" "}

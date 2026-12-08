@@ -38,7 +38,7 @@ function SearchIcon() {
 function Favicon({ letter, tone = "muted" }: { letter: string; tone?: "muted" | "glow" }) {
   return (
     <span
-      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${
+      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold ${
         tone === "glow" ? "bg-[#3b82f6] text-white" : "bg-white/10 text-white/80"
       }`}
     >
@@ -50,12 +50,12 @@ function Favicon({ letter, tone = "muted" }: { letter: string; tone?: "muted" | 
 function Result({ name, url, text }: { name: string; url: string; text: string }) {
   return (
     <div className="h-full rounded-2xl px-3.5 py-3">
-      <p className="flex items-center gap-2 text-[11px] text-white/55">
+      <p className="flex items-center gap-2 text-[0.6875rem] text-white/55">
         <Favicon letter={name.charAt(0)} />
         {url}
       </p>
-      <p className="mt-1.5 text-[15px] leading-tight text-[#8ab4f8]">{name}</p>
-      <p className="mt-1 truncate text-[12px] text-white/55">{text}</p>
+      <p className="mt-1.5 text-[0.9375rem] leading-tight text-[#8ab4f8]">{name}</p>
+      <p className="mt-1 truncate text-[0.75rem] text-white/55">{text}</p>
     </div>
   );
 }
@@ -70,11 +70,11 @@ function YouRow({ you, missingRef, foundRef, final = false }: {
   return (
     <div className="relative h-full">
       <div ref={missingRef} className="absolute inset-0 rounded-2xl px-3.5 py-3" style={final ? { opacity: 0 } : undefined}>
-        <p className="flex items-center gap-2 text-[11px] text-white/35">
+        <p className="flex items-center gap-2 text-[0.6875rem] text-white/35">
           <Favicon letter={you.name.charAt(0)} />—
         </p>
-        <p className="mt-1.5 text-[15px] leading-tight text-white/40">{you.name}</p>
-        <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#f28b82]">
+        <p className="mt-1.5 text-[0.9375rem] leading-tight text-white/40">{you.name}</p>
+        <p className="mt-1 flex items-center gap-1.5 text-[0.75rem] text-[#f28b82]">
           <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
           </svg>
@@ -86,12 +86,12 @@ function YouRow({ you, missingRef, foundRef, final = false }: {
         className="absolute inset-0 rounded-2xl bg-[#3b82f6]/12 px-3.5 py-3 shadow-[0_0_0_1px_rgba(59,130,246,0.6),0_0_32px_-4px_rgba(59,130,246,0.55)]"
         style={final ? undefined : { opacity: 0 }}
       >
-        <p className="flex items-center gap-2 text-[11px] text-white/70">
+        <p className="flex items-center gap-2 text-[0.6875rem] text-white/70">
           <Favicon letter={you.name.charAt(0)} tone="glow" />
           {you.url}
         </p>
-        <p className="mt-1.5 text-[15px] font-medium leading-tight text-white">{you.name}</p>
-        <p className="mt-1 truncate text-[12px] text-white/70">{you.text}</p>
+        <p className="mt-1.5 text-[0.9375rem] font-medium leading-tight text-white">{you.name}</p>
+        <p className="mt-1 truncate text-[0.75rem] text-white/70">{you.text}</p>
       </div>
     </div>
   );
@@ -181,19 +181,19 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
 
   const phone = (
     <div className="relative mx-auto w-[min(17.5rem,78vw)] sm:w-[21rem]" aria-hidden="true">
-      <div className="relative rounded-[3rem] border border-navy/10 bg-gradient-to-b from-[#1c2740] to-[#0b1220] p-2 shadow-[0_40px_100px_-30px_rgba(7,22,48,0.55)]">
+      <div className="relative rounded-[3rem] border border-navy/10 bg-gradient-to-b from-[#1c2740] to-[#0b1220] p-2 shadow-[0_40px_100px_-30px_rgba(7,24,49,0.55)]">
         <div className="relative overflow-hidden rounded-[2.5rem] bg-[#0b1220] px-3.5 pb-5 pt-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] sm:pb-6 sm:pt-11">
           <span className="absolute left-1/2 top-3 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
-          <div className="flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] px-4 py-3 text-[14px] text-white">
+          <div className="flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] px-4 py-3 text-[0.875rem] text-white">
             <SearchIcon />
             <span className="min-w-0 flex-1 truncate">
               <span ref={queryRef}>{scrub ? "" : story.query}</span>
               <span ref={caretRef} className="ml-px inline-block translate-y-0.5" style={scrub ? undefined : { opacity: 0 }}>
-                <span className="block h-4 w-px animate-pulse bg-white" />
+                <span className="block h-4 w-px animate-[caret-blink_1s_steps(1)_3] bg-white motion-reduce:animate-none" />
               </span>
             </span>
           </div>
-          <p className="mt-3 flex gap-4 px-2 text-[11px] text-white/45">
+          <p className="mt-3 flex gap-4 px-2 text-[0.6875rem] text-white/45">
             {story.tabs.map((tab, i) => (
               <span key={tab} className={i === 0 ? "border-b border-white/70 pb-1 text-white/85" : undefined}>
                 {tab}
@@ -233,7 +233,7 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
           )}
         </div>
       </div>
-      <p className="mt-5 text-center text-xs text-ink-muted max-lg:hidden">{story.fictional}</p>
+      <p className="mt-5 text-center text-xs text-ink-muted">{story.fictional}</p>
     </div>
   );
 
@@ -243,7 +243,7 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
       id="slik"
       aria-labelledby={id}
       className="relative scroll-mt-0 border-t border-line"
-      style={scrub ? { height: "400vh" } : undefined}
+      style={scrub ? { height: "260vh" } : undefined}
     >
       <div className={scrub ? "sticky top-0 flex h-[100dvh] items-center overflow-hidden pb-4 pt-20 sm:pt-24" : "overflow-hidden py-14 sm:py-32"}>
         <div className={`${container} grid items-center gap-6 sm:gap-10 lg:grid-cols-[1fr_auto] lg:gap-24`}>
@@ -255,7 +255,7 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
               {/* Fremdriftslinje */}
               {scrub && (
                 <span className="relative hidden w-px shrink-0 bg-line lg:block" aria-hidden="true">
-                  <span ref={fillRef} className="absolute inset-0 origin-top bg-accent" style={{ transform: "scaleY(0)" }} />
+                  <span ref={fillRef} className="absolute inset-0 origin-top bg-navy" style={{ transform: "scaleY(0)" }} />
                 </span>
               )}
               <ol className={scrub ? "relative flex-1 space-y-7" : "space-y-5 sm:space-y-8"}>
@@ -263,10 +263,10 @@ export function GoogleStory({ story, id }: { story: Story; id: string }) {
                   const active = !scrub || i === step;
                   // Stegene som ikke er aktive, tones ned, men holder nok kontrast til å leses
                   // (grå etikett, og stor tekst på halv styrke: over 3:1 mot hvit bakgrunn).
-                  const fade = "transition-[opacity,color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]";
+                  const fade = "transition-[opacity,color] duration-[400ms] ease-calm";
                   return (
                     <li key={s.kicker} aria-current={scrub && active ? "step" : undefined}>
-                      <p className={`text-sm font-medium ${fade} ${active ? "text-accent" : "text-ink-muted"}`}>{s.kicker}</p>
+                      <p className={`text-sm font-medium ${fade} ${active ? "text-navy" : "text-ink-muted"}`}>{s.kicker}</p>
                       <p
                         className={`mt-2 max-w-lg text-balance font-display text-xl leading-snug sm:text-3xl lg:mt-3 lg:text-[2rem] ${fade} ${
                           active ? "opacity-100" : "opacity-50"

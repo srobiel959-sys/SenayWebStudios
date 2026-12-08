@@ -1,7 +1,7 @@
 // Lager en engangslenke til en forhåndsvisning (se src/proxy.ts).
 //
 //   node scripts/preview-link.mjs <forhåndsvisningens adresse> [side] [timer]
-//   node scripts/preview-link.mjs https://senaywebstudios-abc123.vercel.app /en 24
+//   node scripts/preview-link.mjs https://<prosjekt>-abc123.vercel.app /en 24
 //
 // Trenger samme database som forhåndsvisningen, i miljøvariablene
 // KV_REST_API_URL og KV_REST_API_TOKEN (eller UPSTASH_REDIS_REST_URL og UPSTASH_REDIS_REST_TOKEN).
@@ -17,7 +17,7 @@ const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TO
 const hours = Number(hoursArg);
 
 if (!base || !/^https?:\/\//.test(base)) {
-  console.error("Skriv inn adressen til forhåndsvisningen, for eksempel https://senaywebstudios-abc123.vercel.app");
+  console.error("Skriv inn adressen til forhåndsvisningen, for eksempel https://<prosjekt>-abc123.vercel.app");
   process.exit(1);
 }
 if (!url || !token) {

@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
-import { DemoSite } from "@/components/demo/DemoSite";
+import { DemoPreview } from "@/components/demo/DemoPreview";
+import { PreviewBar } from "@/components/demo/PreviewBar";
 import { ScaledPreview } from "@/components/demo/ScaledPreview";
 import { Faq } from "@/components/Faq";
 import { ArrowCircle, ArrowIcon, CheckIcon } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
 import { PricingCards } from "@/components/PricingCards";
-import { Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getContent } from "@/content";
-import { demos, getDemo, industryPhrase, type Demo } from "@/content/demos";
+import { demoCopy } from "@/content/demo-copy";
+import { demos, getDemo, getDemoView, industryPhrase, type Demo } from "@/content/demos";
 import { demoHref, href, industryHref, type Lang } from "@/lib/routes";
-import { card, btnArrow, btnSecondary, container, kicker } from "@/lib/ui";
+import { card, btnArrow, btnSecondary, container, kicker, press } from "@/lib/ui";
 
 // Egen side per bransje («Nettside for frisør»), laget for å bli funnet på Google.
 // All tekst er felles; bare bransjenavnet, eksemplet og listen over behov varierer.
@@ -24,7 +26,8 @@ export function fillIndustry(text: string, demo: Demo, lang: Lang) {
 
 export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
   const demo = getDemo(slug, lang);
-  if (!demo) notFound();
+  const view = getDemoView(slug, lang);
+  if (!demo || !view) notFound();
   const c = getContent(lang);
   const t = c.industry;
   const fill = (text: string) => fillIndustry(text, demo, lang);
@@ -32,7 +35,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
 
   return (
     <>
-      <PageHero title={fill(t.title)} lead={t.lead}>
+      <PageHero title={fill(t.title)} lead={t.lead} kicker={demo.label[lang]}>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
           <Link href={href(lang, "contact")} className={btnArrow}>
             {t.primaryCta}
@@ -54,7 +57,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
               <li key={need}>
                 <Reveal delay={(i % 2) * 90} className={`h-full`}>
                   <div className={`${card} flex h-full gap-3 p-6`}>
-                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-navy" />
                     <span className="font-medium">{need}</span>
                   </div>
                 </Reveal>
@@ -71,10 +74,11 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
               {t.exampleTitle}
             </h2>
           </Reveal>
-          <div className="mt-10 rounded-[1.75rem] border border-line bg-sand/70 p-1.5 shadow-[0_40px_100px_-50px_rgba(7,22,48,0.4)]">
+          <div className="mt-10 rounded-[1.75rem] border border-line bg-sand/70 p-1.5 shadow-[0_40px_100px_-50px_rgba(7,24,49,0.4)]">
             <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-white">
+              <PreviewBar badge={c.demos.badge} />
               <ScaledPreview id={demo.slug}>
-                <DemoSite demo={demo} lang={lang} fictionalLabel={c.demos.fictional} />
+                <DemoPreview d={view} copy={demoCopy(lang)} lang={lang} fictional={c.demos.fictional} />
               </ScaledPreview>
             </div>
           </div>
@@ -82,7 +86,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
             <p className="text-sm text-ink-muted">{t.exampleNote}</p>
             <Link href={demoHref(lang, demo.slug)} className="group -my-2 inline-flex min-h-11 shrink-0 items-center gap-2 font-medium">
               {t.openExample}
-              <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowIcon className="h-4 w-4 transition-transform duration-200 ease-calm group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" />
             </Link>
           </div>
         </div>
@@ -121,7 +125,7 @@ export function IndustryView({ lang, slug }: { lang: Lang; slug: string }) {
                 <li key={d.slug}>
                   <Link
                     href={industryHref(lang, d.slug)}
-                    className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm transition-colors duration-150 hover:border-navy/30 hover:bg-navy/5"
+                    className={`inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm hover:border-navy/30 hover:bg-navy/5 ${press}`}
                   >
                     {fillIndustry(t.eyebrow, d, lang)}
                   </Link>
