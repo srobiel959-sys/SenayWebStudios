@@ -267,3 +267,13 @@ Målt 04.12.2026 etter lanseringen i Norge (bare norsk og engelsk, ny H1, samme 
 Målt 04.12.2026 etter UX- og animasjonsfinpussen (samme oppsett): `/` 92 (92, 92, 92), `/en` 92, `/priser` 96, `/demo/frisor` 93. Tilgjengelighet, beste praksis og SEO er uendret.
 
 Målt 06.12.2026 etter premium-eksemplene (samme oppsett): `/` 95 (95, 95, 95), `/en` 95, `/priser` 96, `/demo/frisor` 93 (96, 93, 92), `/om` 96. Tilgjengelighet 100, beste praksis 100 og SEO 100 (69 på eksempelsidene, noindex med vilje). JavaScript ved oppstart: 184,4 kB på forsiden (ned fra 239,5), fordi eksempeldataene ikke lenger sendes til nettleseren. axe: 0 funn på 55 sider i 5 bredder og på alle 30 eksempelsidene; ingen sideveis scrolling fra 320 til 1440 px.
+
+Målt 08.12.2026 etter effektene (fx), mobil, median av tre, vekselvis med versjonen før (i parentes):
+- `/` 95 (94);
+- `/demo/frisor` 92 (92);
+- `/demo/neglsalong` 95 (92);
+- `/demo/tannlege` 93 (92);
+- `/demo/pizzeria` 86 (88; spredning 86–95 i begge);
+- `/demo/restaurant` 79 (79).
+
+Effektene endrer ikke tallene; pizzeria og restaurant var under 90 fra før (se OVERLEVERING, del 5). JavaScript ved oppstart: 200,6 kB på `/` (200,5) og 188,4 kB på eksempelsidene (187,9); selve effektene lastes bare på PC, etter at siden er ferdig. axe: 0 funn på alle 30 eksempelsidene (PC med effekter og mobil); ingen sideveis scrolling fra 320 til 1440 px; `fx-check --all`: alt i orden.

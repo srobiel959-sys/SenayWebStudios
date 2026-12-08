@@ -140,6 +140,8 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 ## 5. Kjente feil og svakheter
 - **picomatch** (GHSA-fc5q-39xc-vjpf, ReDoS) i eslint-verktøyene: ingen rettet versjon finnes. `npm audit --omit=dev` = 0, så det påvirker ikke nettsiden. Aldri `npm audit fix --force` uten å spørre.
 - **Lighthouse mobil** ligger rundt 95 på `/` og `/en` etter at eksempeldataene ble flyttet ut av nettleserpakken (184 kB JavaScript ved oppstart, ned fra 240). All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
+- **Lighthouse mobil på noen eksempelsider er under 90:** restaurant 79 og pizzeria 86–88 (målt 08.12.2026, like før og etter effektene). Toppbildet (LCP) er tungt, rundt 4–4,6 s. Regelen om 90 gjelder `/`, `/en`, `/priser` og `/demo/frisor`, og de holder. Ikke rettet ennå.
+- **Effektene i eksempelsidene er bare testet i programvare-WebGL** (SwiftShader i skyøkta, 11–60 bilder/s). På en vanlig PC med grafikkort går de jevnere. Se dem på en ekte maskin før de vises fram.
 - **FAQ-animasjonen** bruker `::details-content`, som Chromium støtter. Safari og Firefox uten støtte åpner og lukker straks, uten animasjon (ingen feil).
 - **Utenfor merkevarefargene:** Google-historien på forsiden har en blå markering (#3b82f6) og en mørk gradient på telefonrammen, og eksempelsidene har en grønn «åpent»-prikk. Ikke endret i UX-finpussen (oppgaven gjaldt bevegelse, ikke farger). Eieren bør bestemme om de skal bli navy/sølv.
 - **Forhåndsvisningssperra er bare testet lokalt** mot en etterligning av Upstash, aldri mot en ekte database.
