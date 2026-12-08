@@ -108,7 +108,7 @@ export const no = {
     primaryCta: "Få et gratis utkast",
     secondaryCta: "Se hvordan det fungerer",
     scrollHint: "Rull ned",
-    reassurance: `${m.zero} for utkastet · Klart innen ${draftDays} virkedager · Ingen binding`,
+    reassurance: `${m.zero} for utkastet · Vanligvis klart innen ${draftDays} virkedager · Ingen binding`,
   },
   // «Din nettside, live» øverst på forsiden.
   builder: {
@@ -121,7 +121,7 @@ export const no = {
     steps: ["Design", "Tekst", "Mobil", "Ferdig"],
     srPreview: "Forhåndsvisning av nettsiden for {navn}.",
     doneTitle: "Dette er en rask skisse.",
-    doneText: `Den ekte nettsiden lager vi gratis innen ${draftDays} virkedager.`,
+    doneText: `Den ekte nettsiden lager vi gratis, vanligvis innen ${draftDays} virkedager.`,
     doneCta: "Få dette som gratis utkast",
     contactMessage: "Jeg vil ha en nettside som skissen for {bransje}.",
   },
@@ -129,8 +129,8 @@ export const no = {
   industry: {
     eyebrow: "Nettside for {bransje}",
     title: "Nettside for {bransje}",
-    lead: `Vi lager nettsiden gratis. Du får et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding. ${m.vat}`,
-    metaDescription: `Nettside for {bransje}: gratis utkast innen ${draftDays} virkedager, ${m.website} når den går live og ${m.perMonth}. Ingen binding, og du eier siden.`,
+    lead: `Vi lager nettsiden gratis. Du får vanligvis et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding. ${m.vat}`,
+    metaDescription: `Nettside for {bransje}: gratis utkast, vanligvis innen ${draftDays} virkedager, ${m.website} når den går live og ${m.perMonth}. Ingen binding, og du eier siden.`,
     primaryCta: "Få et gratis utkast",
     needsTitle: "Dette bør nettsiden din ha",
     needsLead: "Dette ser kundene etter når de finner deg på Google. Vi bygger det inn fra start.",
@@ -196,7 +196,7 @@ export const no = {
     items: [
       { value: 0, prefix: m.prefix, suffix: m.suffix, label: "for å lage nettsiden" },
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "når den går live" },
-      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og endringer" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og små endringer" },
     ],
     note: `Ingen binding. Du eier nettsiden. ${m.vat} ${domainNote}`,
     link: "Se hva som er inkludert",
@@ -246,7 +246,7 @@ export const no = {
       title: `${brand.name}`,
       items: [
         `${m.zero} i oppstart`,
-        `Første utkast innen ${draftDays} virkedager`,
+        `Første utkast, vanligvis innen ${draftDays} virkedager`,
         "Du ser resultatet før du betaler",
         "Ingen binding og ingen skjulte gebyrer",
         "Du eier nettside, domene og innhold",
@@ -332,8 +332,8 @@ export const no = {
       },
       {
         title: "Drift",
-        text: "Vi holder nettsiden oppe og oppdatert, og gjør endringene du ber om. Nettsiden er fortsatt din.",
-        includes: ["Hosting og drift", "Sikkerhetsoppdateringer", "Endringer når du trenger dem"],
+        text: "Vi holder nettsiden oppe og oppdatert, og gjør små endringer i tekst og bilder, inntil 1 time per måned. Større jobber prises separat. Nettsiden er fortsatt din.",
+        includes: ["Hosting og drift", "Sikkerhetsoppdateringer", "Små endringer, inntil 1 time per måned"],
       },
     ],
   },
@@ -354,7 +354,7 @@ export const no = {
       },
       {
         title: "Gratis utkast",
-        text: `Innen ${draftDays} virkedager får du et første utkast til nettsiden. Det er gratis og forplikter deg ikke til noe.`,
+        text: `Du får et første utkast til nettsiden, vanligvis innen ${draftDays} virkedager. Det er gratis og forplikter deg ikke til noe.`,
         you: "Ser på utkastet og sier hva du vil endre.",
         we: "Lager utkastet og justerer til du er fornøyd.",
       },
@@ -381,7 +381,7 @@ export const no = {
     domainNote,
     lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding. ${m.vat}`,
     packagesHeading: "Pakken",
-    note: "Er du ikke fornøyd, betaler du ingenting. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først.",
+    note: "Er du ikke fornøyd, betaler du ingenting. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først. Vi selger bare til bedrifter med org.nr.",
     faqTitle: "Spørsmål om pris",
     bundle: {
       name: "Nettside + drift",
@@ -402,11 +402,11 @@ export const no = {
       featureGroups: [
         {
           title: "Nettsiden",
-          items: [`Første utkast innen ${draftDays} virkedager`, "Design laget for deg, i dine farger", "Tilpasset mobil, nettbrett og PC", "Kontaktskjema"],
+          items: [`Første utkast, vanligvis innen ${draftDays} virkedager`, "Design laget for deg, i dine farger", "Tilpasset mobil, nettbrett og PC", "Kontaktskjema"],
         },
         {
           title: "Drift og trygghet",
-          items: ["Grunnleggende søkemotoroptimalisering", "Hosting og drift", "Sikkerhetsoppdateringer", "Endringer når du trenger dem"],
+          items: ["Grunnleggende søkemotoroptimalisering", "Hosting og drift", "Sikkerhetsoppdateringer", "Små endringer, inntil 1 time per måned"],
         },
         {
           title: "Deg og oss",
@@ -422,7 +422,7 @@ export const no = {
       },
       {
         q: `Hva får jeg for ${m.perMonth}?`,
-        a: "Hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det.",
+        a: "Hosting, sikkerhetsoppdateringer og små endringer i tekst og bilder, inntil 1 time per måned. Du sier fra, så fikser vi det. Større jobber prises separat.",
       },
       {
         q: "Hva om jeg ikke blir fornøyd?",
@@ -513,7 +513,7 @@ export const no = {
     },
     {
       q: "Hvordan kommer vi i gang?",
-      a: `Send en melding via kontaktsiden eller på e-post. Vi tar en prat, og innen ${draftDays} virkedager får du et gratis utkast.`,
+      a: `Send en melding via kontaktsiden eller på e-post. Vi tar en prat, og vanligvis innen ${draftDays} virkedager får du et gratis utkast.`,
     },
   ],
 
@@ -528,7 +528,7 @@ export const no = {
     nextSteps: [
       { title: "Du sender en melding", text: "Via skjemaet eller på e-post. Et par setninger holder." },
       { title: "Vi tar kontakt", text: "Vi tar en prat om hva du trenger. Den forplikter deg ikke til noe." },
-      { title: "Du får et gratis utkast", text: `Innen ${draftDays} virkedager. Du betaler ingenting før du vil ha siden live.` },
+      { title: "Du får et gratis utkast", text: `Vanligvis innen ${draftDays} virkedager. Du betaler ingenting før du vil ha siden live.` },
     ],
     form: {
       company: "Bedrift",
@@ -544,8 +544,8 @@ export const no = {
       thanksName: "Takk, {navn}!",
       thanksLabel: "Dette skjer nå",
       thanksSteps: [
-        "Senay tar kontakt innen 1 virkedag",
-        `Gratis utkast innen ${draftDays} virkedager`,
+        "Senay tar vanligvis kontakt innen 1 virkedag",
+        `Gratis utkast, vanligvis innen ${draftDays} virkedager`,
         "Du bestemmer selv om siden skal gå live",
       ],
       sentMailto: "E-postprogrammet ditt åpnes med meldingen ferdig skrevet. Den er ikke sendt før du trykker Send der.",

@@ -105,7 +105,7 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   },
   monthly: {
     strong: ["måned", "månedlig", "md", "vedligeholdelse", "abonnement", String(m.hostingAmount)],
-    answer: `For ${m.hosting} om måneden får du hosting, sikkerhedsopdateringer og de ændringer, du har brug for. Du siger til, så ordner vi det. Det er under ${m.perDay} om dagen, og der er ingen binding. ${m.vat}`,
+    answer: `For ${m.hosting} om måneden får du hosting, sikkerhedsopdateringer og små ændringer i tekst og billeder, op til 1 time om måneden. Du siger til, så ordner vi det. Større opgaver prissættes separat. Det er under ${m.perDay} om dagen, og der er ingen binding. ${m.vat}`,
     followUps: ["Kan jeg opsige?", "Kan jeg selv ændre hjemmesiden?", "Hvad er inkluderet?"],
   },
   price: {
@@ -140,7 +140,7 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   time: {
     strong: ["hvor lang tid", "hvor hurtigt", "leveringstid", "færdig", "levering"],
     weak: ["tid", "dage", "uger"],
-    answer: `Du får et første udkast inden for ${draftDays} arbejdsdage, gratis. Så justerer vi, til du er tilfreds. Resten afhænger af, hvor hurtigt vi får tekst og billeder fra dig.`,
+    answer: `Du får et første udkast, som regel inden for ${draftDays} arbejdsdage, gratis. Så justerer vi, til du er tilfreds. Resten afhænger af, hvor hurtigt vi får tekst og billeder fra dig.`,
   },
   process: {
     strong: ["forløb", "forløbet", "trin", "hvordan foregår", "hvordan fungerer"],
@@ -154,11 +154,11 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   changes: {
     strong: ["ændre", "ændring", "ændringer", "opdatere", "opdatering", "redigere", "oplæring"],
     weak: ["selv", "teknisk"],
-    answer: "Ændringer laver vi for dig. Det er inkluderet i driften. Du får også oplæring, så du kan opdatere indholdet selv, hvis du vil. Du behøver ikke være teknisk.",
+    answer: "Små ændringer i tekst og billeder laver vi for dig, op til 1 time om måneden. Det er inkluderet i driften, og større opgaver prissættes separat. Du får også oplæring, så du kan opdatere indholdet selv, hvis du vil. Du behøver ikke være teknisk.",
   },
   start: {
     strong: ["komme i gang", "i gang", "starte", "bestille", "kontakte", "ringe", "telefon", "tilbud", "møde", "mail"],
-    answer: `Send en besked via kontaktsiden eller en mail til ${site.email}. Vi tager en snak, og inden for ${draftDays} arbejdsdage får du et gratis udkast.`,
+    answer: `Send en besked via kontaktsiden eller en mail til ${site.email}. Vi tager en snak, og som regel inden for ${draftDays} arbejdsdage får du et gratis udkast.`,
   },
   demos: {
     strong: ["eksempel", "eksempler", "referencer", "tidligere arbejde", "branche", "brancher", ...demos.map((d) => d.label.da)],

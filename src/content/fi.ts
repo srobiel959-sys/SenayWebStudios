@@ -106,7 +106,7 @@ export const fi: Content = {
     primaryCta: "Pyydä ilmainen luonnos",
     secondaryCta: "Katso, miten se toimii",
     scrollHint: "Vieritä alas",
-    reassurance: `Luonnos ${m.zero} · Valmis ${draftDays} arkipäivässä · Ei sitoutumisaikaa`,
+    reassurance: `Luonnos ${m.zero} · Yleensä valmis ${draftDays} arkipäivässä · Ei sitoutumisaikaa`,
   },
   builder: {
     nameLabel: "Yrityksen nimi",
@@ -118,15 +118,15 @@ export const fi: Content = {
     steps: ["Ulkoasu", "Teksti", "Mobiili", "Valmis"],
     srPreview: "Kotisivujen esikatselu: {navn}.",
     doneTitle: "Tämä on nopea luonnos.",
-    doneText: `Teemme oikeat kotisivut ilmaiseksi ${draftDays} arkipäivän kuluessa.`,
+    doneText: `Teemme oikeat kotisivut ilmaiseksi, yleensä ${draftDays} arkipäivän kuluessa.`,
     doneCta: "Saa tämä ilmaisena luonnoksena",
     contactMessage: "Haluaisin luonnoksen kaltaiset kotisivut, jotka sopivat {bransje}.",
   },
   industry: {
     eyebrow: "Kotisivut {bransje}",
     title: "Kotisivut {bransje}",
-    lead: `Teemme kotisivut ilmaiseksi. Saat luonnoksen ${draftDays} arkipäivän kuluessa ja maksat vain, jos haluat julkaista sivut: ${m.website} julkaisun yhteydessä ja ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
-    metaDescription: `Kotisivut {bransje}: ilmainen luonnos ${draftDays} arkipäivässä, ${m.website} julkaisun yhteydessä ja ${m.perMonth}. Ei sitoutumisaikaa, ja sivut ovat sinun.`,
+    lead: `Teemme kotisivut ilmaiseksi. Saat luonnoksen yleensä ${draftDays} arkipäivän kuluessa ja maksat vain, jos haluat julkaista sivut: ${m.website} julkaisun yhteydessä ja ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
+    metaDescription: `Kotisivut {bransje}: ilmainen luonnos yleensä ${draftDays} arkipäivässä, ${m.website} julkaisun yhteydessä ja ${m.perMonth}. Ei sitoutumisaikaa, ja sivut ovat sinun.`,
     primaryCta: "Pyydä ilmainen luonnos",
     needsTitle: "Tätä kotisivuillasi kannattaa olla",
     needsLead: "Tätä asiakkaat etsivät, kun he löytävät sinut Googlesta. Rakennamme sen mukaan alusta asti.",
@@ -189,7 +189,7 @@ export const fi: Content = {
     items: [
       { value: 0, prefix: m.prefix, suffix: m.suffix, label: "kotisivujen tekemisestä" },
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "kun sivut julkaistaan" },
-      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "ylläpidosta ja muutoksista" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "ylläpidosta ja pienistä muutoksista" },
     ],
     note: `Ei sitoutumisaikaa. Kotisivut ovat sinun. ${m.vat} ${domainNote}`,
     link: "Katso, mitä hintaan sisältyy",
@@ -233,7 +233,7 @@ export const fi: Content = {
       title: `${brand.name}`,
       items: [
         `Aloitusmaksu ${m.zero}`,
-        `Ensimmäinen luonnos ${draftDays} arkipäivän kuluessa`,
+        `Ensimmäinen luonnos yleensä ${draftDays} arkipäivän kuluessa`,
         "Näet lopputuloksen ennen kuin maksat",
         "Ei sitoutumisaikaa eikä piilomaksuja",
         "Omistat kotisivut, verkkotunnuksen ja sisällön",
@@ -313,8 +313,8 @@ export const fi: Content = {
       },
       {
         title: "Ylläpito",
-        text: "Pidämme kotisivut toiminnassa ja ajan tasalla ja teemme pyytämäsi muutokset. Kotisivut ovat edelleen sinun.",
-        includes: ["Palvelin ja ylläpito", "Tietoturvapäivitykset", "Muutokset tarpeen mukaan"],
+        text: "Pidämme kotisivut toiminnassa ja ajan tasalla ja teemme pieniä teksti- ja kuvamuutoksia enintään tunnin kuukaudessa. Suuremmat työt hinnoitellaan erikseen. Kotisivut ovat edelleen sinun.",
+        includes: ["Palvelin ja ylläpito", "Tietoturvapäivitykset", "Pienet muutokset, enintään tunti kuukaudessa"],
       },
     ],
   },
@@ -332,7 +332,7 @@ export const fi: Content = {
       },
       {
         title: "Ilmainen luonnos",
-        text: `Saat ensimmäisen luonnoksen kotisivuista ${draftDays} arkipäivän kuluessa. Se on ilmainen eikä sido sinua mihinkään.`,
+        text: `Saat ensimmäisen luonnoksen kotisivuista yleensä ${draftDays} arkipäivän kuluessa. Se on ilmainen eikä sido sinua mihinkään.`,
         you: "Katsot luonnoksen ja kerrot, mitä haluat muuttaa.",
         we: "Teemme luonnoksen ja muokkaamme sitä, kunnes olet tyytyväinen.",
       },
@@ -356,7 +356,7 @@ export const fi: Content = {
     domainNote,
     lead: `Teemme kotisivut ilmaiseksi. Jos olet tyytyväinen, maksat ${m.website}, kun sivut julkaistaan, ja sen jälkeen ${m.hosting} kuukaudessa ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
     packagesHeading: "Paketti",
-    note: "Jos et ole tyytyväinen, et maksa mitään. Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen.",
+    note: "Jos et ole tyytyväinen, et maksa mitään. Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen. Myymme vain yrityksille, joilla on yritystunnus.",
     faqTitle: "Kysymyksiä hinnasta",
     bundle: {
       name: "Kotisivut + ylläpito",
@@ -375,11 +375,11 @@ export const fi: Content = {
       featureGroups: [
         {
           title: "Kotisivut",
-          items: [`Ensimmäinen luonnos ${draftDays} arkipäivän kuluessa`, "Sinulle tehty ulkoasu sinun väreilläsi", "Toimii puhelimella, tabletilla ja tietokoneella", "Yhteydenottolomake"],
+          items: [`Ensimmäinen luonnos yleensä ${draftDays} arkipäivän kuluessa`, "Sinulle tehty ulkoasu sinun väreilläsi", "Toimii puhelimella, tabletilla ja tietokoneella", "Yhteydenottolomake"],
         },
         {
           title: "Ylläpito ja turvallisuus",
-          items: ["Hakukoneoptimoinnin perusteet", "Palvelin ja ylläpito", "Tietoturvapäivitykset", "Muutokset tarpeen mukaan"],
+          items: ["Hakukoneoptimoinnin perusteet", "Palvelin ja ylläpito", "Tietoturvapäivitykset", "Pienet muutokset, enintään tunti kuukaudessa"],
         },
         {
           title: "Sinä ja me",
@@ -395,7 +395,7 @@ export const fi: Content = {
       },
       {
         q: `Mitä kuukausimaksuun (${m.hosting}) sisältyy?`,
-        a: "Palvelin, tietoturvapäivitykset ja tarvitsemasi muutokset. Kerro meille, niin hoidamme asian.",
+        a: "Palvelin, tietoturvapäivitykset ja pienet teksti- ja kuvamuutokset, enintään tunti kuukaudessa. Kerro meille, niin hoidamme asian. Suuremmat työt hinnoitellaan erikseen.",
       },
       {
         q: "Entä jos en ole tyytyväinen?",
@@ -476,7 +476,7 @@ export const fi: Content = {
     },
     {
       q: "Miten pääsemme alkuun?",
-      a: `Lähetä viesti yhteystietosivun kautta tai sähköpostilla. Keskustelemme, ja saat ilmaisen luonnoksen ${draftDays} arkipäivän kuluessa.`,
+      a: `Lähetä viesti yhteystietosivun kautta tai sähköpostilla. Keskustelemme, ja saat ilmaisen luonnoksen yleensä ${draftDays} arkipäivän kuluessa.`,
     },
   ],
 
@@ -488,7 +488,7 @@ export const fi: Content = {
     nextSteps: [
       { title: "Lähetät viestin", text: "Lomakkeella tai sähköpostilla. Pari lausetta riittää." },
       { title: "Otamme yhteyttä", text: "Keskustelemme siitä, mitä tarvitset. Keskustelu ei sido sinua mihinkään." },
-      { title: "Saat ilmaisen luonnoksen", text: `${draftDays} arkipäivän kuluessa. Et maksa mitään ennen kuin haluat julkaista sivut.` },
+      { title: "Saat ilmaisen luonnoksen", text: `Yleensä ${draftDays} arkipäivän kuluessa. Et maksa mitään ennen kuin haluat julkaista sivut.` },
     ],
     form: {
       company: "Yritys",
@@ -504,8 +504,8 @@ export const fi: Content = {
       thanksName: "Kiitos, {navn}!",
       thanksLabel: "Näin jatketaan",
       thanksSteps: [
-        "Senay ottaa yhteyttä 1 arkipäivän kuluessa",
-        `Ilmainen luonnos ${draftDays} arkipäivässä`,
+        "Senay ottaa yleensä yhteyttä 1 arkipäivän kuluessa",
+        `Ilmainen luonnos yleensä ${draftDays} arkipäivässä`,
         "Sinä päätät, julkaistaanko sivu",
       ],
       sentMailto: "Sähköpostiohjelmasi avautuu, ja viesti on valmiiksi kirjoitettu. Se lähtee vasta, kun painat siellä Lähetä.",

@@ -105,7 +105,7 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   },
   monthly: {
     strong: ["månad", "månatlig", "mån", "underhåll", "abonnemang", String(m.hostingAmount)],
-    answer: `För ${m.hosting} i månaden får du hosting, säkerhetsuppdateringar och de ändringar du behöver. Säg till, så fixar vi det. Det är under ${m.perDay} om dagen, och ingen bindningstid. ${m.vat}`,
+    answer: `För ${m.hosting} i månaden får du hosting, säkerhetsuppdateringar och små ändringar i text och bilder, upp till 1 timme i månaden. Säg till, så fixar vi det. Större jobb prissätts separat. Det är under ${m.perDay} om dagen, och ingen bindningstid. ${m.vat}`,
     followUps: ["Kan jag säga upp?", "Kan jag ändra hemsidan själv?", "Vad ingår?"],
   },
   price: {
@@ -140,7 +140,7 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   time: {
     strong: ["hur lång tid", "hur snabbt", "leveranstid", "leverans"],
     weak: ["tid", "dagar", "veckor"],
-    answer: `Du får ett första utkast inom ${draftDays} arbetsdagar, gratis. Sedan justerar vi tills du är nöjd. Resten beror på hur snabbt vi får text och bilder från dig.`,
+    answer: `Du får ett första utkast, oftast inom ${draftDays} arbetsdagar, gratis. Sedan justerar vi tills du är nöjd. Resten beror på hur snabbt vi får text och bilder från dig.`,
   },
   process: {
     strong: ["arbetsgång", "hur går det till", "hur fungerar det"],
@@ -154,11 +154,11 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   changes: {
     strong: ["ändra", "ändring", "ändringar", "uppdatera", "uppdatering", "redigera", "utbildning"],
     weak: ["själv", "teknisk"],
-    answer: "Ändringar gör vi åt dig. Det ingår i driften. Du får också utbildning, så att du kan uppdatera innehållet själv om du vill. Du behöver inte vara teknisk.",
+    answer: "Små ändringar i text och bilder gör vi åt dig, upp till 1 timme i månaden. Det ingår i driften, och större jobb prissätts separat. Du får också utbildning, så att du kan uppdatera innehållet själv om du vill. Du behöver inte vara teknisk.",
   },
   start: {
     strong: ["komma igång", "kom igång", "starta", "beställa", "kontakta", "ringa", "offert", "möte", "mejla", "mejl"],
-    answer: `Skicka ett meddelande via kontaktsidan eller mejla ${site.email}. Vi tar ett samtal, och inom ${draftDays} arbetsdagar får du ett gratis utkast.`,
+    answer: `Skicka ett meddelande via kontaktsidan eller mejla ${site.email}. Vi tar ett samtal, och oftast inom ${draftDays} arbetsdagar får du ett gratis utkast.`,
   },
   demos: {
     strong: ["exempel", "referenser", "tidigare arbeten", "bransch", "branscher", ...demos.map((d) => d.label.sv)],

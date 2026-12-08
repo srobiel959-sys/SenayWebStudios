@@ -112,7 +112,7 @@ export const en: Content = {
     primaryCta: "Get a free draft",
     secondaryCta: "See how it works",
     scrollHint: "Scroll down",
-    reassurance: `${m.zero} for the draft · Ready within ${draftDays} business days · No lock-in`,
+    reassurance: `${m.zero} for the draft · Usually ready within ${draftDays} business days · No lock-in`,
   },
   builder: {
     nameLabel: "Business name",
@@ -124,15 +124,15 @@ export const en: Content = {
     steps: ["Design", "Text", "Mobile", "Done"],
     srPreview: "Preview of the website for {navn}.",
     doneTitle: "This is a quick sketch.",
-    doneText: `We build the real website for free within ${draftDays} business days.`,
+    doneText: `We build the real website for free, usually within ${draftDays} business days.`,
     doneCta: "Get this as a free draft",
     contactMessage: "I would like a website like the sketch for {bransje}.",
   },
   industry: {
     eyebrow: "Websites for {bransje}",
     title: "Websites for {bransje}",
-    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in. ${m.vat}`,
-    metaDescription: `Websites for {bransje}: free draft within ${draftDays} business days, ${m.website} when it goes live and ${m.perMonth}. No lock-in, and you own the site.`,
+    lead: `We build your website for free. You usually get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in. ${m.vat}`,
+    metaDescription: `Websites for {bransje}: free draft, usually within ${draftDays} business days, ${m.website} when it goes live and ${m.perMonth}. No lock-in, and you own the site.`,
     primaryCta: "Get a free draft",
     needsTitle: "What your website should have",
     needsLead: "This is what customers look for when they find you on Google. We build it in from the start.",
@@ -195,7 +195,7 @@ export const en: Content = {
     items: [
       { value: 0, prefix: m.prefix, suffix: m.suffix, label: "to build your website" },
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "when it goes live" },
-      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for hosting and changes" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for hosting and small changes" },
     ],
     note: `No lock-in. You own the website. ${m.vat} ${domainNote}`,
     link: "See what's included",
@@ -239,7 +239,7 @@ export const en: Content = {
       title: `${brand.name}`,
       items: [
         `${m.zero} to get started`,
-        `First draft within ${draftDays} business days`,
+        `First draft, usually within ${draftDays} business days`,
         "You see the result before you pay",
         "No lock-in, no hidden fees",
         "You own the website, domain and content",
@@ -319,8 +319,8 @@ export const en: Content = {
       },
       {
         title: "Hosting and maintenance",
-        text: "We keep the website live and up to date, and make the changes you ask for. The website is still yours.",
-        includes: ["Hosting and uptime", "Security updates", "Changes whenever you need them"],
+        text: "We keep the website live and up to date, and make small changes to text and images, up to 1 hour a month. Larger jobs are priced separately. The website is still yours.",
+        includes: ["Hosting and uptime", "Security updates", "Small changes, up to 1 hour a month"],
       },
     ],
   },
@@ -338,7 +338,7 @@ export const en: Content = {
       },
       {
         title: "Free draft",
-        text: `Within ${draftDays} business days you get a first draft of your website. It is free and commits you to nothing.`,
+        text: `You get a first draft of your website, usually within ${draftDays} business days. It is free and commits you to nothing.`,
         you: "Look at the draft and tell us what to change.",
         we: "Make the draft and adjust it until you are happy.",
       },
@@ -362,7 +362,7 @@ export const en: Content = {
     domainNote,
     lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.perMonth} for hosting and maintenance. No lock-in. ${m.vat}`,
     packagesHeading: "The package",
-    note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first.",
+    note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first. We only sell to businesses with an organisation number.",
     faqTitle: "Questions about price",
     bundle: {
       name: "Website + hosting",
@@ -382,11 +382,11 @@ export const en: Content = {
       featureGroups: [
         {
           title: "The website",
-          items: [`First draft within ${draftDays} business days`, "A design made for you, in your colours", "Works on mobile, tablet and desktop", "Contact form"],
+          items: [`First draft, usually within ${draftDays} business days`, "A design made for you, in your colours", "Works on mobile, tablet and desktop", "Contact form"],
         },
         {
           title: "Hosting and security",
-          items: ["Basic search engine optimisation", "Hosting and uptime", "Security updates", "Changes whenever you need them"],
+          items: ["Basic search engine optimisation", "Hosting and uptime", "Security updates", "Small changes, up to 1 hour a month"],
         },
         {
           title: "You and us",
@@ -402,7 +402,7 @@ export const en: Content = {
       },
       {
         q: `What do I get for ${m.perMonth}?`,
-        a: "Hosting, security updates and the changes you need. Let us know and we'll take care of it.",
+        a: "Hosting, security updates and small changes to text and images, up to 1 hour a month. Let us know and we'll take care of it. Larger jobs are priced separately.",
       },
       {
         q: "What if I'm not happy?",
@@ -485,7 +485,7 @@ export const en: Content = {
     },
     {
       q: "How do we get started?",
-      a: `Send a message through the contact page or by email. We'll have a chat, and within ${draftDays} business days you'll get a free draft.`,
+      a: `Send a message through the contact page or by email. We'll have a chat, and usually within ${draftDays} business days you'll get a free draft.`,
     },
   ],
 
@@ -497,7 +497,7 @@ export const en: Content = {
     nextSteps: [
       { title: "You send a message", text: "Through the form or by email. A couple of sentences is enough." },
       { title: "We get in touch", text: "We have a chat about what you need. It commits you to nothing." },
-      { title: "You get a free draft", text: `Within ${draftDays} business days. You pay nothing until you want the site live.` },
+      { title: "You get a free draft", text: `Usually within ${draftDays} business days. You pay nothing until you want the site live.` },
     ],
     form: {
       company: "Company",
@@ -513,8 +513,8 @@ export const en: Content = {
       thanksName: "Thank you, {navn}!",
       thanksLabel: "What happens next",
       thanksSteps: [
-        "Senay will contact you within 1 business day",
-        `Free draft within ${draftDays} business days`,
+        "Senay will usually contact you within 1 business day",
+        `Free draft, usually within ${draftDays} business days`,
         "You decide whether the site goes live",
       ],
       sentMailto: "Your email app opens with the message ready. It is not sent until you press Send there.",

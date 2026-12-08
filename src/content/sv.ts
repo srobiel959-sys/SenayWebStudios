@@ -104,7 +104,7 @@ export const sv: Content = {
     primaryCta: "Få ett gratis utkast",
     secondaryCta: "Se hur det fungerar",
     scrollHint: "Skrolla ner",
-    reassurance: `${m.zero} för utkastet · Klart inom ${draftDays} arbetsdagar · Ingen bindningstid`,
+    reassurance: `${m.zero} för utkastet · Oftast klart inom ${draftDays} arbetsdagar · Ingen bindningstid`,
   },
   builder: {
     nameLabel: "Företagets namn",
@@ -116,15 +116,15 @@ export const sv: Content = {
     steps: ["Design", "Text", "Mobil", "Klar"],
     srPreview: "Förhandsvisning av hemsidan för {navn}.",
     doneTitle: "Det här är en snabb skiss.",
-    doneText: `Den riktiga hemsidan gör vi gratis inom ${draftDays} arbetsdagar.`,
+    doneText: `Den riktiga hemsidan gör vi gratis, oftast inom ${draftDays} arbetsdagar.`,
     doneCta: "Få detta som gratis utkast",
     contactMessage: "Jag vill ha en hemsida som skissen, för {bransje}.",
   },
   industry: {
     eyebrow: "Hemsida för {bransje}",
     title: "Hemsida för {bransje}",
-    lead: `Vi gör hemsidan gratis. Du får ett utkast inom ${draftDays} arbetsdagar och betalar bara om du vill ha den live: ${m.website} vid lansering och ${m.perMonth} för drift. Ingen bindningstid. ${m.vat}`,
-    metaDescription: `Hemsida för {bransje}: gratis utkast inom ${draftDays} arbetsdagar, ${m.website} vid lansering och ${m.perMonth}. Ingen bindningstid, och du äger sidan.`,
+    lead: `Vi gör hemsidan gratis. Du får oftast ett utkast inom ${draftDays} arbetsdagar och betalar bara om du vill ha den live: ${m.website} vid lansering och ${m.perMonth} för drift. Ingen bindningstid. ${m.vat}`,
+    metaDescription: `Hemsida för {bransje}: gratis utkast, oftast inom ${draftDays} arbetsdagar, ${m.website} vid lansering och ${m.perMonth}. Ingen bindningstid, och du äger sidan.`,
     primaryCta: "Få ett gratis utkast",
     needsTitle: "Det här bör din hemsida ha",
     needsLead: "Det här letar kunderna efter när de hittar dig på Google. Vi bygger in det från start.",
@@ -187,7 +187,7 @@ export const sv: Content = {
     items: [
       { value: 0, prefix: m.prefix, suffix: m.suffix, label: "för att göra hemsidan" },
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "när den går live" },
-      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "för drift och ändringar" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "för drift och små ändringar" },
     ],
     note: `Ingen bindningstid. Du äger hemsidan. ${m.vat} ${domainNote}`,
     link: "Se vad som ingår",
@@ -231,7 +231,7 @@ export const sv: Content = {
       title: `${brand.name}`,
       items: [
         `${m.zero} i startavgift`,
-        `Första utkastet inom ${draftDays} arbetsdagar`,
+        `Första utkastet, oftast inom ${draftDays} arbetsdagar`,
         "Du ser resultatet innan du betalar",
         "Ingen bindningstid och inga dolda avgifter",
         "Du äger hemsida, domän och innehåll",
@@ -311,8 +311,8 @@ export const sv: Content = {
       },
       {
         title: "Drift",
-        text: "Vi håller hemsidan uppe och uppdaterad, och gör de ändringar du ber om. Hemsidan är fortfarande din.",
-        includes: ["Hosting och drift", "Säkerhetsuppdateringar", "Ändringar när du behöver dem"],
+        text: "Vi håller hemsidan uppe och uppdaterad, och gör små ändringar i text och bilder, upp till 1 timme i månaden. Större jobb prissätts separat. Hemsidan är fortfarande din.",
+        includes: ["Hosting och drift", "Säkerhetsuppdateringar", "Små ändringar, upp till 1 timme i månaden"],
       },
     ],
   },
@@ -330,7 +330,7 @@ export const sv: Content = {
       },
       {
         title: "Gratis utkast",
-        text: `Inom ${draftDays} arbetsdagar får du ett första utkast till hemsidan. Det är gratis och förpliktar dig inte till något.`,
+        text: `Du får ett första utkast till hemsidan, oftast inom ${draftDays} arbetsdagar. Det är gratis och förpliktar dig inte till något.`,
         you: "Tittar på utkastet och säger vad du vill ändra.",
         we: "Gör utkastet och justerar tills du är nöjd.",
       },
@@ -354,7 +354,7 @@ export const sv: Content = {
     domainNote,
     lead: `Vi gör hemsidan gratis. Är du nöjd betalar du ${m.website} när den går live, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid. ${m.vat}`,
     packagesHeading: "Paketet",
-    note: "Är du inte nöjd betalar du ingenting. Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris.",
+    note: "Är du inte nöjd betalar du ingenting. Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris. Vi säljer bara till företag med organisationsnummer.",
     faqTitle: "Frågor om priset",
     bundle: {
       name: "Hemsida + drift",
@@ -373,11 +373,11 @@ export const sv: Content = {
       featureGroups: [
         {
           title: "Hemsidan",
-          items: [`Första utkastet inom ${draftDays} arbetsdagar`, "Design gjord för dig, i dina färger", "Anpassad för mobil, surfplatta och dator", "Kontaktformulär"],
+          items: [`Första utkastet, oftast inom ${draftDays} arbetsdagar`, "Design gjord för dig, i dina färger", "Anpassad för mobil, surfplatta och dator", "Kontaktformulär"],
         },
         {
           title: "Drift och trygghet",
-          items: ["Grundläggande sökmotoroptimering", "Hosting och drift", "Säkerhetsuppdateringar", "Ändringar när du behöver dem"],
+          items: ["Grundläggande sökmotoroptimering", "Hosting och drift", "Säkerhetsuppdateringar", "Små ändringar, upp till 1 timme i månaden"],
         },
         {
           title: "Du och vi",
@@ -393,7 +393,7 @@ export const sv: Content = {
       },
       {
         q: `Vad får jag för ${m.hosting} i månaden?`,
-        a: "Hosting, säkerhetsuppdateringar och de ändringar du behöver. Säg till, så fixar vi det.",
+        a: "Hosting, säkerhetsuppdateringar och små ändringar i text och bilder, upp till 1 timme i månaden. Säg till, så fixar vi det. Större jobb prissätts separat.",
       },
       {
         q: "Vad händer om jag inte blir nöjd?",
@@ -474,7 +474,7 @@ export const sv: Content = {
     },
     {
       q: "Hur kommer vi i gång?",
-      a: `Skicka ett meddelande via kontaktsidan eller per mejl. Vi tar ett samtal, och inom ${draftDays} arbetsdagar får du ett gratis utkast.`,
+      a: `Skicka ett meddelande via kontaktsidan eller per mejl. Vi tar ett samtal, och oftast inom ${draftDays} arbetsdagar får du ett gratis utkast.`,
     },
   ],
 
@@ -486,7 +486,7 @@ export const sv: Content = {
     nextSteps: [
       { title: "Du skickar ett meddelande", text: "Via formuläret eller per mejl. Ett par meningar räcker." },
       { title: "Vi hör av oss", text: "Vi tar ett samtal om vad du behöver. Det förpliktar dig inte till något." },
-      { title: "Du får ett gratis utkast", text: `Inom ${draftDays} arbetsdagar. Du betalar ingenting förrän du vill ha sidan live.` },
+      { title: "Du får ett gratis utkast", text: `Oftast inom ${draftDays} arbetsdagar. Du betalar ingenting förrän du vill ha sidan live.` },
     ],
     form: {
       company: "Företag",
@@ -502,8 +502,8 @@ export const sv: Content = {
       thanksName: "Tack, {navn}!",
       thanksLabel: "Det här händer nu",
       thanksSteps: [
-        "Senay hör av sig inom 1 arbetsdag",
-        `Gratis utkast inom ${draftDays} arbetsdagar`,
+        "Senay hör oftast av sig inom 1 arbetsdag",
+        `Gratis utkast, oftast inom ${draftDays} arbetsdagar`,
         "Du bestämmer själv om sidan ska publiceras",
       ],
       sentMailto: "Ditt e-postprogram öppnas med meddelandet färdigskrivet. Det skickas inte förrän du trycker på Skicka där.",

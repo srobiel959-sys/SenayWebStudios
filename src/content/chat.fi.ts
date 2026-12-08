@@ -107,7 +107,7 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   },
   monthly: {
     strong: ["kuukau", "kk", "ylläpito", "ylläpid", "kuukausimaksu", "tilaus", String(m.hostingAmount)],
-    answer: `Hintaan ${m.perMonth} sisältyvät palvelin, tietoturvapäivitykset ja tarvitsemasi muutokset. Kerro meille, niin hoidamme asian. Se on alle ${m.perDay} päivässä, eikä sitoutumisaikaa ole. ${m.vat}`,
+    answer: `Hintaan ${m.perMonth} sisältyvät palvelin, tietoturvapäivitykset ja pienet teksti- ja kuvamuutokset, enintään tunti kuukaudessa. Kerro meille, niin hoidamme asian. Suuremmat työt hinnoitellaan erikseen. Se on alle ${m.perDay} päivässä, eikä sitoutumisaikaa ole. ${m.vat}`,
     followUps: ["Voinko irtisanoa?", "Voinko muokata kotisivuja itse?", "Mitä hintaan sisältyy?"],
   },
   price: {
@@ -142,7 +142,7 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   time: {
     strong: ["kauanko", "kuinka kauan", "kuinka nopeasti", "toimitusaika", "valmis", "valmiit"],
     weak: ["aika", "päivä", "viikko"],
-    answer: `Saat ensimmäisen luonnoksen ${draftDays} arkipäivän kuluessa, ilmaiseksi. Sitten muokkaamme sitä, kunnes olet tyytyväinen. Loppu riippuu siitä, kuinka nopeasti saamme sinulta tekstit ja kuvat.`,
+    answer: `Saat ensimmäisen luonnoksen yleensä ${draftDays} arkipäivän kuluessa, ilmaiseksi. Sitten muokkaamme sitä, kunnes olet tyytyväinen. Loppu riippuu siitä, kuinka nopeasti saamme sinulta tekstit ja kuvat.`,
   },
   process: {
     strong: ["prosessi", "vaihee", "vaiheet", "miten se toimii", "miten se menee", "käytännössä"],
@@ -156,11 +156,11 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   changes: {
     strong: ["muuttaa", "muutos", "muutokset", "päivittä", "päivitys", "muokata", "muokkaa", "opastus"],
     weak: ["itse", "tekninen"],
-    answer: "Teemme muutokset puolestasi. Ne sisältyvät ylläpitoon. Saat myös opastuksen, jotta voit halutessasi päivittää sisältöä itse. Sinun ei tarvitse olla tekninen.",
+    answer: "Teemme pienet teksti- ja kuvamuutokset puolestasi, enintään tunnin kuukaudessa. Ne sisältyvät ylläpitoon, ja suuremmat työt hinnoitellaan erikseen. Saat myös opastuksen, jotta voit halutessasi päivittää sisältöä itse. Sinun ei tarvitse olla tekninen.",
   },
   start: {
     strong: ["alkuun", "aloittaa", "aloitetaan", "tilata", "ottaa yhteyttä", "yhteydenotto", "soittaa", "puhelin", "tarjous", "tapaaminen", "sähköpost"],
-    answer: `Lähetä viesti yhteystietosivun kautta tai sähköpostilla osoitteeseen ${site.email}. Keskustelemme, ja saat ilmaisen luonnoksen ${draftDays} arkipäivän kuluessa.`,
+    answer: `Lähetä viesti yhteystietosivun kautta tai sähköpostilla osoitteeseen ${site.email}. Keskustelemme, ja saat ilmaisen luonnoksen yleensä ${draftDays} arkipäivän kuluessa.`,
   },
   demos: {
     strong: ["esimerk", "referenss", "aiemmat työt", "toimiala", "toimialat", ...demos.map((d) => d.label.fi)],

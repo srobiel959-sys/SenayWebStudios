@@ -104,7 +104,7 @@ export const da: Content = {
     primaryCta: "Få et gratis udkast",
     secondaryCta: "Se, hvordan det virker",
     scrollHint: "Rul ned",
-    reassurance: `${m.zero} for udkastet · Klar inden for ${draftDays} arbejdsdage · Ingen binding`,
+    reassurance: `${m.zero} for udkastet · Som regel klar inden for ${draftDays} arbejdsdage · Ingen binding`,
   },
   builder: {
     nameLabel: "Virksomhedens navn",
@@ -116,15 +116,15 @@ export const da: Content = {
     steps: ["Design", "Tekst", "Mobil", "Færdig"],
     srPreview: "Forhåndsvisning af hjemmesiden for {navn}.",
     doneTitle: "Det her er en hurtig skitse.",
-    doneText: `Den rigtige hjemmeside laver vi gratis inden for ${draftDays} arbejdsdage.`,
+    doneText: `Den rigtige hjemmeside laver vi gratis, som regel inden for ${draftDays} arbejdsdage.`,
     doneCta: "Få dette som gratis udkast",
     contactMessage: "Jeg vil gerne have en hjemmeside som skitsen, til {bransje}.",
   },
   industry: {
     eyebrow: "Hjemmeside til {bransje}",
     title: "Hjemmeside til {bransje}",
-    lead: `Vi laver hjemmesiden gratis. Du får et udkast inden for ${draftDays} arbejdsdage og betaler kun, hvis du vil have den live: ${m.website} ved lancering og ${m.perMonth} for drift. Ingen binding. ${m.vat}`,
-    metaDescription: `Hjemmeside til {bransje}: gratis udkast inden for ${draftDays} arbejdsdage, ${m.website} ved lancering og ${m.perMonth}. Ingen binding, og du ejer siden.`,
+    lead: `Vi laver hjemmesiden gratis. Du får som regel et udkast inden for ${draftDays} arbejdsdage og betaler kun, hvis du vil have den live: ${m.website} ved lancering og ${m.perMonth} for drift. Ingen binding. ${m.vat}`,
+    metaDescription: `Hjemmeside til {bransje}: gratis udkast, som regel inden for ${draftDays} arbejdsdage, ${m.website} ved lancering og ${m.perMonth}. Ingen binding, og du ejer siden.`,
     primaryCta: "Få et gratis udkast",
     needsTitle: "Det bør din hjemmeside have",
     needsLead: "Det er det, kunderne leder efter, når de finder dig på Google. Vi bygger det ind fra start.",
@@ -187,7 +187,7 @@ export const da: Content = {
     items: [
       { value: 0, prefix: m.prefix, suffix: m.suffix, label: "for at lave hjemmesiden" },
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "når den går live" },
-      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og ændringer" },
+      { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og små ændringer" },
     ],
     note: `Ingen binding. Du ejer hjemmesiden. ${m.vat} ${domainNote}`,
     link: "Se, hvad der er inkluderet",
@@ -231,7 +231,7 @@ export const da: Content = {
       title: `${brand.name}`,
       items: [
         `${m.zero} i opstart`,
-        `Første udkast inden for ${draftDays} arbejdsdage`,
+        `Første udkast, som regel inden for ${draftDays} arbejdsdage`,
         "Du ser resultatet, før du betaler",
         "Ingen binding og ingen skjulte gebyrer",
         "Du ejer hjemmeside, domæne og indhold",
@@ -311,8 +311,8 @@ export const da: Content = {
       },
       {
         title: "Drift",
-        text: "Vi holder hjemmesiden oppe og opdateret og laver de ændringer, du beder om. Hjemmesiden er stadig din.",
-        includes: ["Hosting og drift", "Sikkerhedsopdateringer", "Ændringer, når du har brug for dem"],
+        text: "Vi holder hjemmesiden oppe og opdateret og laver små ændringer i tekst og billeder, op til 1 time om måneden. Større opgaver prissættes separat. Hjemmesiden er stadig din.",
+        includes: ["Hosting og drift", "Sikkerhedsopdateringer", "Små ændringer, op til 1 time om måneden"],
       },
     ],
   },
@@ -330,7 +330,7 @@ export const da: Content = {
       },
       {
         title: "Gratis udkast",
-        text: `Inden for ${draftDays} arbejdsdage får du et første udkast til hjemmesiden. Det er gratis og forpligter dig ikke til noget.`,
+        text: `Du får et første udkast til hjemmesiden, som regel inden for ${draftDays} arbejdsdage. Det er gratis og forpligter dig ikke til noget.`,
         you: "Ser på udkastet og siger, hvad du vil ændre.",
         we: "Laver udkastet og justerer, til du er tilfreds.",
       },
@@ -354,7 +354,7 @@ export const da: Content = {
     domainNote,
     lead: `Vi laver hjemmesiden gratis. Er du tilfreds, betaler du ${m.website}, når den går live, og derefter ${m.hosting} om måneden for drift og vedligeholdelse. Ingen binding. ${m.vat}`,
     packagesHeading: "Pakken",
-    note: "Er du ikke tilfreds, betaler du ingenting. Ønsker du noget helt nyt, som en webshop, får du først et separat tilbud til fast pris.",
+    note: "Er du ikke tilfreds, betaler du ingenting. Ønsker du noget helt nyt, som en webshop, får du først et separat tilbud til fast pris. Vi sælger kun til virksomheder med organisationsnummer.",
     faqTitle: "Spørgsmål om pris",
     bundle: {
       name: "Hjemmeside + drift",
@@ -373,11 +373,11 @@ export const da: Content = {
       featureGroups: [
         {
           title: "Hjemmesiden",
-          items: [`Første udkast inden for ${draftDays} arbejdsdage`, "Design lavet til dig, i dine farver", "Tilpasset mobil, tablet og computer", "Kontaktformular"],
+          items: [`Første udkast, som regel inden for ${draftDays} arbejdsdage`, "Design lavet til dig, i dine farver", "Tilpasset mobil, tablet og computer", "Kontaktformular"],
         },
         {
           title: "Drift og tryghed",
-          items: ["Grundlæggende søgemaskineoptimering", "Hosting og drift", "Sikkerhedsopdateringer", "Ændringer, når du har brug for dem"],
+          items: ["Grundlæggende søgemaskineoptimering", "Hosting og drift", "Sikkerhedsopdateringer", "Små ændringer, op til 1 time om måneden"],
         },
         {
           title: "Dig og os",
@@ -393,7 +393,7 @@ export const da: Content = {
       },
       {
         q: `Hvad får jeg for ${m.hosting} om måneden?`,
-        a: "Hosting, sikkerhedsopdateringer og de ændringer, du har brug for. Du siger til, så ordner vi det.",
+        a: "Hosting, sikkerhedsopdateringer og små ændringer i tekst og billeder, op til 1 time om måneden. Du siger til, så ordner vi det. Større opgaver prissættes separat.",
       },
       {
         q: "Hvad hvis jeg ikke bliver tilfreds?",
@@ -474,7 +474,7 @@ export const da: Content = {
     },
     {
       q: "Hvordan kommer vi i gang?",
-      a: `Send en besked via kontaktsiden eller på mail. Vi tager en snak, og inden for ${draftDays} arbejdsdage får du et gratis udkast.`,
+      a: `Send en besked via kontaktsiden eller på mail. Vi tager en snak, og som regel inden for ${draftDays} arbejdsdage får du et gratis udkast.`,
     },
   ],
 
@@ -486,7 +486,7 @@ export const da: Content = {
     nextSteps: [
       { title: "Du sender en besked", text: "Via formularen eller på mail. Et par sætninger er nok." },
       { title: "Vi kontakter dig", text: "Vi tager en snak om, hvad du har brug for. Den forpligter dig ikke til noget." },
-      { title: "Du får et gratis udkast", text: `Inden for ${draftDays} arbejdsdage. Du betaler ingenting, før du vil have siden live.` },
+      { title: "Du får et gratis udkast", text: `Som regel inden for ${draftDays} arbejdsdage. Du betaler ingenting, før du vil have siden live.` },
     ],
     form: {
       company: "Virksomhed",
@@ -502,8 +502,8 @@ export const da: Content = {
       thanksName: "Tak, {navn}!",
       thanksLabel: "Det sker nu",
       thanksSteps: [
-        "Senay kontakter dig inden for 1 arbejdsdag",
-        `Gratis udkast inden for ${draftDays} arbejdsdage`,
+        "Senay kontakter dig som regel inden for 1 arbejdsdag",
+        `Gratis udkast, som regel inden for ${draftDays} arbejdsdage`,
         "Du bestemmer selv, om siden skal gå live",
       ],
       sentMailto: "Dit mailprogram åbner med beskeden færdigskrevet. Den er ikke sendt, før du trykker Send der.",

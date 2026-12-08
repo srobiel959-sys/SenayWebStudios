@@ -266,8 +266,8 @@ const baseTopics: BaseTopic[] = [
     id: "monthly",
     strong: ["måned", "månedlig", "mnd", "month", "monthly", "799", String(mn.hostingAmount), "drift", "vedlikehold", "maintenance", "abonnement", "subscription"],
     answer: {
-      no: `For ${M} får du hosting, sikkerhetsoppdateringer og endringene du trenger. Du sier fra, så fikser vi det. Ingen binding. ${VN}`,
-      en: `For ${ME} you get hosting, security updates and the changes you need. Tell us, and we'll fix it. No lock-in. ${VE}`,
+      no: `For ${M} får du hosting, sikkerhetsoppdateringer og små endringer i tekst og bilder, inntil 1 time per måned. Du sier fra, så fikser vi det. Større jobber prises separat. Ingen binding. ${VN}`,
+      en: `For ${ME} you get hosting, security updates and small changes to text and images, up to 1 hour a month. Tell us, and we'll fix it. Larger jobs are priced separately. No lock-in. ${VE}`,
     },
     links: ["pricing"],
     followUps: {
@@ -347,8 +347,8 @@ const baseTopics: BaseTopic[] = [
     strong: ["hvor lang tid", "hvor fort", "hvor raskt", "leveringstid", "how long", "how fast", "how quickly", "timeline", "ferdig", "levering", "delivery"],
     weak: ["tid", "time", "dager", "uker", "days", "weeks", "raskt", "fast"],
     answer: {
-      no: `Du får et første utkast innen ${draftDays} virkedager, gratis. Så justerer vi til du er fornøyd. Resten avhenger av hvor raskt vi får tekst og bilder fra deg.`,
-      en: `You get a first draft within ${draftDays} business days, free. Then we adjust it until you're happy. The rest depends on how quickly we get text and images from you.`,
+      no: `Du får et første utkast, vanligvis innen ${draftDays} virkedager, gratis. Så justerer vi til du er fornøyd. Resten avhenger av hvor raskt vi får tekst og bilder fra deg.`,
+      en: `You get a first draft, usually within ${draftDays} business days, free. Then we adjust it until you're happy. The rest depends on how quickly we get text and images from you.`,
     },
     links: ["process"],
   },
@@ -379,16 +379,16 @@ const baseTopics: BaseTopic[] = [
     strong: ["endre", "endring", "endringer", "oppdatere", "oppdatering", "redigere", "change", "changes", "update", "updates", "edit", "cms", "opplæring", "training"],
     weak: ["selv", "myself", "teknisk", "technical"],
     answer: {
-      no: "Endringer gjør vi for deg. Det er inkludert i driften. Du får også opplæring, så du kan oppdatere innholdet selv hvis du vil. Du trenger ikke være teknisk.",
-      en: "We make changes for you. It's included in the hosting and maintenance. You also get training so you can update the content yourself if you want. You don't need to be technical.",
+      no: "Små endringer i tekst og bilder gjør vi for deg, inntil 1 time per måned. Det er inkludert i driften, og større jobber prises separat. Du får også opplæring, så du kan oppdatere innholdet selv hvis du vil. Du trenger ikke være teknisk.",
+      en: "We make small changes to text and images for you, up to 1 hour a month. It's included in the hosting and maintenance, and larger jobs are priced separately. You also get training so you can update the content yourself if you want. You don't need to be technical.",
     },
   },
   {
     id: "start",
     strong: ["komme i gang", "i gang", "starte", "bestille", "kontakt", "kontakte", "ring", "ringe", "telefon", "tilbud", "møte", "get started", "start", "order", "contact", "call", "phone", "quote", "meeting", "e-post", "epost", "email", "mail"],
     answer: {
-      no: `Send en melding via kontaktsiden eller på e-post til ${site.email}. Vi tar en prat, og innen ${draftDays} virkedager får du et gratis utkast.`,
-      en: `Send a message via the contact page or email ${site.email}. We'll have a chat, and within ${draftDays} business days you'll get a free draft.`,
+      no: `Send en melding via kontaktsiden eller på e-post til ${site.email}. Vi tar en prat, og vanligvis innen ${draftDays} virkedager får du et gratis utkast.`,
+      en: `Send a message via the contact page or email ${site.email}. We'll have a chat, and usually within ${draftDays} business days you'll get a free draft.`,
     },
     links: ["contact"],
   },
