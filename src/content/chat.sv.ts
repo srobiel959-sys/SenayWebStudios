@@ -36,7 +36,7 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   },
   hosting: {
     strong: ["webbhotell", "servrar", "drifttid", "nere"],
-    answer: `Hosting är där hemsidan «bor» på internet, så att alla kan nå den. Hos oss ingår hosting och drift i ${m.hosting} i månaden. Du behöver inte tänka på det.`,
+    answer: `Hosting är där hemsidan «bor» på internet, så att alla kan nå den. Hos oss ingår hosting och drift i ${m.hosting} i månaden. Du behöver inte tänka på det. ${m.vat}`,
   },
   https: {
     strong: ["certifikat", "hänglås", "hänglåset", "inte säker"],
@@ -101,17 +101,17 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   diy: {
     strong: ["göra själv", "bygga själv", "byrå", "byråer", "webbyrå"],
     weak: ["skillnad", "skillnaden", "andra"],
-    answer: `Du kan bygga en hemsida själv med Wix eller WordPress, men det tar tid, och du måste själv hålla den uppdaterad och synlig. Byråer tar ofta många tusen kronor innan du har sett något. Hos oss kostar det ${m.zero} att få den gjord, ${m.website} när den går live och ${m.hosting} i månaden, och vi sköter driften.`,
+    answer: `Du kan bygga en hemsida själv med Wix eller WordPress, men det tar tid, och du måste själv hålla den uppdaterad och synlig. Byråer tar ofta många tusen kronor innan du har sett något. Hos oss kostar det ${m.zero} att få den gjord, ${m.website} när den går live och ${m.hosting} i månaden, och vi sköter driften. ${m.vat}`,
   },
   monthly: {
     strong: ["månad", "månatlig", "mån", "underhåll", "abonnemang", String(m.hostingAmount)],
-    answer: `För ${m.hosting} i månaden får du hosting, säkerhetsuppdateringar och de ändringar du behöver. Säg till, så fixar vi det. Det är under ${m.perDay} om dagen, och ingen bindningstid.`,
+    answer: `För ${m.hosting} i månaden får du hosting, säkerhetsuppdateringar och de ändringar du behöver. Säg till, så fixar vi det. Det är under ${m.perDay} om dagen, och ingen bindningstid. ${m.vat}`,
     followUps: ["Kan jag säga upp?", "Kan jag ändra hemsidan själv?", "Vad ingår?"],
   },
   price: {
     strong: ["kosta", "kostar", "kostnad", "kostnader", "betala", "billig", "billigt", "dyr", "dyrt", String(m.websiteAmount)],
     weak: ["kronor", "pengar"],
-    answer: `Det kostar ${m.zero} att få hemsidan gjord, och du ser resultatet innan du betalar något. Är du nöjd betalar du ${m.website} en gång när den går live, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid.`,
+    answer: `Det kostar ${m.zero} att få hemsidan gjord, och du ser resultatet innan du betalar något. Är du nöjd betalar du ${m.website} en gång när den går live, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid. ${m.vat}`,
     followUps: ["Vad ingår?", `Vad får jag för ${m.hosting} i månaden?`, "Kan jag säga upp?"],
   },
   included: {

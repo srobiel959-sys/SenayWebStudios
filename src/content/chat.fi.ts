@@ -38,7 +38,7 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   },
   hosting: {
     strong: ["webhotell", "palvelin", "palvelime", "ylläpitopalvel", "alhaalla", "käyttökatko"],
-    answer: `Webhotelli eli hosting on paikka, jossa kotisivut «asuvat» internetissä, jotta kaikki pääsevät niille. Meillä palvelin ja ylläpito sisältyvät hintaan ${m.perMonth}. Sinun ei tarvitse miettiä sitä.`,
+    answer: `Webhotelli eli hosting on paikka, jossa kotisivut «asuvat» internetissä, jotta kaikki pääsevät niille. Meillä palvelin ja ylläpito sisältyvät hintaan ${m.perMonth}. Sinun ei tarvitse miettiä sitä. ${m.vat}`,
   },
   https: {
     strong: ["sertifikaat", "lukko", "lukon", "ei suojattu"],
@@ -103,17 +103,17 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   diy: {
     strong: ["tehdä itse", "itse tehdyt", "toimisto", "mainostoimisto", "kotisivukone"],
     weak: ["ero", "eroa", "muut"],
-    answer: `Voit tehdä kotisivut itse Wixillä tai WordPressillä, mutta se vie aikaa, ja sinun pitää itse pitää ne ajan tasalla ja näkyvillä. Toimistot laskuttavat usein tuhansia euroja ennen kuin olet nähnyt mitään. Meillä kotisivujen tekeminen maksaa ${m.zero}, julkaisu ${m.website} ja ylläpito ${m.perMonth}, ja me hoidamme ylläpidon.`,
+    answer: `Voit tehdä kotisivut itse Wixillä tai WordPressillä, mutta se vie aikaa, ja sinun pitää itse pitää ne ajan tasalla ja näkyvillä. Toimistot laskuttavat usein tuhansia euroja ennen kuin olet nähnyt mitään. Meillä kotisivujen tekeminen maksaa ${m.zero}, julkaisu ${m.website} ja ylläpito ${m.perMonth}, ja me hoidamme ylläpidon. ${m.vat}`,
   },
   monthly: {
     strong: ["kuukau", "kk", "ylläpito", "ylläpid", "kuukausimaksu", "tilaus", String(m.hostingAmount)],
-    answer: `Hintaan ${m.perMonth} sisältyvät palvelin, tietoturvapäivitykset ja tarvitsemasi muutokset. Kerro meille, niin hoidamme asian. Se on alle ${m.perDay} päivässä, eikä sitoutumisaikaa ole.`,
+    answer: `Hintaan ${m.perMonth} sisältyvät palvelin, tietoturvapäivitykset ja tarvitsemasi muutokset. Kerro meille, niin hoidamme asian. Se on alle ${m.perDay} päivässä, eikä sitoutumisaikaa ole. ${m.vat}`,
     followUps: ["Voinko irtisanoa?", "Voinko muokata kotisivuja itse?", "Mitä hintaan sisältyy?"],
   },
   price: {
     strong: ["hinta", "hinnat", "hinnan", "hinnoit", "maksaa", "maksavat", "maksu", "kustann", "paljonko", "halpa", "kallis", String(m.websiteAmount)],
     weak: ["euro", "rahaa"],
-    answer: `Kotisivujen tekeminen maksaa ${m.zero}, ja näet lopputuloksen ennen kuin maksat mitään. Jos olet tyytyväinen, maksat kerran ${m.website}, kun sivut julkaistaan, ja sen jälkeen ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa.`,
+    answer: `Kotisivujen tekeminen maksaa ${m.zero}, ja näet lopputuloksen ennen kuin maksat mitään. Jos olet tyytyväinen, maksat kerran ${m.website}, kun sivut julkaistaan, ja sen jälkeen ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
     followUps: ["Mitä hintaan sisältyy?", "Mitä kuukausimaksuun sisältyy?", "Voinko irtisanoa?"],
   },
   included: {

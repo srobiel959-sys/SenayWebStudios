@@ -129,7 +129,7 @@ export const en: Content = {
   industry: {
     eyebrow: "Websites for {bransje}",
     title: "Websites for {bransje}",
-    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in.`,
+    lead: `We build your website for free. You get a draft within ${draftDays} business days and only pay if you want it live: ${m.website} when it goes live and ${m.perMonth} for hosting. No lock-in. ${m.vat}`,
     metaDescription: `Websites for {bransje}: free draft within ${draftDays} business days, ${m.website} when it goes live and ${m.perMonth}. No lock-in, and you own the site.`,
     primaryCta: "Get a free draft",
     needsTitle: "What your website should have",
@@ -195,7 +195,7 @@ export const en: Content = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "when it goes live" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for hosting and changes" },
     ],
-    note: "No lock-in. You own the website.",
+    note: `No lock-in. You own the website. ${m.vat}`,
     link: "See what's included",
   },
 
@@ -243,7 +243,7 @@ export const en: Content = {
         "You own the website, domain and content",
       ],
     },
-    note: `We build your website for free. You pay ${m.website} only when it goes live, and then ${m.perMonth} for hosting.`,
+    note: `We build your website for free. You pay ${m.website} only when it goes live, and then ${m.perMonth} for hosting. ${m.vat}`,
     cta: "Get a free draft",
   },
 
@@ -357,7 +357,7 @@ export const en: Content = {
 
   pricing: {
     title: "What it costs",
-    lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.perMonth} for hosting and maintenance. No lock-in.`,
+    lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.perMonth} for hosting and maintenance. No lock-in. ${m.vat}`,
     packagesHeading: "The package",
     note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first.",
     faqTitle: "Questions about price",
@@ -395,7 +395,7 @@ export const en: Content = {
     faq: [
       {
         q: "How much does it cost?",
-        a: `It costs ${m.zero} to have your website built. If you are happy and want it live, you pay ${m.website} once, and then ${m.perMonth} for hosting and maintenance. No lock-in.`,
+        a: `It costs ${m.zero} to have your website built. If you are happy and want it live, you pay ${m.website} once, and then ${m.perMonth} for hosting and maintenance. No lock-in. ${m.vat}`,
       },
       {
         q: `What do I get for ${m.perMonth}?`,
@@ -411,7 +411,7 @@ export const en: Content = {
       },
       {
         q: "Is there anything extra?",
-        a: `No. ${m.website} when the site goes live and ${m.perMonth}. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it.`,
+        a: `No. ${m.website} when the site goes live and ${m.perMonth}. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it. ${m.vat}`,
       },
       {
         q: "Can I cancel?",
@@ -529,7 +529,7 @@ export const en: Content = {
 
   cta: {
     title: "Get a free draft of your website",
-    lead: `${m.zero} to build it. ${m.website} when it goes live, and ${m.perMonth} for hosting. No lock-in.`,
+    lead: `${m.zero} to build it. ${m.website} when it goes live, and ${m.perMonth} for hosting. No lock-in. ${m.vat}`,
     primary: "Get a free draft",
     secondary: "See what's included",
   },

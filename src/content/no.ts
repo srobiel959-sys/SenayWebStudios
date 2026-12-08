@@ -127,7 +127,7 @@ export const no = {
   industry: {
     eyebrow: "Nettside for {bransje}",
     title: "Nettside for {bransje}",
-    lead: `Vi lager nettsiden gratis. Du får et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding.`,
+    lead: `Vi lager nettsiden gratis. Du får et utkast innen ${draftDays} virkedager og betaler bare hvis du vil ha den live: ${m.website} når den går live og ${m.perMonth} for drift. Ingen binding. ${m.vat}`,
     metaDescription: `Nettside for {bransje}: gratis utkast innen ${draftDays} virkedager, ${m.website} når den går live og ${m.perMonth}. Ingen binding, og du eier siden.`,
     primaryCta: "Få et gratis utkast",
     needsTitle: "Dette bør nettsiden din ha",
@@ -196,7 +196,7 @@ export const no = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "når den går live" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og endringer" },
     ],
-    note: "Ingen binding. Du eier nettsiden.",
+    note: `Ingen binding. Du eier nettsiden. ${m.vat}`,
     link: "Se hva som er inkludert",
   },
 
@@ -250,7 +250,7 @@ export const no = {
         "Du eier nettside, domene og innhold",
       ],
     },
-    note: `Vi lager nettsiden gratis. Du betaler ${m.website} først når den går live, og deretter ${m.perMonth} for drift.`,
+    note: `Vi lager nettsiden gratis. Du betaler ${m.website} først når den går live, og deretter ${m.perMonth} for drift. ${m.vat}`,
     cta: "Få et gratis utkast",
   },
 
@@ -376,7 +376,7 @@ export const no = {
   // -------------------------------------------------------------------------
   pricing: {
     title: "Hva det koster",
-    lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding.`,
+    lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding. ${m.vat}`,
     packagesHeading: "Pakken",
     note: "Er du ikke fornøyd, betaler du ingenting. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først.",
     faqTitle: "Spørsmål om pris",
@@ -415,7 +415,7 @@ export const no = {
     faq: [
       {
         q: "Hva koster det?",
-        a: `Det koster ${m.zero} å få laget nettsiden. Er du fornøyd og vil ha den ut live, betaler du ${m.website} én gang, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding.`,
+        a: `Det koster ${m.zero} å få laget nettsiden. Er du fornøyd og vil ha den ut live, betaler du ${m.website} én gang, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding. ${m.vat}`,
       },
       {
         q: `Hva får jeg for ${m.perMonth}?`,
@@ -431,7 +431,7 @@ export const no = {
       },
       {
         q: "Kommer det noe i tillegg?",
-        a: `Nei. ${m.website} når siden går live og ${m.perMonth}. Det er alt. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det.`,
+        a: `Nei. ${m.website} når siden går live og ${m.perMonth}. Det er alt. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det. ${m.vat}`,
       },
       {
         q: "Kan jeg si opp?",
@@ -560,7 +560,7 @@ export const no = {
 
   cta: {
     title: "Få et gratis utkast av nettsiden din",
-    lead: `${m.zero} for å lage den. ${m.website} når den går live, og ${m.perMonth} for drift. Ingen binding.`,
+    lead: `${m.zero} for å lage den. ${m.website} når den går live, og ${m.perMonth} for drift. Ingen binding. ${m.vat}`,
     primary: "Få et gratis utkast",
     secondary: "Se hva som er inkludert",
   },

@@ -36,7 +36,7 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   },
   hosting: {
     strong: ["webhotel", "servere", "oppetid", "nede"],
-    answer: `Hosting er der, hvor hjemmesiden «bor» på internettet, så alle kan få adgang til den. Hos os er hosting og drift inkluderet i ${m.hosting} om måneden. Du behøver ikke tænke på det.`,
+    answer: `Hosting er der, hvor hjemmesiden «bor» på internettet, så alle kan få adgang til den. Hos os er hosting og drift inkluderet i ${m.hosting} om måneden. Du behøver ikke tænke på det. ${m.vat}`,
   },
   https: {
     strong: ["certifikat", "hængelås", "ikke sikker"],
@@ -101,17 +101,17 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   diy: {
     strong: ["lave selv", "gøre det selv", "bygge selv", "bureau", "bureauer", "webbureau"],
     weak: ["forskel", "forskellen", "andre"],
-    answer: `Du kan lave en hjemmeside selv med Wix eller WordPress, men det tager tid, og du skal selv holde den opdateret og synlig. Bureauer tager ofte mange tusinde kroner, før du har set noget. Hos os koster det ${m.zero} at få den lavet, ${m.website}, når den går live, og ${m.hosting} om måneden, og vi tager os af driften.`,
+    answer: `Du kan lave en hjemmeside selv med Wix eller WordPress, men det tager tid, og du skal selv holde den opdateret og synlig. Bureauer tager ofte mange tusinde kroner, før du har set noget. Hos os koster det ${m.zero} at få den lavet, ${m.website}, når den går live, og ${m.hosting} om måneden, og vi tager os af driften. ${m.vat}`,
   },
   monthly: {
     strong: ["måned", "månedlig", "md", "vedligeholdelse", "abonnement", String(m.hostingAmount)],
-    answer: `For ${m.hosting} om måneden får du hosting, sikkerhedsopdateringer og de ændringer, du har brug for. Du siger til, så ordner vi det. Det er under ${m.perDay} om dagen, og der er ingen binding.`,
+    answer: `For ${m.hosting} om måneden får du hosting, sikkerhedsopdateringer og de ændringer, du har brug for. Du siger til, så ordner vi det. Det er under ${m.perDay} om dagen, og der er ingen binding. ${m.vat}`,
     followUps: ["Kan jeg opsige?", "Kan jeg selv ændre hjemmesiden?", "Hvad er inkluderet?"],
   },
   price: {
     strong: ["koste", "koster", "omkostning", "omkostninger", "betale", "billig", "billigt", "dyr", "dyrt", String(m.websiteAmount)],
     weak: ["kroner", "penge"],
-    answer: `Det koster ${m.zero} at få lavet hjemmesiden, og du ser resultatet, før du betaler noget. Er du tilfreds, betaler du ${m.website} én gang, når den går live, og derefter ${m.hosting} om måneden for drift og vedligeholdelse. Ingen binding.`,
+    answer: `Det koster ${m.zero} at få lavet hjemmesiden, og du ser resultatet, før du betaler noget. Er du tilfreds, betaler du ${m.website} én gang, når den går live, og derefter ${m.hosting} om måneden for drift og vedligeholdelse. Ingen binding. ${m.vat}`,
     followUps: ["Hvad er inkluderet?", `Hvad får jeg for ${m.hosting} om måneden?`, "Kan jeg opsige?"],
   },
   included: {

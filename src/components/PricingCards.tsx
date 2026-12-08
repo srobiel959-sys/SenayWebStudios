@@ -46,6 +46,8 @@ export function PricingCards({ lang, c }: { lang: Lang; c: Content }) {
               </li>
             ))}
           </ol>
+          {/* Mva-status ved prisene (money i shared.ts). */}
+          <p className="mt-4 text-sm text-cream-muted">{m.vat}</p>
 
           <Link href={href(lang, "contact")} className={`${btnArrowLight} mt-10`}>
             {b.cta}

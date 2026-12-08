@@ -121,7 +121,7 @@ export const sv: Content = {
   industry: {
     eyebrow: "Hemsida för {bransje}",
     title: "Hemsida för {bransje}",
-    lead: `Vi gör hemsidan gratis. Du får ett utkast inom ${draftDays} arbetsdagar och betalar bara om du vill ha den live: ${m.website} vid lansering och ${m.perMonth} för drift. Ingen bindningstid.`,
+    lead: `Vi gör hemsidan gratis. Du får ett utkast inom ${draftDays} arbetsdagar och betalar bara om du vill ha den live: ${m.website} vid lansering och ${m.perMonth} för drift. Ingen bindningstid. ${m.vat}`,
     metaDescription: `Hemsida för {bransje}: gratis utkast inom ${draftDays} arbetsdagar, ${m.website} vid lansering och ${m.perMonth}. Ingen bindningstid, och du äger sidan.`,
     primaryCta: "Få ett gratis utkast",
     needsTitle: "Det här bör din hemsida ha",
@@ -187,7 +187,7 @@ export const sv: Content = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "när den går live" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "för drift och ändringar" },
     ],
-    note: "Ingen bindningstid. Du äger hemsidan.",
+    note: `Ingen bindningstid. Du äger hemsidan. ${m.vat}`,
     link: "Se vad som ingår",
   },
 
@@ -235,7 +235,7 @@ export const sv: Content = {
         "Du äger hemsida, domän och innehåll",
       ],
     },
-    note: `Vi gör hemsidan gratis. Du betalar ${m.website} först när den går live, och sedan ${m.perMonth} för drift.`,
+    note: `Vi gör hemsidan gratis. Du betalar ${m.website} först när den går live, och sedan ${m.perMonth} för drift. ${m.vat}`,
     cta: "Få ett gratis utkast",
   },
 
@@ -349,7 +349,7 @@ export const sv: Content = {
 
   pricing: {
     title: "Vad det kostar",
-    lead: `Vi gör hemsidan gratis. Är du nöjd betalar du ${m.website} när den går live, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid.`,
+    lead: `Vi gör hemsidan gratis. Är du nöjd betalar du ${m.website} när den går live, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid. ${m.vat}`,
     packagesHeading: "Paketet",
     note: "Är du inte nöjd betalar du ingenting. Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris.",
     faqTitle: "Frågor om priset",
@@ -386,7 +386,7 @@ export const sv: Content = {
     faq: [
       {
         q: "Vad kostar det?",
-        a: `Det kostar ${m.zero} att få hemsidan gjord. Är du nöjd och vill ha den live betalar du ${m.website} en gång, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid.`,
+        a: `Det kostar ${m.zero} att få hemsidan gjord. Är du nöjd och vill ha den live betalar du ${m.website} en gång, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid. ${m.vat}`,
       },
       {
         q: `Vad får jag för ${m.hosting} i månaden?`,
@@ -402,7 +402,7 @@ export const sv: Content = {
       },
       {
         q: "Tillkommer det något?",
-        a: `Nej. ${m.website} när sidan går live och ${m.hosting} i månaden. Det är allt. Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris, och du bestämmer själv om du vill ha det.`,
+        a: `Nej. ${m.website} när sidan går live och ${m.hosting} i månaden. Det är allt. Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris, och du bestämmer själv om du vill ha det. ${m.vat}`,
       },
       {
         q: "Kan jag säga upp?",
@@ -518,7 +518,7 @@ export const sv: Content = {
 
   cta: {
     title: "Få ett gratis utkast av din hemsida",
-    lead: `${m.zero} för att göra den. ${m.website} när den går live, och ${m.perMonth} för drift. Ingen bindningstid.`,
+    lead: `${m.zero} för att göra den. ${m.website} när den går live, och ${m.perMonth} för drift. Ingen bindningstid. ${m.vat}`,
     primary: "Få ett gratis utkast",
     secondary: "Se vad som ingår",
   },

@@ -121,6 +121,9 @@ export function money(lang: Lang) {
     perMonth: `${fmt(hosting)}/${perMonthUnit[lang]}`,
     /** Månedsprisen per dag, rundet opp: «27 kr». */
     perDay: fmt(Math.ceil(hosting / 30)),
+    /** Mva-status ved prisene: «Frontdor er ikke mva-registrert.» Står ved hver pris på sidene og i chatten
+        (Senays beslutning 08.12.2026). Tom hvis brand.vatRegistered blir true: da må teksten bestemmes på nytt. */
+    vat: vatStatus(lang)?.sentence ?? "",
   };
 }
 

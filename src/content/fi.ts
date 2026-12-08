@@ -123,7 +123,7 @@ export const fi: Content = {
   industry: {
     eyebrow: "Kotisivut {bransje}",
     title: "Kotisivut {bransje}",
-    lead: `Teemme kotisivut ilmaiseksi. Saat luonnoksen ${draftDays} arkipäivän kuluessa ja maksat vain, jos haluat julkaista sivut: ${m.website} julkaisun yhteydessä ja ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa.`,
+    lead: `Teemme kotisivut ilmaiseksi. Saat luonnoksen ${draftDays} arkipäivän kuluessa ja maksat vain, jos haluat julkaista sivut: ${m.website} julkaisun yhteydessä ja ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
     metaDescription: `Kotisivut {bransje}: ilmainen luonnos ${draftDays} arkipäivässä, ${m.website} julkaisun yhteydessä ja ${m.perMonth}. Ei sitoutumisaikaa, ja sivut ovat sinun.`,
     primaryCta: "Pyydä ilmainen luonnos",
     needsTitle: "Tätä kotisivuillasi kannattaa olla",
@@ -189,7 +189,7 @@ export const fi: Content = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "kun sivut julkaistaan" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "ylläpidosta ja muutoksista" },
     ],
-    note: "Ei sitoutumisaikaa. Kotisivut ovat sinun.",
+    note: `Ei sitoutumisaikaa. Kotisivut ovat sinun. ${m.vat}`,
     link: "Katso, mitä hintaan sisältyy",
   },
 
@@ -237,7 +237,7 @@ export const fi: Content = {
         "Omistat kotisivut, verkkotunnuksen ja sisällön",
       ],
     },
-    note: `Teemme kotisivut ilmaiseksi. Maksat ${m.website} vasta, kun sivut julkaistaan, ja sen jälkeen ${m.perMonth} ylläpidosta.`,
+    note: `Teemme kotisivut ilmaiseksi. Maksat ${m.website} vasta, kun sivut julkaistaan, ja sen jälkeen ${m.perMonth} ylläpidosta. ${m.vat}`,
     cta: "Pyydä ilmainen luonnos",
   },
 
@@ -351,7 +351,7 @@ export const fi: Content = {
 
   pricing: {
     title: "Mitä se maksaa",
-    lead: `Teemme kotisivut ilmaiseksi. Jos olet tyytyväinen, maksat ${m.website}, kun sivut julkaistaan, ja sen jälkeen ${m.hosting} kuukaudessa ylläpidosta. Ei sitoutumisaikaa.`,
+    lead: `Teemme kotisivut ilmaiseksi. Jos olet tyytyväinen, maksat ${m.website}, kun sivut julkaistaan, ja sen jälkeen ${m.hosting} kuukaudessa ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
     packagesHeading: "Paketti",
     note: "Jos et ole tyytyväinen, et maksa mitään. Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen.",
     faqTitle: "Kysymyksiä hinnasta",
@@ -388,7 +388,7 @@ export const fi: Content = {
     faq: [
       {
         q: "Mitä se maksaa?",
-        a: `Kotisivujen tekeminen maksaa ${m.zero}. Jos olet tyytyväinen ja haluat julkaista sivut, maksat kerran ${m.website} ja sen jälkeen ${m.hosting} kuukaudessa ylläpidosta. Ei sitoutumisaikaa.`,
+        a: `Kotisivujen tekeminen maksaa ${m.zero}. Jos olet tyytyväinen ja haluat julkaista sivut, maksat kerran ${m.website} ja sen jälkeen ${m.hosting} kuukaudessa ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
       },
       {
         q: `Mitä kuukausimaksuun (${m.hosting}) sisältyy?`,
@@ -404,7 +404,7 @@ export const fi: Content = {
       },
       {
         q: "Tuleeko jotain lisäkuluja?",
-        a: `Ei. ${m.website}, kun sivut julkaistaan, ja ${m.hosting} kuukaudessa. Siinä kaikki. Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen, ja päätät itse, haluatko sen.`,
+        a: `Ei. ${m.website}, kun sivut julkaistaan, ja ${m.hosting} kuukaudessa. Siinä kaikki. Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen, ja päätät itse, haluatko sen. ${m.vat}`,
       },
       {
         q: "Voinko irtisanoa palvelun?",
@@ -520,7 +520,7 @@ export const fi: Content = {
 
   cta: {
     title: "Pyydä ilmainen luonnos kotisivuistasi",
-    lead: `Tekeminen maksaa ${m.zero}. ${m.website}, kun sivut julkaistaan, ja ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa.`,
+    lead: `Tekeminen maksaa ${m.zero}. ${m.website}, kun sivut julkaistaan, ja ${m.perMonth} ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
     primary: "Pyydä ilmainen luonnos",
     secondary: "Katso, mitä hintaan sisältyy",
   },
