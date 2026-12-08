@@ -29,7 +29,7 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   domain: {
     strong: ["verkkotunn", "domain", "domainin", "nettiosoite"],
     weak: ["ostaa", "osoite", "rekisteröi", "oma", "oman", "tarvitsen"],
-    answer: "Verkkotunnus on kotisivujesi osoite, esimerkiksi yrityksesi.fi. Verkkotunnus maksaa yleensä vain pienen vuosimaksun verkkotunnusten välittäjälle. Meillä omistat verkkotunnuksen itse. Jos sinulla ei vielä ole sellaista, autamme sinua hankkimaan sen.",
+    answer: "Verkkotunnus on kotisivujesi osoite, esimerkiksi yrityksesi.fi. Ostat ja maksat sen itse verkkotunnusten välittäjältä, yleensä pientä vuosimaksua vastaan. Silloin omistat verkkotunnuksen itse. Otamme sen käyttöön puolestasi maksutta, ja jos sinulla ei vielä ole sellaista, autamme sinua valitsemaan ja ostamaan sen.",
     followUps: ["Mitä on webhotelli?", "Saanko sähköpostin omaan verkkotunnukseen?"],
   },
   businessEmail: {

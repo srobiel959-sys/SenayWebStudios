@@ -7,6 +7,8 @@ import type { Content } from "./no";
 import { brand, draftDays, formatDate, lighthouse, money } from "./shared";
 
 const m = money("fi");
+/** Ved prisene: kunden kjøper og betaler domenet selv, og Frontdor setter det opp gratis (Senays beslutning 08.12.2026). */
+const domainNote = "Ostat ja maksat verkkotunnuksen itse, ja me otamme sen käyttöön maksutta.";
 /** «Frontdorin» – nimen genetiivi. */
 const brandGen = `${brand.name}in`;
 
@@ -189,7 +191,7 @@ export const fi: Content = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "kun sivut julkaistaan" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "ylläpidosta ja muutoksista" },
     ],
-    note: `Ei sitoutumisaikaa. Kotisivut ovat sinun. ${m.vat}`,
+    note: `Ei sitoutumisaikaa. Kotisivut ovat sinun. ${m.vat} ${domainNote}`,
     link: "Katso, mitä hintaan sisältyy",
   },
 
@@ -351,6 +353,7 @@ export const fi: Content = {
 
   pricing: {
     title: "Mitä se maksaa",
+    domainNote,
     lead: `Teemme kotisivut ilmaiseksi. Jos olet tyytyväinen, maksat ${m.website}, kun sivut julkaistaan, ja sen jälkeen ${m.hosting} kuukaudessa ylläpidosta. Ei sitoutumisaikaa. ${m.vat}`,
     packagesHeading: "Paketti",
     note: "Jos et ole tyytyväinen, et maksa mitään. Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen.",
@@ -404,7 +407,7 @@ export const fi: Content = {
       },
       {
         q: "Tuleeko jotain lisäkuluja?",
-        a: `Ei. ${m.website}, kun sivut julkaistaan, ja ${m.hosting} kuukaudessa. Siinä kaikki. Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen, ja päätät itse, haluatko sen. ${m.vat}`,
+        a: `Meille ei: ${m.website}, kun sivut julkaistaan, ja ${m.hosting} kuukaudessa, siinä kaikki. ${domainNote} Jos haluat jotain aivan uutta, kuten verkkokaupan, saat ensin erillisen kiinteähintaisen tarjouksen, ja päätät itse, haluatko sen. ${m.vat}`,
       },
       {
         q: "Voinko irtisanoa palvelun?",
@@ -453,7 +456,7 @@ export const fi: Content = {
     valuesHeading: "Näin toimimme",
     values: [
       { title: "Yksi yhteyshenkilö", text: "Puhut saman henkilön kanssa ensimmäisestä keskustelusta julkaisuun asti, ja sen jälkeenkin." },
-      { title: "Tiedossa oleva hinta", text: `${m.zero} kotisivujen tekemisestä, ei sitoutumisaikaa eikä piilomaksuja.` },
+      { title: "Tiedossa oleva hinta", text: `${m.zero} kotisivujen tekemisestä, ei sitoutumisaikaa eikä piilomaksuja. ${domainNote}` },
       { title: "Mitattu laatu", text: "Mittaamme kaiken tekemämme nopeuden ja saavutettavuuden ennen julkaisua." },
     ],
   },

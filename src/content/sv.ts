@@ -7,6 +7,8 @@ import type { Content } from "./no";
 import { brand, draftDays, formatDate, lighthouse, money } from "./shared";
 
 const m = money("sv");
+/** Ved prisene: kunden kjøper og betaler domenet selv, og Frontdor setter det opp gratis (Senays beslutning 08.12.2026). */
+const domainNote = "Domänen köper och betalar du själv, och vi sätter upp den gratis.";
 
 export const sv: Content = {
   site: {
@@ -187,7 +189,7 @@ export const sv: Content = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "när den går live" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "för drift och ändringar" },
     ],
-    note: `Ingen bindningstid. Du äger hemsidan. ${m.vat}`,
+    note: `Ingen bindningstid. Du äger hemsidan. ${m.vat} ${domainNote}`,
     link: "Se vad som ingår",
   },
 
@@ -349,6 +351,7 @@ export const sv: Content = {
 
   pricing: {
     title: "Vad det kostar",
+    domainNote,
     lead: `Vi gör hemsidan gratis. Är du nöjd betalar du ${m.website} när den går live, och sedan ${m.hosting} i månaden för drift och underhåll. Ingen bindningstid. ${m.vat}`,
     packagesHeading: "Paketet",
     note: "Är du inte nöjd betalar du ingenting. Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris.",
@@ -402,7 +405,7 @@ export const sv: Content = {
       },
       {
         q: "Tillkommer det något?",
-        a: `Nej. ${m.website} när sidan går live och ${m.hosting} i månaden. Det är allt. Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris, och du bestämmer själv om du vill ha det. ${m.vat}`,
+        a: `Inte till oss: ${m.website} när sidan går live och ${m.hosting} i månaden, och det är allt. ${domainNote} Vill du ha något helt nytt, som en webbshop, får du först en egen offert med fast pris, och du bestämmer själv om du vill ha det. ${m.vat}`,
       },
       {
         q: "Kan jag säga upp?",
@@ -451,7 +454,7 @@ export const sv: Content = {
     valuesHeading: "Så jobbar vi",
     values: [
       { title: "En kontaktperson", text: "Du pratar med samma person från första samtalet till lanseringen, och efteråt." },
-      { title: "Känt pris", text: `${m.zero} för att göra hemsidan, ingen bindningstid och inga dolda avgifter.` },
+      { title: "Känt pris", text: `${m.zero} för att göra hemsidan, ingen bindningstid och inga dolda avgifter. ${domainNote}` },
       { title: "Uppmätt kvalitet", text: "Vi mäter hastighet och tillgänglighet på allt vi gör, innan det går live." },
     ],
   },

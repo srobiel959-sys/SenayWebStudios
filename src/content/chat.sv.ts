@@ -27,7 +27,7 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   domain: {
     strong: ["domän", "domänen", "domäner", "webbadress"],
     weak: ["köpa", "adress", "registrera", "kosta", "eget", "egen", "behöver"],
-    answer: "Domänen är hemsidans adress, till exempel dittforetag.se. En domän kostar oftast en liten årsavgift hos en domänleverantör. Hos oss äger du domänen själv. Har du ingen ännu hjälper vi dig att skaffa en.",
+    answer: "Domänen är hemsidans adress, till exempel dittforetag.se. Du köper och betalar den själv hos en domänleverantör, oftast för en liten årsavgift. Då äger du domänen själv. Vi sätter upp den åt dig gratis, och har du ingen ännu hjälper vi dig att välja och köpa en.",
     followUps: ["Vad är hosting?", "Kan jag få e-post på domänen?"],
   },
   businessEmail: {

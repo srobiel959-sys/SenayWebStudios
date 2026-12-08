@@ -5,6 +5,8 @@ import { brand, draftDays, lighthouse, money } from "./shared";
 
 // Prices written the English way: «NOK 4,599», «NOK 799/mo».
 const m = money("en");
+/** Ved prisene: kunden kjøper og betaler domenet selv, og Frontdor setter det opp gratis (Senays beslutning 08.12.2026). */
+const domainNote = "You buy and pay for the domain yourself, and we set it up for free.";
 
 // "2026-11-15" → "15 November 2026"
 const measuredDate = new Date(`${lighthouse.measured}T12:00:00Z`).toLocaleDateString("en-GB", {
@@ -195,7 +197,7 @@ export const en: Content = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "when it goes live" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for hosting and changes" },
     ],
-    note: `No lock-in. You own the website. ${m.vat}`,
+    note: `No lock-in. You own the website. ${m.vat} ${domainNote}`,
     link: "See what's included",
   },
 
@@ -357,6 +359,7 @@ export const en: Content = {
 
   pricing: {
     title: "What it costs",
+    domainNote,
     lead: `We build your website for free. If you are happy, you pay ${m.website} when it goes live, and then ${m.perMonth} for hosting and maintenance. No lock-in. ${m.vat}`,
     packagesHeading: "The package",
     note: "If you are not happy, you pay nothing. If you want something completely new, like an online shop, you get a separate fixed-price quote first.",
@@ -411,7 +414,7 @@ export const en: Content = {
       },
       {
         q: "Is there anything extra?",
-        a: `No. ${m.website} when the site goes live and ${m.perMonth}. That's it. If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it. ${m.vat}`,
+        a: `Not to us: ${m.website} when the site goes live and ${m.perMonth}, and that's it. ${domainNote} If you want something completely new, like an online shop, you get a separate fixed-price quote first, and you decide whether you want it. ${m.vat}`,
       },
       {
         q: "Can I cancel?",
@@ -462,7 +465,7 @@ export const en: Content = {
     valuesHeading: "How we work",
     values: [
       { title: "One contact", text: "You talk to the same person from the first conversation to launch, and afterwards." },
-      { title: "A known price", text: `${m.zero} to build your website, no lock-in and no hidden fees.` },
+      { title: "A known price", text: `${m.zero} to build your website, no lock-in and no hidden fees. ${domainNote}` },
       { title: "Measured quality", text: "We measure speed and accessibility on everything we build before it goes live." },
     ],
   },

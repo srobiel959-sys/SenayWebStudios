@@ -5,6 +5,8 @@ import { brand, draftDays, lighthouse, money } from "./shared";
 
 // Prisene skrevet på norsk: «4 599 kr», «799 kr/mnd».
 const m = money("no");
+/** Ved prisene: kunden kjøper og betaler domenet selv, og Frontdor setter det opp gratis (Senays beslutning 08.12.2026). */
+const domainNote = "Domenet kjøper og betaler du selv, og vi setter det opp gratis.";
 
 export const no = {
   site: {
@@ -196,7 +198,7 @@ export const no = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "når den går live" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og endringer" },
     ],
-    note: `Ingen binding. Du eier nettsiden. ${m.vat}`,
+    note: `Ingen binding. Du eier nettsiden. ${m.vat} ${domainNote}`,
     link: "Se hva som er inkludert",
   },
 
@@ -376,6 +378,7 @@ export const no = {
   // -------------------------------------------------------------------------
   pricing: {
     title: "Hva det koster",
+    domainNote,
     lead: `Vi lager nettsiden gratis. Er du fornøyd, betaler du ${m.website} når den går live, og deretter ${m.perMonth} for drift og vedlikehold. Ingen binding. ${m.vat}`,
     packagesHeading: "Pakken",
     note: "Er du ikke fornøyd, betaler du ingenting. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først.",
@@ -431,7 +434,7 @@ export const no = {
       },
       {
         q: "Kommer det noe i tillegg?",
-        a: `Nei. ${m.website} når siden går live og ${m.perMonth}. Det er alt. Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det. ${m.vat}`,
+        a: `Ikke til oss: ${m.website} når siden går live og ${m.perMonth}, og det er alt. ${domainNote} Ønsker du noe helt nytt, som en nettbutikk, får du et eget tilbud med fast pris først, og du bestemmer selv om du vil ha det. ${m.vat}`,
       },
       {
         q: "Kan jeg si opp?",
@@ -487,7 +490,7 @@ export const no = {
     valuesHeading: "Slik jobber vi",
     values: [
       { title: "Én kontaktperson", text: "Du snakker med den samme personen fra første samtale til lansering, og etterpå." },
-      { title: "Kjent pris", text: `${m.zero} for å lage nettsiden, ingen binding og ingen skjulte gebyrer.` },
+      { title: "Kjent pris", text: `${m.zero} for å lage nettsiden, ingen binding og ingen skjulte gebyrer. ${domainNote}` },
       { title: "Målt kvalitet", text: "Vi måler hastighet og tilgjengelighet på alt vi lager, før det går live." },
     ],
   },

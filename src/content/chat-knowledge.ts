@@ -98,8 +98,8 @@ const baseTopics: BaseTopic[] = [
     strong: ["domene", "domenet", "domener", "domain", "domains", "nettadresse", "web address", "url"],
     weak: ["kjøpe", "buy", "adresse", "address", "registrere", "register", "koste", "pris", "cost", "price", "eget", "egen", "own", "trenger", "need"],
     answer: {
-      no: "Domenet er adressen til nettsiden, for eksempel dinbedrift.no. Et .no-domene koster vanligvis noen hundre kroner i året hos en domeneleverandør. Hos oss eier du domenet selv. Har du ikke ett ennå, hjelper vi deg med å skaffe det.",
-      en: "The domain is your website's address, for example yourbusiness.no or yourbusiness.se. A domain usually costs a small yearly fee from a domain registrar. With us you own the domain yourself. If you don't have one yet, we'll help you get it.",
+      no: "Domenet er adressen til nettsiden, for eksempel dinbedrift.no. Du kjøper og betaler det selv hos en domeneleverandør, og et .no-domene koster vanligvis noen hundre kroner i året. Da eier du domenet selv. Vi setter det opp for deg gratis, og har du ikke ett ennå, hjelper vi deg med å velge og kjøpe det.",
+      en: "The domain is your website's address, for example yourbusiness.no. You buy and pay for it yourself from a domain registrar, and a .no domain usually costs a few hundred kroner a year. That way you own the domain yourself. We set it up for you for free, and if you don't have one yet, we'll help you choose and buy it.",
     },
     followUps: {
       no: ["Hva er hosting?", "Kan jeg få e-post på domenet?"],

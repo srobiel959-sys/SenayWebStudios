@@ -27,7 +27,7 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   domain: {
     strong: ["domæne", "domænet", "domæner", "webadresse"],
     weak: ["købe", "adresse", "registrere", "koste", "eget", "egen", "brug for"],
-    answer: "Domænet er hjemmesidens adresse, for eksempel ditfirma.dk. Et domæne koster som regel kun et mindre årligt beløb hos en domæneudbyder. Hos os ejer du selv domænet. Har du ikke et endnu, hjælper vi dig med at skaffe det.",
+    answer: "Domænet er hjemmesidens adresse, for eksempel ditfirma.dk. Du køber og betaler det selv hos en domæneudbyder, som regel for et mindre årligt beløb. Så ejer du selv domænet. Vi sætter det op for dig gratis, og har du ikke et endnu, hjælper vi dig med at vælge og købe det.",
     followUps: ["Hvad er hosting?", "Kan jeg få e-mail på domænet?"],
   },
   businessEmail: {

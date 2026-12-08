@@ -7,6 +7,8 @@ import type { Content } from "./no";
 import { brand, draftDays, formatDate, lighthouse, money } from "./shared";
 
 const m = money("da");
+/** Ved prisene: kunden kjøper og betaler domenet selv, og Frontdor setter det opp gratis (Senays beslutning 08.12.2026). */
+const domainNote = "Domænet køber og betaler du selv, og vi sætter det op gratis.";
 
 export const da: Content = {
   site: {
@@ -187,7 +189,7 @@ export const da: Content = {
       { value: m.websiteAmount, prefix: m.prefix, suffix: m.suffix, label: "når den går live" },
       { value: m.hostingAmount, prefix: m.prefix, suffix: `${m.suffix}${m.perMonthSuffix}`, label: "for drift og ændringer" },
     ],
-    note: `Ingen binding. Du ejer hjemmesiden. ${m.vat}`,
+    note: `Ingen binding. Du ejer hjemmesiden. ${m.vat} ${domainNote}`,
     link: "Se, hvad der er inkluderet",
   },
 
@@ -349,6 +351,7 @@ export const da: Content = {
 
   pricing: {
     title: "Hvad det koster",
+    domainNote,
     lead: `Vi laver hjemmesiden gratis. Er du tilfreds, betaler du ${m.website}, når den går live, og derefter ${m.hosting} om måneden for drift og vedligeholdelse. Ingen binding. ${m.vat}`,
     packagesHeading: "Pakken",
     note: "Er du ikke tilfreds, betaler du ingenting. Ønsker du noget helt nyt, som en webshop, får du først et separat tilbud til fast pris.",
@@ -402,7 +405,7 @@ export const da: Content = {
       },
       {
         q: "Kommer der noget oveni?",
-        a: `Nej. ${m.website}, når siden går live, og ${m.hosting} om måneden. Det er det hele. Ønsker du noget helt nyt, som en webshop, får du først et separat tilbud til fast pris, og du bestemmer selv, om du vil have det. ${m.vat}`,
+        a: `Ikke til os: ${m.website}, når siden går live, og ${m.hosting} om måneden, og det er det hele. ${domainNote} Ønsker du noget helt nyt, som en webshop, får du først et separat tilbud til fast pris, og du bestemmer selv, om du vil have det. ${m.vat}`,
       },
       {
         q: "Kan jeg opsige?",
@@ -451,7 +454,7 @@ export const da: Content = {
     valuesHeading: "Sådan arbejder vi",
     values: [
       { title: "Én kontaktperson", text: "Du taler med den samme person fra den første samtale til lanceringen, og bagefter." },
-      { title: "Kendt pris", text: `${m.zero} for at lave hjemmesiden, ingen binding og ingen skjulte gebyrer.` },
+      { title: "Kendt pris", text: `${m.zero} for at lave hjemmesiden, ingen binding og ingen skjulte gebyrer. ${domainNote}` },
       { title: "Målt kvalitet", text: "Vi måler hastighed og tilgængelighed på alt, hvad vi laver, før det går live." },
     ],
   },
