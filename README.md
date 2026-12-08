@@ -87,6 +87,7 @@ Nettsiden er statisk. Den har ingen innlogging, API-ruter eller hemmelige nøkle
 - Sikkerhetshoder for alle sider i `next.config.ts`: Content-Security-Policy (bare innhold fra nettsiden selv), HSTS, `X-Frame-Options`, `nosniff`, Referrer-Policy, Permissions-Policy og Cross-Origin-Opener-Policy. `X-Powered-By` er slått av.
 - Alt brukere skriver (chat og skjema) vises som ren tekst. Chatten sender ingenting noe sted; kontaktskjemaet sender bare til Formspree. Skjemafeltene har maks lengde, og en skjult felle stopper enkle spamroboter.
 - `.env*` er utelatt fra git. Sjekk `npm audit --omit=dev` før hver lansering.
+- **Personvernsjekk:** `node scripts/privacy-check.mjs` mot et ferdig bygg (`npx next start -p 3200`). En ny nettleserprofil blar gjennom 16 sider og bruker byggeren, chatten og kontaktskjemaet med oppdiktede data. Den skal vise «Alt i orden»: 0 informasjonskapsler, tom localStorage, ingen forespørsler til andre enn egen server, chatten og skjemaet sender ingenting selv, og sessionStorage har bare `frontdor:skisse` etter byggeren. Kjør den når noe nytt lagres i nettleseren eller en ekstern tjeneste legges til, og oppdater personvernsiden samtidig.
 
 Kommer det senere et skjema-API, en innlogging eller en database: legg nøkler i Vercels miljøvariabler (aldri i koden), valider alt på serveren, og legg på rate limiting på endepunktene.
 
