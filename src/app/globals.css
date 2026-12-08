@@ -135,8 +135,8 @@ body {
   }
 }
 
-/* Toppen av siden tones inn ved første sidevisning i økta: 400 ms, 60 ms mellom hvert ledd.
-   Etter det står den ferdig med en gang (data-intro settes av skriptet i RootShell.tsx). */
+/* Toppen av siden tones inn når siden lastes: 400 ms, 60 ms mellom hvert ledd. Sider man går til
+   etterpå i appen står ferdig med en gang (data-intro settes av skriptet i RootShell.tsx, uten lagring). */
 @keyframes hero-in {
   from {
     /* 0.01 i stedet for 0, så nettleseren regner teksten som synlig med en gang (raskere LCP). */

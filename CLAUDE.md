@@ -162,7 +162,7 @@ import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 ```
 
 - **Toppen av siden** (det første man ser) animeres med CSS, ikke med JavaScript: `.hero-in` + `.hero-in-2/3/4`, `.word-rise` (forsiden), `.door-draw` (dørkarmen i `PageHero`: tre streker, ferdig på 500 ms), `.dm-rise` + `.dm-d1–d4` (eksempelsidene). De starter på opasitet 0.01, aldri 0, så nettleseren regner innholdet som synlig med en gang (LCP).
-- **Hero bare ved første visning i økta:** et lite fast skript i `<head>` (`RootShell`) setter `html[data-intro="done"]` når `sessionStorage['frontdor:intro']` finnes. Da står `.hero-in` og `.word-rise` stille. Første gang settes attributtet 700 ms etter `DOMContentLoaded`, så animasjonen (400 ms, 60 ms mellom leddene) får spille ferdig. Det samme gjelder `.door-draw`.
+- **Hero bare når siden lastes:** et lite fast skript i `<head>` (`RootShell`) setter `html[data-intro="done"]` 700 ms etter `DOMContentLoaded`, så animasjonen (400 ms, 60 ms mellom leddene) får spille ferdig. Etter det står `.hero-in`, `.word-rise` og `.door-draw` stille på sidene man går til i appen. **Ingenting lagres** (ikke sessionStorage, bestemt i revisjonen 08.12.2026): en ny lasting av siden spiller inntoningen igjen.
 - **Egen kode:** `useEffect(() => reveal(el, { preset: "scale" }), [])`. Funksjonen returnerer oppryddingen selv.
 - **Sideoverganger** er automatiske for alle lenker (React `<ViewTransition>`). Bare opasitet: den gamle siden tones ut på 150 ms, den nye inn på 220 ms, uten forsinkelse og uten forskyvning. Nettlesere uten støtte bytter side som vanlig.
 - **Små overganger** i Tailwind: `transition-… duration-200 ease-calm`. Felles knappeklasser står i `src/lib/ui.ts`:

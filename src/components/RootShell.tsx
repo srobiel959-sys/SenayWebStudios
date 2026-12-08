@@ -31,19 +31,18 @@ export function rootMetadata(lang: Lang): Metadata {
 
 export const rootViewport: Viewport = { themeColor: "#ffffff" };
 
-// Toppen av siden tones inn bare ved første sidevisning i økta (se html[data-intro] i globals.css).
-// Skriptet kjører før siden tegnes: har fanen sett en side før (sessionStorage), står alt ferdig med
-// en gang. Ellers spilles inntoningen, og merket settes når den er ferdig, så senere sider i appen
-// ikke animeres. Fast tekst uten data fra besøkende; CSP-en tillater inline-skript.
+// Toppen av siden tones inn når siden lastes (se html[data-intro] i globals.css). Merket settes når
+// inntoningen er ferdig (700 ms etter DOMContentLoaded), så sidene man går til etterpå i appen står
+// ferdig med en gang. Ingenting lagres i nettleseren: en ny lasting spiller inntoningen (400 ms) igjen.
+// Fast tekst uten data fra besøkende; CSP-en tillater inline-skript.
 const introScript =
-  'try{var k="frontdor:intro",d=document.documentElement,f=function(){d.dataset.intro="done"};' +
-  'if(sessionStorage.getItem(k))f();else{sessionStorage.setItem(k,"1");' +
-  'document.addEventListener("DOMContentLoaded",function(){setTimeout(f,700)})}}catch(e){}';
+  'document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){' +
+  'document.documentElement.dataset.intro="done"},700)});';
 
 export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const c = getContent(lang);
   return (
-    // suppressHydrationWarning: skriptet over setter data-intro før React tar over.
+    // suppressHydrationWarning: skriptet over setter data-intro på <html> utenom React.
     <html lang={langInfo[lang].html} className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element -- App Router: <head> i rot-layouten er riktig her */}
       <head>
