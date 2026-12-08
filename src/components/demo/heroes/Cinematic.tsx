@@ -1,7 +1,8 @@
 import { Brand, DemoLink, HeroButtons, HoursList, NavLinks, OpenLine, Photo, accentTitle, brightness, btn, contrast, type DemoCtx } from "../kit";
 
 // Filmatisk: bildet fra kant til kant med menyen oppå, en stor tittel nede til venstre og en
-// frostet brikke med åpningstidene. Mørk og varm, med mye luft.
+// frostet brikke med åpningstidene. Mørk og varm, med mye luft. På selve eksempelsiden faller myke
+// lysstråler inn oppe fra høyre, mellom bildet og skyggen (fx/lightRays.ts).
 
 const serif = new Set(["bodoni", "instrument", "fraunces"]);
 
@@ -14,6 +15,7 @@ export function CinematicTop({ ctx }: { ctx: DemoCtx }) {
   return (
     <section className="cin relative isolate flex flex-col overflow-hidden bg-[var(--d-dark)] text-white">
       <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="100vw" className="dm-kenburns -z-20" />
+      {ctx.backdrop}
       <div className="cin-shade absolute inset-0 -z-10" aria-hidden="true" />
 
       <header className="flex items-center justify-between gap-4 px-5 py-5 @3xl:px-12 @3xl:py-7">

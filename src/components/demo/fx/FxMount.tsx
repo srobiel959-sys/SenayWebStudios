@@ -12,10 +12,10 @@ import type { Mount } from "./gl";
 
 const loaders: Record<Backdrop, () => Promise<{ mount: Mount }>> = {
   grainient: () => import("./grainient"),
-  aurora: () => import("./grainient"),
-  silk: () => import("./grainient"),
-  lightRays: () => import("./grainient"),
-  dotGrid: () => import("./grainient"),
+  aurora: () => import("./aurora"),
+  silk: () => import("./silk"),
+  lightRays: () => import("./lightRays"),
+  dotGrid: () => import("./dotGrid"),
 };
 
 const FINE_POINTER = "(pointer: fine)";

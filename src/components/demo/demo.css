@@ -133,6 +133,16 @@
 [data-fx-on] > .fx-still {
   opacity: 0;
 }
+/* Lysstrålene legges på bildet som lys (screen): de lysner bare, og skyggen over (cin-shade) holder
+   teksten mørk bak seg. Øverst, bak menyen og knappen, tones de bort. */
+[data-fx-backdrop="lightRays"] {
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, transparent 9%, #000 30%);
+}
+/* Prikkene i bento-ruten samler seg nede til høyre og tones bort mot tittelen. */
+[data-fx-backdrop="dotGrid"] {
+  mask-image: radial-gradient(120% 110% at 100% 100%, #000 25%, transparent 72%);
+}
 
 /* ------------------------------------------------------------------ Bento, kort og lister */
 /* Ruter og kort løfter seg litt ved hover (200 ms, ingen sprett). */

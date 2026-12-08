@@ -2,6 +2,7 @@ import { Brand, DemoLink, HeroButtons, HoursList, Icon, NavLinks, Photo, btn, ty
 
 // Bento: ruter med avrundede hjørner på en farget bunn. Tittel, bilde, åpningstider, en pris,
 // et detaljbilde og hovedhandlingen, så alt viktig står i første skjerm. Rutene løfter seg ved hover.
+// På selve eksempelsiden har tittelruten et rutenett av prikker som viker for pekeren (fx/dotGrid.ts).
 
 export function BentoTop({ ctx }: { ctx: DemoCtx }) {
   const { d, c } = ctx;
@@ -17,7 +18,8 @@ export function BentoTop({ ctx }: { ctx: DemoCtx }) {
       </header>
 
       <section className="mt-2 grid gap-2 @3xl:mt-3 @3xl:grid-cols-12 @3xl:gap-3">
-        <div className="bento-tile flex flex-col rounded-[1.75rem] bg-[var(--d-bg)] p-6 @3xl:col-span-7 @3xl:rounded-[2rem] @3xl:p-12">
+        <div className="bento-tile relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-[var(--d-bg)] p-6 @3xl:col-span-7 @3xl:rounded-[2rem] @3xl:p-12">
+          {ctx.backdrop}
           <p className="dm-rise inline-flex items-center gap-2 self-start rounded-full border border-[var(--d-fg)]/12 px-3 py-1.5 text-xs font-medium">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--d-primary)]" aria-hidden="true" />
             {d.tagline}

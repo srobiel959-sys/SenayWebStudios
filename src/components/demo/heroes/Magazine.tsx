@@ -1,12 +1,14 @@
 import { Brand, HeroButtons, NavLinks, Photo, accentTitle, fitSize, type DemoCtx } from "../kit";
 
 // Magasin: sentrert masthead med navnet mellom to linjer, en overskrift med kursivt sluttord,
-// og bildene som en bue og en sirkel på hver side av teksten.
+// og bildene som en bue og en sirkel på hver side av teksten. På selve eksempelsiden bølger myk
+// silke i primærfargens kulør bak alt (fx/silk.ts).
 
 export function MagazineTop({ ctx }: { ctx: DemoCtx }) {
   const { d } = ctx;
   return (
-    <>
+    <div className="relative isolate">
+      {ctx.backdrop}
       <header className="px-5 pt-5 @3xl:px-12 @3xl:pt-6">
         <div className="flex min-h-6 items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.2em] text-[var(--d-muted)]">
           <span>{d.label}</span>
@@ -45,6 +47,6 @@ export function MagazineTop({ ctx }: { ctx: DemoCtx }) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

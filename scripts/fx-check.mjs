@@ -57,6 +57,18 @@ const textBoxes = () => {
   if (!host) return [];
   const section = host.parentElement;
   const out = [];
+  // Tekstfargen som RGBA i sRGB (Tailwind v4 gir oklab(… / 0.8) for text-white/80 osv.).
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 1;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  const rgba = (css) => {
+    cx.clearRect(0, 0, 1, 1);
+    cx.fillStyle = "#000";
+    cx.fillStyle = css;
+    cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  };
   const els = section.querySelectorAll("h1, h2, p, li, a, span, time, dd, dt");
   for (const el of els) {
     if (!el.textContent.trim() || el.closest("[aria-hidden=true]")) continue;
@@ -68,26 +80,41 @@ const textBoxes = () => {
       if (bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") own = true;
     }
     if (own) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > innerHeight) continue;
-    // Bare punkter der toppen faktisk ligger øverst (ikke under den faste kontaktlinja eller menyen).
+    // Bare der teksten faktisk står: linjeboksene til tekstnodene, ikke hele blokken (en <p> kan være
+    // 700 px bred med ett ord i). Og bare punkter der toppen ligger øverst (ikke under den faste
+    // kontaktlinja eller menyen).
+    const rects = [];
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      rects.push(...range.getClientRects());
+    }
     const points = [];
-    for (let y = Math.max(0, r.top) + 1; y < Math.min(innerHeight, r.bottom) - 1; y += 2) {
-      for (let x = Math.max(0, r.left) + 1; x < Math.min(innerWidth, r.right) - 1; x += 2) {
-        const top = document.elementFromPoint(x, y);
-        if (top && section.contains(top)) points.push([x, y]);
+    for (const r of rects) {
+      if (r.width < 2 || r.height < 4 || r.bottom < 0 || r.top > innerHeight) continue;
+      for (let y = Math.max(0, r.top) + 1; y < Math.min(innerHeight, r.bottom) - 1; y += 2) {
+        for (let x = Math.max(0, r.left) + 1; x < Math.min(innerWidth, r.right) - 1; x += 2) {
+          const top = document.elementFromPoint(x, y);
+          if (top && section.contains(top)) points.push([x, y]);
+        }
       }
     }
     if (points.length < 20) continue;
     const st = getComputedStyle(el);
     const size = parseFloat(st.fontSize);
     const bold = Number(st.fontWeight) >= 700;
-    out.push({ text: el.textContent.trim().slice(0, 32), color: st.color, large: size >= 24 || (bold && size >= 18.66), points });
+    out.push({ text: el.textContent.trim().slice(0, 32), color: rgba(st.color), large: size >= 24 || (bold && size >= 18.66), points });
   }
   return out;
 };
 
-/** Kontrasten for hver tekst: 10. persentil av pikslene bak den (kornet gjør enkeltpiksler støyete). */
+/**
+ * Kontrasten for hver tekst: 10. persentil av pikslene bak den (kornet gjør enkeltpiksler støyete).
+ * Måles to ganger: med effekten og med effekten skjult. Effekten skal holde kravet, eller i det minste
+ * ikke gjøre det verre: der toppbildet alene er for lyst bak teksten (filmatisk mal), er det et funn i
+ * bildet og ikke i effekten, og det står i notatene.
+ */
 async function contrastOf(page, label) {
   const boxes = await page.evaluate(textBoxes);
   const dpr = await page.evaluate(() => devicePixelRatio);
@@ -96,9 +123,21 @@ async function contrastOf(page, label) {
     content: "[data-fx-backdrop] ~ :is(h1,h2,p,li,a,span,time,dd,dt),[data-fx-backdrop] ~ * :is(h1,h2,p,li,a,span,time,dd,dt){color:transparent!important;text-shadow:none!important}",
   });
   const shot = await page.screenshot({ type: "png" });
+  const off = await page.addStyleTag({ content: "[data-fx-backdrop]{visibility:hidden!important}" });
+  const bare = await page.screenshot({ type: "png" });
+  await off.evaluate((el) => el.remove());
   await hide.evaluate((el) => el.remove());
   const results = await samplePixels(shot, boxes, dpr);
-  for (const r of results) ok(r.p10 >= r.need, `${label}: «${r.text}» har kontrast ${r.p10.toFixed(2)}:1 (krav ${r.need}:1)`);
+  const without = await samplePixels(bare, boxes, dpr);
+  results.forEach((r, i) => {
+    r.bare = without[i].p10;
+    if (r.p10 >= r.need) return;
+    if (r.p10 >= r.bare - 0.05) {
+      notes.push(`${label}: «${r.text}» ${r.p10.toFixed(2)}:1 også uten effekten (${r.bare.toFixed(2)}:1), altså bildet`);
+      return;
+    }
+    fails.push(`${label}: «${r.text}» har kontrast ${r.p10.toFixed(2)}:1 (krav ${r.need}:1, ${r.bare.toFixed(2)}:1 uten effekten)`);
+  });
   return results;
 }
 
@@ -124,12 +163,14 @@ async function samplePixels(buffer, boxes, dpr) {
         return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
       };
       return boxes.map((b) => {
-        const [tr, tg, tb] = b.color.match(/[\d.]+/g).map(Number);
-        const t = lum(tr, tg, tb);
+        // Gjennomsiktig tekst blandes med pikselen bak, slik nettleseren tegner den.
+        const [tr, tg, tb, ta] = b.color;
         const ratios = b.points
           .map(([x, y]) => {
             const i = (Math.floor(y * dpr) * width + Math.floor(x * dpr)) * 4;
-            const l = lum(data[i], data[i + 1], data[i + 2]);
+            const [r, g, bl] = [data[i], data[i + 1], data[i + 2]];
+            const t = lum(tr * ta + r * (1 - ta), tg * ta + g * (1 - ta), tb * ta + bl * (1 - ta));
+            const l = lum(r, g, bl);
             return (Math.max(l, t) + 0.05) / (Math.min(l, t) + 0.05);
           })
           .sort((p, q) => p - q);
@@ -163,8 +204,25 @@ async function samplePixels(buffer, boxes, dpr) {
       continue;
     }
     await page.waitForTimeout(800); // inntoningen (500 ms)
-    const running = await page.evaluate(countFrames, 1000);
-    ok(running > 5, `${slug}: løkka går ikke mens toppen er synlig (${running} bilder på 1 s)`);
+    let running;
+    if (kind === "dotGrid") {
+      // Prikkene står stille til pekeren kommer: løkka skal gå mens musa beveger seg og stoppe etterpå.
+      const box = await page.locator("[data-fx-backdrop]").boundingBox();
+      const idle = await page.evaluate(countFrames, 1000);
+      ok(idle === 0, `${slug}: prikkene går uten at pekeren rører seg (${idle} bilder på 1 s)`);
+      const counting = page.evaluate(countFrames, 1000);
+      await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.4);
+      await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.7, { steps: 30 });
+      running = await counting;
+      ok(running > 5, `${slug}: prikkene svarer ikke på pekeren (${running} bilder på 1 s)`);
+      await page.mouse.move(720, 20); // opp i Frontdor-menyen, utenfor flisen
+      await page.waitForTimeout(2500);
+      const settled = await page.evaluate(countFrames, 1000);
+      ok(settled === 0, `${slug}: prikkene roer seg ikke (${settled} bilder på 1 s etter 2,5 s)`);
+    } else {
+      running = await page.evaluate(countFrames, 1000);
+      ok(running > 5, `${slug}: løkka går ikke mens toppen er synlig (${running} bilder på 1 s)`);
+    }
     const contrast = [];
     for (let i = 0; i < 3; i++) {
       contrast.push(...(await contrastOf(page, `${slug} PC bilde ${i + 1}`)));

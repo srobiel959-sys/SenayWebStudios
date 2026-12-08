@@ -1,7 +1,8 @@
 import { Brand, DemoLink, HeroButtons, NavLinks, OpenLine, Photo, btn, type DemoCtx } from "../kit";
 
 // Redaksjonell: rolig tekstspalte, et høyt bildeutsnitt med et lite detaljbilde over kanten,
-// og tynne kolonnelinjer i bakgrunnen (som en trykt side).
+// og tynne kolonnelinjer i bakgrunnen (som en trykt side). På selve eksempelsiden stiger et lavt,
+// rolig nordlys i pastell nedenfra (fx/aurora.ts).
 
 export function EditorialTop({ ctx }: { ctx: DemoCtx }) {
   const { d } = ctx;
@@ -15,7 +16,8 @@ export function EditorialTop({ ctx }: { ctx: DemoCtx }) {
         </DemoLink>
       </header>
 
-      <section className="ed-lines relative grid gap-12 px-5 pb-14 pt-10 @3xl:grid-cols-12 @3xl:items-center @3xl:gap-12 @3xl:px-12 @3xl:py-16">
+      <section className="ed-lines relative isolate grid gap-12 px-5 pb-14 pt-10 @3xl:grid-cols-12 @3xl:items-center @3xl:gap-12 @3xl:px-12 @3xl:py-16">
+        {ctx.backdrop}
         <div className="relative @3xl:col-span-6">
           <p className="dm-rise flex items-center gap-3 text-sm font-medium text-[var(--d-ink)]">
             <span className="h-px w-8 bg-current" aria-hidden="true" />
