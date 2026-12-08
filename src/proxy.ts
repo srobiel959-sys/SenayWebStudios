@@ -118,12 +118,21 @@ function safePath(path: string) {
   return path.startsWith("/") && !path.startsWith("//") && !UNSAFE_PATH.test(path) ? path : "/";
 }
 
-/** Adressen det sendes videre til. Sjekkes også etter at den er satt sammen: annet origin gir «/». */
+/**
+ * Adressen det sendes videre til. Sjekkes også etter at den er satt sammen, fordi URL-parseren løser
+ * opp punkt-segmenter: «/..//evil.example» (også «/%2e%2e//…») blir stien «//evil.example». Next
+ * gjør en adresse på samme origin om til bare stien i Location, og nettleseren leser «//evil.example»
+ * som et annet nettsted. Derfor: annet origin, eller en sti som begynner med «//», gir «/».
+ * Videresendingen bygges bare av den sjekkede stien og spørringen (ikke brukernavn, port eller #).
+ */
 function sameOriginUrl(path: string, request: NextRequest) {
-  const fallback = new URL("/", request.nextUrl.origin);
+  const origin = request.nextUrl.origin;
+  const fallback = new URL("/", origin);
   try {
     const url = new URL(safePath(path), request.url);
-    return url.origin === request.nextUrl.origin ? url : fallback;
+    if (url.origin !== origin || url.pathname.startsWith("//") || UNSAFE_PATH.test(url.pathname)) return fallback;
+    const target = new URL(url.pathname + url.search, origin);
+    return target.origin === origin ? target : fallback;
   } catch {
     return fallback;
   }
