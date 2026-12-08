@@ -247,6 +247,7 @@ Sikkerhets-, personvern- og vilkårsrevisjonen (6.12.2026) konkluderte med **ikk
 | A10 | LEG-07 | Domenet: kunden kjøper og betaler det selv, Frontdor setter det opp gratis (`domainNote`) |
 | A11 | LEG-04, -06, -09 | Små endringer inntil 1 time per måned, «vanligvis» foran leveringstidene, bare bedrifter med org.nr. |
 | A11 | LEG-05 | Ved oppsigelse: kopi av den ferdige siden og gratis overlevering innen 14 dager |
+| A12 | LEG-01 | **Bare utkast:** `docs/vilkar-utkast.md`, med alle beslutningene og en tabell over løftene på siden og punktene i vilkårene. Ingen vilkårsside før advokaten har lest det (B4) |
 
 **Ikke gjort, med vilje:**
 - **A13 (SEC-02):** CSP uten `'unsafe-inline'`. Valgfritt; venter på ja.
