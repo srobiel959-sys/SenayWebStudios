@@ -99,8 +99,9 @@ Til databasen er koblet til, er vakten av, og Vercel Authentication beskytter fo
 Oppsett i Vercel (én gang):
 
 1. **Storage → Create Database → Upstash (Redis)**, gratisnivået holder. Koble databasen til prosjektet, minst for *Preview*. Da får prosjektet `KV_REST_API_URL` og `KV_REST_API_TOKEN`.
-2. **Settings → Deployment Protection → Vercel Authentication**: slå av, ellers møter mottakeren Vercels innlogging før engangslenken. Gjør dette først når databasen er koblet til og forhåndsvisningen er bygget på nytt, ellers står forhåndsvisningene åpne. Eldre forhåndsvisninger som er bygget før dette, blir da åpne for alle som har adressen.
+2. **Settings → Environment Variables:** legg inn `PREVIEW_ACCESS_SECRET` for *Preview*, merket *Sensitive*. Verdien er 32 tilfeldige byte, laget lokalt med `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`, og skal ikke brukes noe annet sted. **Den er påkrevd:** uten den (eller med under 32 tegn) slipper ingen inn, heller ikke med en gyldig lenke. Nøkkelen lagres bare i Vercel, aldri i koden eller i en `NEXT_PUBLIC_`-variabel.
 3. Bygg forhåndsvisningen på nytt (push eller «Redeploy»), så den får miljøvariablene.
+4. **Settings → Deployment Protection → Vercel Authentication**: slå av, ellers møter mottakeren Vercels innlogging før engangslenken. Gjør dette først når punkt 1–3 er gjort, ellers står forhåndsvisningene åpne. Eldre forhåndsvisninger som er bygget før dette, blir da åpne for alle som har adressen.
 
 Lage en lenke (lenken slutter å virke etter 24 timer hvis den ikke er brukt):
 
@@ -108,7 +109,7 @@ Lage en lenke (lenken slutter å virke etter 24 timer hvis den ikke er brukt):
 KV_REST_API_URL=… KV_REST_API_TOKEN=… node scripts/preview-link.mjs https://<forhåndsvisning>.vercel.app /en 24
 ```
 
-Verdiene finner du under Storage → databasen → `.env.local`. Vil du trekke tilbake tilgangen for alle, setter du en ny verdi i `PREVIEW_ACCESS_SECRET` (valgfri) og bygger på nytt.
+Verdiene finner du under Storage → databasen → `.env.local`. Vil du trekke tilbake tilgangen for alle, setter du en ny verdi i `PREVIEW_ACCESS_SECRET` og bygger på nytt.
 
 ## Før lansering
 

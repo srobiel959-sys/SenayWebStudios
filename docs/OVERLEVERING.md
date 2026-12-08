@@ -153,7 +153,7 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 |---|---|---|
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | `src/proxy.ts`, `scripts/preview-link.mjs` | Upstash Redis for engangslenker. Settes av Upstash-integrasjonen i Vercel |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | samme | Alternative navn for de to over |
-| `PREVIEW_ACCESS_SECRET` | `src/proxy.ts` | Valgfri. Signerer tilgangskapselen. Ny verdi trekker tilbake alle tilganger |
+| `PREVIEW_ACCESS_SECRET` | `src/proxy.ts` | **Påkrevd når vakten er på** (minst 32 tegn, 32 tilfeldige byte, bare *Preview*, merket *Sensitive*). Signerer tilgangskapselen. Mangler den, slipper ingen inn. Ny verdi trekker tilbake alle tilganger |
 | `PREVIEW_ACCESS_GATE` | `src/proxy.ts` | `on` skrur på vakten lokalt, til testing |
 | `NEXT_PUBLIC_FORMSPREE_ID` | `ContactForm.tsx` | Offentlig skjema-ID, ikke en hemmelighet |
 | `VERCEL_ENV`, `NEXT_PUBLIC_VERCEL_ENV` | `src/proxy.ts`, `RootShell.tsx`, `robots.ts` | Settes av Vercel. `production` indekseres; alt annet får noindex og `Disallow: /` |
@@ -178,8 +178,9 @@ Hemmeligheter hører aldri hjemme i `NEXT_PUBLIC_`-variabler eller i koden. `.en
 
 **Oppsett i Vercel** (én gang):
 1. Storage → Create Database → Upstash (Redis), gratisnivået. Koble den til prosjektet, minst for Preview.
-2. Bygg forhåndsvisningen på nytt.
-3. Slå deretter av Settings → Deployment Protection → Vercel Authentication. **Gjør det i den rekkefølgen**, ellers står forhåndsvisningene åpne.
+2. Legg inn `PREVIEW_ACCESS_SECRET` for Preview (se tabellen i del 6 og README).
+3. Bygg forhåndsvisningen på nytt.
+4. Slå deretter av Settings → Deployment Protection → Vercel Authentication. **Gjør det i den rekkefølgen**, ellers står forhåndsvisningene åpne.
 
 **Lage en lenke** (verdiene fra Storage → databasen → `.env.local`; lenken utløper etter oppgitt antall timer):
 ```bash

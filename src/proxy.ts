@@ -16,6 +16,9 @@ import { brand } from "@/content/brand";
 //
 // Vakten slår seg først på når databasen er koblet til. Til da beskytter Vercel Authentication
 // forhåndsvisningene som før, så eieren ser dem bare ved å logge inn på Vercel.
+//
+// Tilgangskapselen signeres med en egen nøkkel, PREVIEW_ACCESS_SECRET (minst 32 tegn, bare på
+// serveren). Mangler den, slipper ingen inn (vakten låser i stedet for å bruke en annen nøkkel).
 
 const COOKIE = "frontdor_preview";
 const PARAM = "access";
@@ -72,10 +75,12 @@ function fromBase64Url(text: string) {
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 }
 
+/** Nøkkelen må være satt og lang nok. Ellers null: ingen kapsel lages og ingen godtas. */
+const MIN_SECRET_LENGTH = 32;
+
 async function signingKey() {
-  // Egen nøkkel hvis den er satt, ellers databasens hemmelige nøkkel (finnes bare på serveren).
-  const secret = process.env.PREVIEW_ACCESS_SECRET ?? redisConfig()?.token;
-  if (!secret) return null;
+  const secret = process.env.PREVIEW_ACCESS_SECRET;
+  if (!secret || secret.length < MIN_SECRET_LENGTH) return null;
   return crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
@@ -156,8 +161,8 @@ const copy: Record<GateState, { en: [string, string]; no: [string, string] }> = 
     no: ["Denne lenken er allerede brukt", "Engangslenker virker bare én gang, og de utløper etter 24 timer. Be den som sendte den om en ny lenke."],
   },
   setup: {
-    en: ["Access links are not set up yet", "The database for one-time links is missing on this preview."],
-    no: ["Tilgangslenker er ikke satt opp ennå", "Databasen for engangslenker mangler på denne forhåndsvisningen."],
+    en: ["Access links are not set up yet", "The database or the signing key for one-time links is missing on this preview."],
+    no: ["Tilgangslenker er ikke satt opp ennå", "Databasen eller nøkkelen for engangslenker mangler på denne forhåndsvisningen."],
   },
   error: {
     en: ["Something went wrong", "The link was not used. Wait a moment and try again."],
@@ -243,6 +248,8 @@ export async function proxy(request: NextRequest) {
     if (hasAccess) return NextResponse.redirect(next, 303);
     if (!validId(id)) return gatePage("used", 410);
     if (!redisConfig()) return gatePage("setup", 503);
+    // Uten nøkkel kan ingen få tilgang. Sjekkes før lenken brukes opp, så den virker når nøkkelen er på plass.
+    if (!(await signingKey())) return gatePage("setup", 503);
 
     let result: unknown;
     try {
