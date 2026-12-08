@@ -367,7 +367,7 @@ export const sv: Content = {
       ],
       guarantee: {
         title: "Du äger hemsidan",
-        text: "Säger du upp tjänsten tar du med dig domänen, texterna och bilderna, och vi hjälper dig att flytta.",
+        text: "Säger du upp tjänsten får du domänen, texterna, bilderna och en kopia av den färdiga sidan. Vi lämnar över den gratis inom 14 dagar.",
       },
       featuresTitle: "Det här ingår",
       featureGroups: [
@@ -409,7 +409,7 @@ export const sv: Content = {
       },
       {
         q: "Kan jag säga upp?",
-        a: "Ja, när du vill. Det finns ingen bindningstid på månadspriset. Säger du upp tar du med dig domänen, texterna och bilderna, och vi hjälper dig att flytta hemsidan.",
+        a: "Ja, när du vill. Det finns ingen bindningstid på månadspriset. Säger du upp tar du med dig domänen, texterna, bilderna och en kopia av den färdiga sidan, som du kan fortsätta använda. Vi lämnar över den gratis inom 14 dagar.",
       },
     ],
   },

@@ -376,7 +376,7 @@ export const en: Content = {
       ],
       guarantee: {
         title: "You own the website",
-        text: "If you cancel, you take the domain, texts and images with you, and we help you move.",
+        text: "If you cancel, you get the domain, texts, images and a copy of the finished site. We hand it over free within 14 days.",
       },
       featuresTitle: "What's included",
       featureGroups: [
@@ -418,7 +418,7 @@ export const en: Content = {
       },
       {
         q: "Can I cancel?",
-        a: "Yes, whenever you like. There is no lock-in on the monthly price. If you cancel, you take the domain, texts and images with you, and we help you move the website.",
+        a: "Yes, whenever you like. There is no lock-in on the monthly price. If you cancel, you take the domain, texts, images and a copy of the finished site with you, to keep using. We hand it over free within 14 days.",
       },
     ],
   },

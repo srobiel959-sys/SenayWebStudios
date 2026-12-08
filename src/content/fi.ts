@@ -369,7 +369,7 @@ export const fi: Content = {
       ],
       guarantee: {
         title: "Kotisivut ovat sinun",
-        text: "Jos irtisanot palvelun, saat mukaasi verkkotunnuksen, tekstit ja kuvat, ja autamme sinua siirtämään sivut.",
+        text: "Jos irtisanot palvelun, saat verkkotunnuksen, tekstit, kuvat ja kopion valmiista sivuista. Luovutamme ne maksutta 14 päivän kuluessa.",
       },
       featuresTitle: "Hintaan sisältyy",
       featureGroups: [
@@ -411,7 +411,7 @@ export const fi: Content = {
       },
       {
         q: "Voinko irtisanoa palvelun?",
-        a: "Kyllä, milloin tahansa. Kuukausimaksussa ei ole sitoutumisaikaa. Jos irtisanot, saat mukaasi verkkotunnuksen, tekstit ja kuvat, ja autamme sinua siirtämään kotisivut.",
+        a: "Kyllä, milloin tahansa. Kuukausimaksussa ei ole sitoutumisaikaa. Jos irtisanot, saat mukaasi verkkotunnuksen, tekstit, kuvat ja kopion valmiista sivuista, joita voit käyttää edelleen. Luovutamme ne maksutta 14 päivän kuluessa.",
       },
     ],
   },

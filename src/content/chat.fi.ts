@@ -127,7 +127,7 @@ export const chatFi: Record<TopicId, LocalTopic> = {
   },
   ownership: {
     strong: ["omistaa", "omistus", "omistaj", "vaihtaa toimittajaa", "siirtää sivut"],
-    answer: "Omistat kotisivut, verkkotunnuksen ja sisällön. Me ylläpidämme sivuja puolestasi, mutta omistus pysyy aina sinulla. Jos irtisanot, saat mukaasi verkkotunnuksen, tekstit ja kuvat, ja autamme sinua siirtämään sivut.",
+    answer: "Omistat kotisivut, verkkotunnuksen ja sisällön. Me ylläpidämme sivuja puolestasi, mutta omistus pysyy aina sinulla. Jos irtisanot, saat mukaasi verkkotunnuksen, tekstit, kuvat ja kopion valmiista sivuista, joita voit käyttää edelleen. Luovutamme ne maksutta 14 päivän kuluessa.",
   },
   notHappy: {
     strong: ["tyytyväi", "tyytymätön", "katua", "en pidä", "takuu", "riski"],

@@ -125,7 +125,7 @@ export const chatDa: Record<TopicId, LocalTopic> = {
   },
   ownership: {
     strong: ["ejer", "eje", "ejerskab", "skifte leverandør", "flytte hjemmesiden"],
-    answer: "Du ejer hjemmesiden, domænet og indholdet. Vi driver den for dig, men ejerskabet bliver altid hos dig. Hvis du opsiger, tager du domænet, teksterne og billederne med dig, og vi hjælper dig med at flytte.",
+    answer: "Du ejer hjemmesiden, domænet og indholdet. Vi driver den for dig, men ejerskabet bliver altid hos dig. Hvis du opsiger, tager du domænet, teksterne, billederne og en kopi af den færdige side med dig, som du kan bruge videre. Vi overdrager den gratis inden for 14 dage.",
   },
   notHappy: {
     strong: ["tilfreds", "utilfreds", "fortryde", "kan ikke lide", "garanti"],

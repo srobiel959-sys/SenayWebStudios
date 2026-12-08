@@ -395,7 +395,7 @@ export const no = {
       ],
       guarantee: {
         title: "Du eier nettsiden",
-        text: "Sier du opp, får du med deg domenet, tekstene og bildene, og vi hjelper deg å flytte.",
+        text: "Sier du opp, får du domenet, tekstene, bildene og en kopi av den ferdige siden. Vi overleverer gratis innen 14 dager.",
       },
       featuresTitle: "Dette er inkludert",
       // Tre grupper à fire, så listen er lett å skumme (Millers lov).
@@ -438,7 +438,7 @@ export const no = {
       },
       {
         q: "Kan jeg si opp?",
-        a: "Ja, når du vil. Det er ingen binding på den månedlige prisen. Sier du opp, får du med deg domenet, tekstene og bildene, og vi hjelper deg å flytte nettsiden.",
+        a: "Ja, når du vil. Det er ingen binding på den månedlige prisen. Sier du opp, får du med deg domenet, tekstene, bildene og en kopi av den ferdige siden, som du kan bruke videre. Vi overleverer den gratis innen 14 dager.",
       },
     ],
   },

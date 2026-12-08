@@ -125,7 +125,7 @@ export const chatSv: Record<TopicId, LocalTopic> = {
   },
   ownership: {
     strong: ["äger", "äga", "äganderätt", "byta leverantör", "flytta hemsidan"],
-    answer: "Du äger hemsidan, domänen och innehållet. Vi sköter driften åt dig, men äganderätten stannar alltid hos dig. Säger du upp tar du med dig domänen, texterna och bilderna, och vi hjälper dig att flytta.",
+    answer: "Du äger hemsidan, domänen och innehållet. Vi sköter driften åt dig, men äganderätten stannar alltid hos dig. Säger du upp tar du med dig domänen, texterna, bilderna och en kopia av den färdiga sidan, som du kan fortsätta använda. Vi lämnar över den gratis inom 14 dagar.",
   },
   notHappy: {
     strong: ["nöjd", "missnöjd", "ångra", "inte gillar", "garanti"],

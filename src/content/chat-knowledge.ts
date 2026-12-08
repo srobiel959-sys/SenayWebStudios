@@ -316,8 +316,8 @@ const baseTopics: BaseTopic[] = [
     id: "ownership",
     strong: ["eier", "eie", "eierskap", "own", "owner", "owns", "ownership", "bytte leverandør", "switch provider", "flytte nettsiden", "move my website"],
     answer: {
-      no: "Du eier nettsiden, domenet og innholdet. Vi drifter den for deg, men eierskapet blir alltid hos deg. Sier du opp, får du med deg domenet, tekstene og bildene, og vi hjelper deg å flytte.",
-      en: "You own the website, the domain and the content. We run it for you, but ownership always stays with you. If you cancel, you take the domain, texts and images with you, and we help you move.",
+      no: "Du eier nettsiden, domenet og innholdet. Vi drifter den for deg, men eierskapet blir alltid hos deg. Sier du opp, får du med deg domenet, tekstene, bildene og en kopi av den ferdige siden, som du kan bruke videre. Vi overleverer den gratis innen 14 dager.",
+      en: "You own the website, the domain and the content. We run it for you, but ownership always stays with you. If you cancel, you take the domain, texts, images and a copy of the finished site with you, to keep using. We hand it over free within 14 days.",
     },
   },
   {

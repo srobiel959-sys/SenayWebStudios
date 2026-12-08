@@ -367,7 +367,7 @@ export const da: Content = {
       ],
       guarantee: {
         title: "Du ejer hjemmesiden",
-        text: "Hvis du opsiger, tager du domænet, teksterne og billederne med dig, og vi hjælper dig med at flytte.",
+        text: "Hvis du opsiger, får du domænet, teksterne, billederne og en kopi af den færdige side. Vi overdrager den gratis inden for 14 dage.",
       },
       featuresTitle: "Det er inkluderet",
       featureGroups: [
@@ -409,7 +409,7 @@ export const da: Content = {
       },
       {
         q: "Kan jeg opsige?",
-        a: "Ja, når du vil. Der er ingen binding på månedsprisen. Hvis du opsiger, tager du domænet, teksterne og billederne med dig, og vi hjælper dig med at flytte hjemmesiden.",
+        a: "Ja, når du vil. Der er ingen binding på månedsprisen. Hvis du opsiger, tager du domænet, teksterne, billederne og en kopi af den færdige side med dig, som du kan bruge videre. Vi overdrager den gratis inden for 14 dage.",
       },
     ],
   },
