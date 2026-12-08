@@ -74,7 +74,9 @@ Om oss (`/om`) forteller hvem Senay er og hvorfor Frontdor finnes. Det bare Sena
 
 ## Kontaktskjema
 
-Henvendelser sendes til [Formspree](https://formspree.io), som videresender dem på e-post (gratis inntil 50 i måneden). Lag et skjema der, og legg ID-en (for eksempel `xyzabcde` fra `https://formspree.io/f/xyzabcde`) i Vercel under Settings → Environment Variables som `NEXT_PUBLIC_FORMSPREE_ID`, og bygg på nytt. ID-en er ikke hemmelig. Uten den åpner skjemaet brukerens e-postprogram i stedet.
+Skjemaet åpner den besøkendes e-postprogram med meldingen ferdig skrevet til `brand.email` (mailto), og linjen under knappen sier ærlig at meldingen ikke er sendt før man trykker Send der. Ingenting lagres hos en tredjepart. Senay bestemte 08.12.2026 å beholde dette og ikke ta i bruk Formspree.
+
+Koden kan fortsatt sende til [Formspree](https://formspree.io) hvis `NEXT_PUBLIC_FORMSPREE_ID` settes i Vercel (ID-en er ikke hemmelig). Gjør det bare etter et nytt ja fra Senay, og oppdater personvernsiden først: Formspree blir da databehandler, og meldingene lagres i USA.
 
 ## Bransjesider
 
@@ -85,7 +87,8 @@ Henvendelser sendes til [Formspree](https://formspree.io), som videresender dem 
 Nettsiden er statisk. Den har ingen innlogging, API-ruter eller hemmelige nøkler i produksjon, så det finnes ingenting der å stjele eller logge inn på. Unntaket er engangslenkene til forhåndsvisningene (se under), som bare er aktive på Vercel-forhåndsvisninger. Det som er på plass:
 
 - Sikkerhetshoder for alle sider i `next.config.ts`: Content-Security-Policy (bare innhold fra nettsiden selv), HSTS, `X-Frame-Options`, `nosniff`, Referrer-Policy, Permissions-Policy og Cross-Origin-Opener-Policy. `X-Powered-By` er slått av.
-- Alt brukere skriver (chat og skjema) vises som ren tekst. Chatten sender ingenting noe sted; kontaktskjemaet sender bare til Formspree. Skjemafeltene har maks lengde, og en skjult felle stopper enkle spamroboter.
+- Alt brukere skriver (chat og skjema) vises som ren tekst. Chatten sender ingenting noe sted; kontaktskjemaet åpner e-postprogrammet og sender ingenting selv. Skjemafeltene har maks lengde, og en skjult felle stopper enkle spamroboter.
+- **Videresendinger:** vakten foran forhåndsvisningene sender bare videre til stier på samme nettsted, også etter at stien er løst opp (`/..//` gir «/»). `node scripts/redirect-check.mjs` etter `npm run build` starter selv en server med vakten på og en etterligning av databasen i minnet, og prøver 22 farlige varianter. Den skal vise «Alle ble på samme nettsted».
 - `.env*` er utelatt fra git. Sjekk `npm audit --omit=dev` før hver lansering.
 - **Personvernsjekk:** `node scripts/privacy-check.mjs` mot et ferdig bygg (`npx next start -p 3200`). En ny nettleserprofil blar gjennom 16 sider og bruker byggeren, chatten og kontaktskjemaet med oppdiktede data. Den skal vise «Alt i orden»: 0 informasjonskapsler, tom localStorage, ingen forespørsler til andre enn egen server, chatten og skjemaet sender ingenting selv, og sessionStorage har bare `frontdor:skisse` etter byggeren. Kjør den når noe nytt lagres i nettleseren eller en ekstern tjeneste legges til, og oppdater personvernsiden samtidig.
 
@@ -115,9 +118,11 @@ Verdiene finner du under Storage → databasen → `.env.local`. Vil du trekke t
 ## Før lansering
 
 - [ ] Fyll ut `[fyll inn: …]` på Om oss (alle språk) og legg inn portrettet (`brand.portrait`). `npm run build` lister hva som mangler
-- [ ] Bekreft juridisk navn og legg inn org.nr. (`legalName`, `orgNr`) i `src/content/brand.ts`
+- [ ] Bekreft juridisk navn og legg inn org.nr. og adresse (`legalName`, `orgNr`, `address`) i `src/content/brand.ts`. De vises da i bunnen, på kontaktsiden og i JSON-LD
 - [ ] Les gjennom personvernsiden (`src/app/personvern/page.tsx`)
-- [ ] Lag et skjema på [formspree.io](https://formspree.io) og legg skjema-ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID` (se «Kontaktskjema»)
+- [ ] Sett `PREVIEW_ACCESS_SECRET` i Vercel før vakten slås på (se «Engangslenker til forhåndsvisninger»)
+- [ ] `npm audit` viser 0, og `node scripts/redirect-check.mjs` og `node scripts/privacy-check.mjs` viser at alt er i orden
+- [ ] Gå gjennom det som gjenstår fra revisjonen (`docs/OVERLEVERING.md` del 10)
 - [ ] Koble domenet `frontdor.no` i Vercel (se `docs/rebrand-sjekkliste.md`)
 
 ## Deploy

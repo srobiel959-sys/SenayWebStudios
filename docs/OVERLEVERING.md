@@ -5,6 +5,7 @@ Oppdatert samme dag: eieren fortsetter foreløpig i den gamle kontoen. Navnet er
 Oppdatert 4.12.2026: **lansering i Norge** (grenen `feat/lokal-lansering`). Budskapet er «Nettsider for bedrifter i hele Norge», lanseringsspråkene er norsk og engelsk, og svensk, dansk og finsk er bygget, men skjult. Prisene er endelige: 4 599 kr når siden går live + 799 kr/mnd, ingen binding.
 Oppdatert 4.12.2026: **UX- og animasjonsfinpuss** (grenen `feat/ux-motion`). Alle animasjoner er gått gjennom mot 19 prinsipper (`docs/ux-revisjon.md`) og holdt innenfor faste grenser (se «Bevegelse» i `CLAUDE.md`). Menyen har fire punkter, kontaktskjemaet ender i et takk-panel, og opptak før og etter ligger i `docs/screenshots/ux-motion/`.
 Oppdatert 6.12.2026: **premium-eksempler** (grenen `feat/premium-demoer`, ingen PR). Eksempelsidene har fem maler og egne skrifter og er hele sider. Om oss forteller om Senay med `[fyll inn: …]` der bare Senay vet svaret. Forsiden har et mørkt utstillingsvindu med ekte skjermbilder, og undersidene har en ny topp. Før og etter: `docs/screenshots/premium/`.
+Oppdatert 8.12.2026: **revisjonen** (grenen `fix/revisjon`, PR mot `main`). Rettelsene etter sikkerhets-, personvern- og vilkårsrevisjonen og Senays beslutninger. Det som gjenstår, står i del 10.
 Alt en ny Claude Code-økt trenger for å fortsette uten å spørre eieren, står her eller i filene det lenkes til.
 Reglene i `CLAUDE.md` gjelder alltid foran dette dokumentet.
 
@@ -23,7 +24,7 @@ Siden selger tjenesten og viser 30 oppdiktede eksempelbedrifter som demoer.
 | Om oss | `src/views/AboutView.tsx`, tekst i `about` i `src/content/<språk>.ts`. Tomrom `[fyll inn: …]` vises med `src/components/Fill.tsx` |
 | Bransjesider | `/nettside-for/[slug]`, `/en/website-for/[slug]`, `/sv/hemsida-for/[slug]`, `/da/hjemmeside-til/[slug]`, `/fi/kotisivut/[slug]`, laget for Google |
 | Chat-assistenten | Ferdige svar, ingen AI og ingen nøkkel: `src/content/chat-knowledge.ts`, `src/lib/chat-match.ts`, `src/components/ChatWidget.tsx` |
-| Kontaktskjema | `src/components/ContactForm.tsx`, sender til Formspree. Uten Formspree-ID åpner den e-postprogrammet |
+| Kontaktskjema | `src/components/ContactForm.tsx`. Åpner e-postprogrammet med meldingen ferdig skrevet (mailto); Senay valgte det 08.12.2026 i stedet for Formspree |
 | Bevegelse | Felles system for siden og demoene: `src/lib/motion/`, `src/components/motion/` (regler i `CLAUDE.md`) |
 | Logo og merkevare | `src/components/Logo.tsx`, `public/brand/`, `brand-kit/` (regler i `brand-kit/README.md`) |
 | Delingsbilder | `public/og/frontdor-<språk>.png`, lagt på hver side av `src/lib/meta.ts` |
@@ -48,6 +49,8 @@ npm run dev                      # http://localhost:3000
 npx tsc --noEmit && npm run lint && npm run build
 pkill -f next-server; npx next start -p 3200 &   # lokal produksjonsbygg; stopp gamle servere først
 node scripts/motion-check.mjs    # bevegelse: uten JS, redusert bevegelse, alt synlig, parallakse, sideoverganger
+node scripts/privacy-check.mjs   # personvern: 0 informasjonskapsler, 0 tredjeparter, bare frontdor:skisse etter byggeren
+node scripts/redirect-check.mjs  # vakten: starter selv en server (port 3210) og prøver 22 farlige «next»
 ```
 
 - **Andre testskript ligger i arkivet** (`testskript/`, se del 9):
@@ -111,8 +114,8 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 - **Domene og e-post:**
   - kjøp frontdor.no og koble den i Vercel (frontdør.no trengs ikke lenger, siden navnet er uten ø);
   - e-post: den offentlige adressen er `post.frontdor@gmail.com` (`brand.email`). E-post på domenet (`post@frontdor.no`) er valgfritt senere; da byttes adressen i `src/content/brand.ts`.
-- **Firma:** registrer ENK «Frontdor Robiel» (bekreft navnet), og legg juridisk navn og org.nr. i `src/content/brand.ts` (`legalName`, `orgNr`).
-- **Formspree:** lag skjema som sender til `post.frontdor@gmail.com`, og legg ID-en i Vercel som `NEXT_PUBLIC_FORMSPREE_ID`. Til da åpner kontaktskjemaet e-postprogrammet med meldingen til `post.frontdor@gmail.com`.
+- **Firma:** registrer ENK «Frontdor Robiel» (bekreft navnet), og legg juridisk navn, org.nr. og adresse i `src/content/brand.ts` (`legalName`, `orgNr`, `address`).
+- **Kontaktskjemaet** bruker e-post (mailto), bestemt 08.12.2026. Formspree tas ikke i bruk.
 - **Personvernsiden:** les den gjennom.
 - **Den åpne adressen:** bestem om senaywebstudios.vercel.app skal være åpen fram til lansering. Den viser det gamle navnet.
 - **Navn på GitHub og Vercel:**
@@ -129,7 +132,7 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
   - gratis nøkkel til Context7 og Pexels.
 
 **Eieren må bestemme (koden er klar):**
-- **Adresse og telefon** i JSON-LD (`src/lib/schema.ts`): legges inn når de er bestemt.
+- **Adresse** (`brand.address`) og **telefon**: legges inn når de er bestemt. Adressen vises da i bunnen, på kontaktsiden og i JSON-LD.
 - **Svensk, dansk og finsk vises igjen** når det finnes kunder der og en morsmålsleser: legg språket i `publicLangs`, skriv om teksten til det lokale budskapet og legg inn priser i SEK, DKK og EUR i `priceTable` i `src/content/shared.ts`.
 - **Slagord på engelsk, svensk, dansk og finsk:** forslagene står i `src/content/brand.ts` og vises ikke før de er godkjent.
 - **Tagline og standardtittel** på engelsk, svensk, dansk og finsk er forslag.
@@ -137,7 +140,7 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 - **Samisk:** strukturen er klar (se «Språk» i `CLAUDE.md`). Trenger en oversetter og `latin-ext` i fontene.
 
 ## 5. Kjente feil og svakheter
-- **picomatch** (GHSA-fc5q-39xc-vjpf, ReDoS) i eslint-verktøyene: ingen rettet versjon finnes. `npm audit --omit=dev` = 0, så det påvirker ikke nettsiden. Aldri `npm audit fix --force` uten å spørre.
+- **npm audit:** 0 i alt og 0 med `--omit=dev` (08.12.2026, etter `npm audit fix` for cross-spawn og minimatch i eslint-verktøyene). Aldri `npm audit fix --force` uten å spørre.
 - **Lighthouse mobil** ligger rundt 95 på `/` og `/en` etter at eksempeldataene ble flyttet ut av nettleserpakken (184 kB JavaScript ved oppstart, ned fra 240). All JavaScript ved oppstart teller (se bevegelsesreglene i `CLAUDE.md`).
 - **FAQ-animasjonen** bruker `::details-content`, som Chromium støtter. Safari og Firefox uten støtte åpner og lukker straks, uten animasjon (ingen feil).
 - **Utenfor merkevarefargene:** Google-historien på forsiden har en blå markering (#3b82f6) og en mørk gradient på telefonrammen, og eksempelsidene har en grønn «åpent»-prikk. Ikke endret i UX-finpussen (oppgaven gjaldt bevegelse, ikke farger). Eieren bør bestemme om de skal bli navy/sølv.
@@ -155,7 +158,7 @@ Er repoet overført til ny eier eller fått nytt navn, bytt `<eier>/<repo>`, og 
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | samme | Alternative navn for de to over |
 | `PREVIEW_ACCESS_SECRET` | `src/proxy.ts` | **Påkrevd når vakten er på** (minst 32 tegn, 32 tilfeldige byte, bare *Preview*, merket *Sensitive*). Signerer tilgangskapselen. Mangler den, slipper ingen inn. Ny verdi trekker tilbake alle tilganger |
 | `PREVIEW_ACCESS_GATE` | `src/proxy.ts` | `on` skrur på vakten lokalt, til testing |
-| `NEXT_PUBLIC_FORMSPREE_ID` | `ContactForm.tsx` | Offentlig skjema-ID, ikke en hemmelighet |
+| `NEXT_PUBLIC_FORMSPREE_ID` | `ContactForm.tsx` | Ikke i bruk (mailto valgt 08.12.2026). Offentlig skjema-ID, ikke en hemmelighet |
 | `VERCEL_ENV`, `NEXT_PUBLIC_VERCEL_ENV` | `src/proxy.ts`, `RootShell.tsx`, `robots.ts` | Settes av Vercel. `production` indekseres; alt annet får noindex og `Disallow: /` |
 | `NODE_ENV` | `next.config.ts` | Standard |
 | `BASE`, `NPM_ROOT`, `SP` | testskriptene | Bare lokalt: serveradresse, global npm-mappe og mappe for skjermbilder |
@@ -173,8 +176,9 @@ Hemmeligheter hører aldri hjemme i `NEXT_PUBLIC_`-variabler eller i koden. `.en
 2. Når lenken åpnes (GET), vises bare en bekreftelsesside, og ingenting brukes opp. Chat-apper som henter lenken for å lage forhåndsvisning, ødelegger den derfor ikke.
 3. Først når knappen trykkes (POST til `/preview-access`), brukes lenken opp med `GETDEL`. Det er atomisk, så bare én får tilgang.
 4. Nettleseren får informasjonskapselen `frontdor_preview`, signert med HMAC-SHA256, som gir tilgang i 24 timer.
-5. Videresendingen etterpå går gjennom `safePath` og `sameOriginUrl`: samme origin, ingen `\` og ingen kontrolltegn, ellers til «/». Testet mot 11 angrepsstier.
-6. Feilsider (brukt, utløpt, mangler oppsett) er tospråklige, har noindex og en streng CSP.
+5. Videresendingen etterpå går gjennom `safePath` og `sameOriginUrl`: samme origin, ingen `\` og ingen kontrolltegn, og stien sjekkes på nytt etter at den er løst opp (en sti som begynner med `//` gir «/»). Ellers til «/». `scripts/redirect-check.mjs` prøver 22 varianter, blant dem `/..//evil.example`, som slapp gjennom før 08.12.2026 (SEC-01).
+6. Kapselen signeres med `PREVIEW_ACCESS_SECRET`. Mangler den, eller er den under 32 tegn, låser vakten: knappen svarer «ikke satt opp» uten å bruke opp lenken, og ingen kapsel godtas.
+7. Feilsider (brukt, utløpt, mangler oppsett) er tospråklige, har noindex og en streng CSP.
 
 **Oppsett i Vercel** (én gang):
 1. Storage → Create Database → Upstash (Redis), gratisnivået. Koble den til prosjektet, minst for Preview.
@@ -187,7 +191,7 @@ Hemmeligheter hører aldri hjemme i `NEXT_PUBLIC_`-variabler eller i koden. `.en
 KV_REST_API_URL=… KV_REST_API_TOKEN=… node scripts/preview-link.mjs https://<forhåndsvisning>.vercel.app /en 24
 ```
 **Trekke tilbake alle tilganger:** sett en ny `PREVIEW_ACCESS_SECRET` og bygg på nytt.
-**Teste lokalt:** `PREVIEW_ACCESS_GATE=on` sammen med en etterligning av Upstash-REST-API-et. Etterligningen ligger i arkivet som `testskript/ux/mock-redis.mjs`.
+**Teste lokalt:** `node scripts/redirect-check.mjs` etter `npm run build`. Skriptet starter selv `next start` med `PREVIEW_ACCESS_GATE=on`, en tilfeldig nøkkel og en etterligning av Upstash i minnet. Til andre tester ligger en frittstående etterligning i arkivet som `testskript/ux/mock-redis.mjs`.
 
 ## 8. Eksterne tjenester og oppsett
 
@@ -196,7 +200,7 @@ KV_REST_API_URL=… KV_REST_API_TOKEN=… node scripts/preview-link.mjs https://
 | GitHub | Koden (offentlig repo) | Flyttes til eierens nye konto |
 | Vercel | Drift: `main` → produksjon, andre grener → forhåndsvisning | Prosjekt `senaywebstudios`, team srobiel959-7457s-projects. Får nytt navn |
 | Upstash Redis (via Vercel Storage) | Engangslenker | Ikke satt opp |
-| Formspree | Kontaktskjemaet | Skjema-ID mangler |
+| Formspree | (Kontaktskjemaet) | Ikke i bruk: skjemaet åpner e-postprogrammet (bestemt 08.12.2026) |
 | Google Fonts via `next/font` | Manrope og Inter (Bodoni Moda bare i serif-eksemplene) | Lastes ned ved bygg og serveres fra siden selv, så besøkende kontakter aldri Google |
 | Higgsfield | Har laget eksempelbildene | Originalene ligger i arkivet. Nesten tom for kreditter |
 | Pexels | Planlagt gratis bildekilde | Venter på nøkkel |
@@ -222,3 +226,44 @@ Ingen analyse, sporing eller informasjonskapsler for besøkende, og ingen AI i c
   Legg det i et privat repo: `git clone frontdor-arkiv.bundle frontdor-arkiv && cd frontdor-arkiv && git remote set-url origin <nytt privat repo> && git push -u origin arkiv`.
 - **`frontdor-overlevering.bundle`:** grenene `rebrand/frontdor` og `chore/overlevering` (del 3).
 - **Sidene på den gamle Claude-kontoen** (statusrapporten osv.) og en privat side «Frontdør-overføring» (gammelt navn) blir liggende der. Kopier av innholdet ligger i arkivet og i bundlen.
+
+## 10. Revisjonen (desember 2026)
+
+Sikkerhets-, personvern- og vilkårsrevisjonen (6.12.2026) konkluderte med **ikke klar for lansering**. Koden holdt seg godt: ingen hemmeligheter i koden, i historikken eller i bygget, ingen informasjonskapsler, ingen tredjeparter og ingen analyse. Det som manglet, var mest juridisk og driftsmessig. Selve rapporten ligger utenfor repoet (eieren har den).
+
+**Rettet i `fix/revisjon`** (én commit per punkt):
+
+| Punkt | Funn | Hva |
+|---|---|---|
+| A1 | SEC-01 | Vakten sender aldri videre til et annet nettsted (`/..//evil.example`). `scripts/redirect-check.mjs` |
+| A2 | SEC-03 | `PREVIEW_ACCESS_SECRET` er påkrevd; uten den slipper ingen inn |
+| A3 | PRIV-03 | Inntoningen lagrer ingenting (`frontdor:intro` er borte) |
+| A4 | SEC-06 | `npm audit fix`: 0 sårbarheter |
+| A5 | LEG-03 | Selgeropplysninger: adresse og mva-status i `brand.ts`, vist i bunnen og på kontaktsiden når de er fylt ut |
+| A6 | – | `scripts/privacy-check.mjs` |
+| A7 | – | Denne dokumentasjonen |
+
+**Ikke gjort, med vilje:**
+- **A13 (SEC-02):** CSP uten `'unsafe-inline'`. Valgfritt; venter på ja.
+- **SEC-04:** skjemaet har ingen egen spam- eller hastighetsgrense. Gjelder bare hvis Formspree eller en egen skjemarute tas i bruk.
+- **SEC-05:** `TRACE` gir 500 på den lokale serveren. Bare til informasjon; ikke testet på Vercel.
+
+**For Senay (utenfor koden):**
+
+| | Hva | Når |
+|---|---|---|
+| B1 | Ta den gamle «Senay Studio»-siden ned, eller lukk den i Vercel. Den er åpen og indekseres | Nå |
+| B2 | Betalt Vercel-plan (Hobby er bare for ikke-kommersiell bruk og har ingen databehandleravtale), eller en annen vert | Før lansering |
+| B3 | Registrer ENK med etternavnet i navnet, og send juridisk navn, org.nr. og adresse | Før lansering |
+| B4 | Advokat leser utkastene til personvernerklæring og vilkår | Før første betalende kunde |
+| B5 | Regnskapsfører: mva-registrering og hvordan prisene skal vises når den kommer | Før lansering |
+| B6 | Sett `PREVIEW_ACCESS_SECRET` i Vercel (Preview, Sensitive) før vakten slås på | Med A2 |
+| B7 | Ved flytting til egen GitHub-konto: gjør repoet privat (eller fjern interne dokumenter) og beskytt `main` | Ved flyttingen |
+| B8 | Bedriftspostkasse med databehandleravtale (f.eks. på frontdor.no) i stedet for vanlig Gmail | Før lansering, eller når domenet kobles |
+| B9 | Tofaktor og gjenopprettingskoder på GitHub, Vercel, Google og domeneregistraren | Nå |
+| B10 | En side om sikkerhetskopier, gjenoppretting og hvordan hver konto hentes tilbake | Før lansering |
+| B11 | Fyll ut `[fyll inn: …]` og send portrett. Produksjonsbygget stopper til det er gjort | Før lansering |
+| B12 | Bekreft lisensen for eksempelbildene | Før lansering |
+| B13 | Sjekk Vercel og Google på dataprivacyframework.gov og si fra om resultatet (til personvernerklæringen) | Med B4 |
+
+**Når konklusjonen kan endres:** når A1–A7 er slått sammen og B1–B5 og B11 er gjort, kan siden revideres på nytt for «klar med forbehold».

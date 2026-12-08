@@ -25,8 +25,12 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
 - **Chat-assistenten bruker ingen AI og ingen API.** Svarene kommer fra kunnskapsbasen (`src/content/chat-knowledge.ts`), matchet i nettleseren (`src/lib/chat-match.ts`). Den koster 0 kr og sender ingenting ut.
 - **Kobles chat-assistenten noen gang til AI, kreves et ja fra Senay først**, og det skal bare skje via en serverrute (route handler), aldri direkte fra nettleseren. Ruten skal ha rate limiting per IP, et tak på API-kostnaden per døgn (ruten slår seg av når taket er nådd) og grenser for lengden på meldingene og samtalen. Nøkkelen ligger bare på serveren.
 - **Tekst fra besøkende vises alltid som ren tekst, aldri som HTML.** Bruk vanlig `{tekst}` i JSX. Aldri `dangerouslySetInnerHTML`, `innerHTML` eller markdown-til-HTML på noe en besøkende har skrevet. (`dangerouslySetInnerHTML` finnes bare to steder: `JsonLd.tsx`, med våre egne data og `<` escapet, og inntoningsskriptet i `RootShell.tsx`, som er en fast tekst uten data fra besøkende.)
-- **Kjør `npm audit --omit=dev` før hver lansering.** Den skal vise 0. Funn i utviklerverktøyene (eslint o.l.) havner ikke på nettsiden; fiks dem med `npm audit fix`, aldri `--force` uten å spørre.
-- Videresendinger (`redirect`) bygges aldri direkte fra en adresse brukeren har sendt inn. Se `safePath` og `sameOriginUrl` i `src/proxy.ts`: samme origin, ingen `\` og ingen kontrolltegn.
+- **Kjør `npm audit --omit=dev` før hver lansering.** Den skal vise 0. Funn i utviklerverktøyene (eslint o.l.) havner ikke på nettsiden; fiks dem med `npm audit fix`, aldri `--force` uten å spørre. (08.12.2026: `npm audit` viser 0 i alt.)
+- Videresendinger (`redirect`) bygges aldri direkte fra en adresse brukeren har sendt inn. Se `safePath` og `sameOriginUrl` i `src/proxy.ts`: samme origin, ingen `\` og ingen kontrolltegn, og stien sjekkes på nytt **etter** at den er løst opp. `/..//evil.example` blir nemlig stien `//evil.example`, som nettleseren leser som et annet nettsted (SEC-01, rettet 08.12.2026). `node scripts/redirect-check.mjs` etter `npm run build` prøver 22 varianter og skal vise «Alle ble på samme nettsted».
+- **Forhåndsvisningsvakten** signerer tilgangskapselen med `PREVIEW_ACCESS_SECRET` (påkrevd, minst 32 tegn, bare på serveren). Mangler den, slipper ingen inn. Bruk aldri en annen nøkkel (f.eks. databasens) som reserve.
+- **Lagring i nettleseren:** det eneste nettsiden lagrer er `frontdor:skisse` i sessionStorage etter byggeren (står på personvernsiden). Ingen informasjonskapsler (bare `frontdor_preview` på lukkede forhåndsvisninger), ingen localStorage, ingen analyse og ingen tredjeparter. Inntoningen lagrer ingenting (revisjonen 08.12.2026). Lagrer du noe nytt eller legger til en ekstern tjeneste: oppdater personvernsiden først, og kjør `node scripts/privacy-check.mjs`.
+- **Kontaktskjemaet bruker e-post (mailto)**, bestemt 08.12.2026: Formspree tas ikke i bruk. Skal det endres, kreves et nytt ja fra Senay, og personvernsiden må oppdateres (databehandler, overføring til USA).
+- **Revisjonen (desember 2026):** det som er rettet og det som gjenstår (for Senay, advokat og regnskapsfører), står i `docs/OVERLEVERING.md` del 10.
 - Sikkerhetshodene (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) står i `next.config.ts`. Legger du til en ekstern tjeneste, må den inn i CSP-en, og bare den.
 
 ## Merkevare
@@ -38,7 +42,7 @@ Les denne filen først i hver økt. Next.js-reglene (les dokumentasjonen i `node
   - juridisk navn og org.nr. venter på ENK-registreringen;
   - taglinen og standardtittelen på engelsk, svensk, dansk og finsk er forslag;
   - slagordet finnes bare på norsk; forslagene for de andre språkene står i `brand.ts` og vises ikke før Senay godkjenner dem;
-  - adresse og telefon i JSON-LD (venter på at Senay bestemmer dem);
+  - adresse (`brand.address`) og telefon (venter på at Senay bestemmer dem). Adressen vises i bunnen, på kontaktsiden og i JSON-LD så snart den settes;
   - prisene i SEK, DKK og EUR, når svensk, dansk og finsk skal vises (se Språk under);
   - Senays historie, base, bakgrunn og oppstartsår på Om oss, og portrettet (se «Om oss og tomrom» under).
 - **Domenet er ikke koblet ennå.** `site.url` (`metadataBase`, kanonisk adresse, sidekart, delingsbilder) følger produksjonsdomenet Vercel oppgir (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`): senaywebstudios.vercel.app nå, frontdor.no når domenet er koblet i Vercel. Lokalt brukes `brand.url`. Sjekklisten utenfor koden: `docs/rebrand-sjekkliste.md`.
@@ -201,8 +205,10 @@ Bevisste unntak: Ken Burns i eksempelbildene (1,6 s, stemning i de oppdiktede si
 
 ```bash
 npx tsc --noEmit && npm run lint && npm run build
+node scripts/redirect-check.mjs  # starter selv en server med vakten på: ingen videresending til andre nettsteder
 npx next start -p 3200 &
 node scripts/motion-check.mjs   # uten JS, redusert bevegelse, alt synlig etter scrolling, parallakse, sideoverganger
+node scripts/privacy-check.mjs  # 0 informasjonskapsler, 0 tredjeparter, bare frontdor:skisse etter byggeren
 ```
 
 Lighthouse (mobil): ta median av minst tre kjøringer. Én kjøring svinger ±3–4 poeng. Sammenlign helst gammel og ny versjon vekselvis på to porter.
