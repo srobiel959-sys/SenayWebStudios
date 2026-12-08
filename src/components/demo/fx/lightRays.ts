@@ -1,4 +1,5 @@
 // Tilpasset fra React Bits (reactbits.dev), © 2026 David Haz, MIT + Commons Clause, se LICENSE-react-bits.md.
+// Merknaden står også øverst i shaderen (FRAGMENT): den er en tekststreng, så den følger med i bygget til nettleseren.
 // Light Rays: myke lysstråler oppe fra høyre over toppbildet. Filmatisk mal.
 //
 // Endret fra originalen: vanlig funksjon (lastes med import()), fargen kommer fra temaet, ingen
@@ -27,6 +28,7 @@ const S = {
 };
 
 const FRAGMENT = `#version 300 es
+// React Bits (https://reactbits.dev): Light Rays, adapted. Copyright (c) 2026 David Haz. MIT + Commons Clause License: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 precision highp float;
 uniform vec2 uResolution;
 uniform float uScale;

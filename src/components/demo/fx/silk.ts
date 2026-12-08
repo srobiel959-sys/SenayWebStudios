@@ -1,4 +1,5 @@
 // Tilpasset fra React Bits (reactbits.dev), © 2026 David Haz, MIT + Commons Clause, se LICENSE-react-bits.md.
+// Merknaden står også øverst i shaderen (FRAGMENT): den er en tekststreng, så den følger med i bygget til nettleseren.
 // Silk: myk silke som bølger sakte. Magasinmalen, bak mastheaden og teksten.
 //
 // Endret fra originalen: vanlig funksjon (lastes med import()), og fargingen er skrevet om. Originalen
@@ -14,6 +15,7 @@ const DEFAULT_LIGHT = [-0.55, 0.7];
 const LIGHT_TILT = Math.hypot(DEFAULT_LIGHT[0], DEFAULT_LIGHT[1]);
 
 const FRAGMENT = `#version 300 es
+// React Bits (https://reactbits.dev): Silk, adapted. Copyright (c) 2026 David Haz. MIT + Commons Clause License: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 precision highp float;
 uniform vec2 uView;
 uniform float uScale;

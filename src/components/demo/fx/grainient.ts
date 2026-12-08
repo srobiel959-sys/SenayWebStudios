@@ -1,4 +1,5 @@
 // Tilpasset fra React Bits (reactbits.dev), © 2026 David Haz, MIT + Commons Clause, se LICENSE-react-bits.md.
+// Merknaden står også øverst i shaderen (FIELD): den er en tekststreng, så den følger med i bygget til nettleseren.
 // Grainient: en kornete gradient som flyter sakte. Plakatmalen: hele toppen i primærfargen.
 //
 // Endret fra originalen: vanlig funksjon i stedet for React-komponent (lastes med import()),
@@ -17,6 +18,7 @@ const STIR_STEP = 0.06;
 const S = { angle: 55, speed: 1, flow: 0.8, scale: 1, softness: 1, silk: 0.18, grain: 0.04, grainSize: 1.2, stir: 0.8 };
 
 const FIELD = `#version 300 es
+// React Bits (https://reactbits.dev): Grainient, adapted. Copyright (c) 2026 David Haz. MIT + Commons Clause License: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 precision highp float;
 precision highp int;
 uniform float uAspect;

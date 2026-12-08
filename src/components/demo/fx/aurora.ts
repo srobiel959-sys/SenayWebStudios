@@ -1,4 +1,5 @@
 // Tilpasset fra React Bits (reactbits.dev), © 2026 David Haz, MIT + Commons Clause, se LICENSE-react-bits.md.
+// Merknaden står også øverst i shaderen (FRAGMENT): den er en tekststreng, så den følger med i bygget til nettleseren.
 // Aurora: et lavt, rolig nordlys nederst i toppen. Redaksjonell mal, på lys bunn.
 //
 // Endret fra originalen: vanlig funksjon (lastes med import()), fargene kommer fra temaet og er
@@ -15,6 +16,7 @@ const MAX_LAYERS = 3;
 const S = { amplitude: 1, blend: 0.55, height: 0.34, scale: 1, glow: 0.6, layers: 2, opacity: 0.85, speed: 0.8 };
 
 const FRAGMENT = `#version 300 es
+// React Bits (https://reactbits.dev): Aurora, adapted. Copyright (c) 2026 David Haz. MIT + Commons Clause License: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 precision highp float;
 precision highp int;
 uniform vec2 uResolution;

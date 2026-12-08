@@ -1,4 +1,5 @@
 // Tilpasset fra React Bits (reactbits.dev), © 2026 David Haz, MIT + Commons Clause, se LICENSE-react-bits.md.
+// Merknaden står også øverst i shaderen (FRAGMENT): den er en tekststreng, så den følger med i bygget til nettleseren.
 // Dot Grid: et rutenett av prikker som skyves unna pekeren og glir tilbake. Bento-malen, i tittelruten.
 //
 // Endret fra originalen: vanlig funksjon (lastes med import()), fargene kommer fra temaet og er
@@ -46,6 +47,7 @@ void main() {
 }`;
 
 const FRAGMENT = `#version 300 es
+// React Bits (https://reactbits.dev): Dot Grid, adapted. Copyright (c) 2026 David Haz. MIT + Commons Clause License: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 precision highp float;
 in vec2 vLocal;
 in float vLength;

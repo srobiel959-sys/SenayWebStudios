@@ -2,7 +2,7 @@
 
 Effektene i `src/components/demo/fx/` er tilpasset fra React Bits (https://reactbits.dev, https://github.com/DavidHDev/react-bits). Lisensen under følger med i hver kopi. Kort sagt: vi kan bruke dem i nettsider, også kommersielt og for kunder, men aldri selge eller dele selve komponentene, alene, i en pakke eller som en portert versjon.
 
-Lisensteksten under er kopiert uendret fra LICENSE.md i react-bits (hentet 06.12.2026).
+Lisensteksten under er kopiert uendret fra LICENSE.md i react-bits (hentet 06.12.2026, sjekket mot originalen 08.12.2026): https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 
 ---
 

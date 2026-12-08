@@ -99,9 +99,11 @@ Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `d
   - `data-fx="magnet"`: hovedknappen i toppen (`HeroButtons`) trekkes høyst 6 px mot pekeren og glir uten sprett (`transform`, så den ikke krasjer med `translate` i `d-press`);
   - glansen over bildene: `<Photo glare={ctx.live}>`, ren CSS i `demo.css`, én gang ved hover (300 ms).
 - **Kontrast:** fargene kommer fra temaet og flyttes i OKLab til de har minst 5:1 mot teksten (`guard()` i `palette.ts`; Dot Grid er pynt og masket bort fra teksten). `node scripts/fx-check.mjs` mot et ferdig bygg (`--all` for alle 30) måler teksten i toppen med og uten effekten, i flere bilder, på PC og mobil. Den tester også løkkene, pekereffektene og at forhåndsvisningene er uten effekter. Den skal vise «Alt i orden».
-- **Lisens:** effektene er tilpasset fra React Bits (MIT + Commons Clause). Merknaden står øverst i hver fil og i `fx/LICENSE-react-bits.md`, og skal bli stående. Lov: bruke dem i nettsider, også kunders. Ikke lov: selge eller dele komponentene selv, alene eller som en pakke.
+- **Lisens:** effektene er tilpasset fra React Bits ([MIT + Commons Clause](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md), kopi i `fx/LICENSE-react-bits.md`). Lov: bruke dem i nettsider, også betalte kundesider. Ikke lov: selge, underlisensiere eller dele komponentene selv, alene, i en pakke eller som en portert versjon (for eksempel en mal- eller komponentpakke).
+  - Merknaden står øverst i hver fil og skal bli stående.
+  - I bakgrunnene står den også som første linje etter `#version` i shaderen. Shaderen er en tekststreng, så merknaden følger med til nettleseren; vanlige kommentarer, også `/*! */`, fjernes når bygget minimeres.
 - **Ny effekt:**
-  1. lag `fx/<navn>.ts` som eksporterer `mount(host, colors)` og returnerer en stoppfunksjon (bruk `createCanvas`, `link` og `run` fra `fx/gl.ts`);
+  1. lag `fx/<navn>.ts` som eksporterer `mount(host, colors)` og returnerer en stoppfunksjon (bruk `createCanvas`, `link` og `run` fra `fx/gl.ts`), med lisensmerknaden øverst og i shaderen hvis koden er hentet fra et sted;
   2. legg navnet i `Backdrop` (`demo-groups.ts`) og `loaders` (`FxMount.tsx`);
   3. legg fargene i `fxColors` og det stille laget i `stillBackground` (`palette.ts`);
   4. kjør fx-check.
