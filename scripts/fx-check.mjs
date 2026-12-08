@@ -303,7 +303,9 @@ async function samplePixels(buffer, boxes, dpr) {
     // Glansen: stryker over bildet ved hover.
     const glare = page.locator(".fx-glare").first();
     if (await glare.count()) {
-      await glare.evaluate((el) => el.parentElement.scrollIntoView({ block: "center" }));
+      // Siden scroller mykt (scroll-behavior): hopp rett dit, ellers måles bildet midt i scrollingen.
+      await glare.evaluate((el) => el.parentElement.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.waitForTimeout(300);
       await page.mouse.move(5, 5);
       const b = await glare.boundingBox();
       await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 3 });
