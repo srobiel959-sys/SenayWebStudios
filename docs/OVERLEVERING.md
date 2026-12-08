@@ -231,7 +231,7 @@ Ingen analyse, sporing eller informasjonskapsler for besøkende, og ingen AI i c
 
 Sikkerhets-, personvern- og vilkårsrevisjonen (6.12.2026) konkluderte med **ikke klar for lansering**. Koden holdt seg godt: ingen hemmeligheter i koden, i historikken eller i bygget, ingen informasjonskapsler, ingen tredjeparter og ingen analyse. Det som manglet, var mest juridisk og driftsmessig. Selve rapporten ligger utenfor repoet (eieren har den).
 
-**Rettet i `fix/revisjon`** (én commit per punkt):
+**Rettet i `fix/revisjon`** (én commit per punkt; Senays beslutninger for A8–A12 er fra 8.12.2026):
 
 | Punkt | Funn | Hva |
 |---|---|---|
@@ -242,6 +242,11 @@ Sikkerhets-, personvern- og vilkårsrevisjonen (6.12.2026) konkluderte med **ikk
 | A5 | LEG-03 | Selgeropplysninger: adresse og mva-status i `brand.ts`, vist i bunnen og på kontaktsiden når de er fylt ut |
 | A6 | – | `scripts/privacy-check.mjs` |
 | A7 | – | Denne dokumentasjonen |
+| A8 | PRIV-01, -02, -04, -05 | **Bare utkast:** `docs/personvern-utkast.md`. Siden er ikke endret før advokaten har lest det (B4) |
+| A9 | LEG-02 | «Frontdor er ikke mva-registrert.» ved alle priser (`m.vat`) |
+| A10 | LEG-07 | Domenet: kunden kjøper og betaler det selv, Frontdor setter det opp gratis (`domainNote`) |
+| A11 | LEG-04, -06, -09 | Små endringer inntil 1 time per måned, «vanligvis» foran leveringstidene, bare bedrifter med org.nr. |
+| A11 | LEG-05 | Ved oppsigelse: kopi av den ferdige siden og gratis overlevering innen 14 dager |
 
 **Ikke gjort, med vilje:**
 - **A13 (SEC-02):** CSP uten `'unsafe-inline'`. Valgfritt; venter på ja.

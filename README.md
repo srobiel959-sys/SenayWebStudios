@@ -119,7 +119,7 @@ Verdiene finner du under Storage → databasen → `.env.local`. Vil du trekke t
 
 - [ ] Fyll ut `[fyll inn: …]` på Om oss (alle språk) og legg inn portrettet (`brand.portrait`). `npm run build` lister hva som mangler
 - [ ] Bekreft juridisk navn og legg inn org.nr. og adresse (`legalName`, `orgNr`, `address`) i `src/content/brand.ts`. De vises da i bunnen, på kontaktsiden og i JSON-LD
-- [ ] Les gjennom personvernsiden (`src/app/personvern/page.tsx`)
+- [ ] Fyll ut og få advokaten til å lese personvernutkastet (`docs/personvern-utkast.md`), og bytt så teksten i `privacy` i `src/content/no.ts` (engelsk i `en.ts`)
 - [ ] Sett `PREVIEW_ACCESS_SECRET` i Vercel før vakten slås på (se «Engangslenker til forhåndsvisninger»)
 - [ ] `npm audit` viser 0, og `node scripts/redirect-check.mjs` og `node scripts/privacy-check.mjs` viser at alt er i orden
 - [ ] Gå gjennom det som gjenstår fra revisjonen (`docs/OVERLEVERING.md` del 10)
