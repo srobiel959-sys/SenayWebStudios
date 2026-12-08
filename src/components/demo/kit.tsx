@@ -159,6 +159,7 @@ export function DemoLink({
   to,
   className,
   label,
+  fx,
   children,
 }: {
   ctx: DemoCtx;
@@ -166,10 +167,12 @@ export function DemoLink({
   className?: string;
   /** Navnet skjermlesere hører, når lenken ikke har synlig tekst (f.eks. det runde merket). */
   label?: string;
+  /** Pekereffekt (fx/pointer.ts), bare på selve eksempelsiden. */
+  fx?: "magnet" | "spotlight";
   children: ReactNode;
 }) {
   return ctx.live ? (
-    <a href={to} className={className} aria-label={label}>
+    <a href={to} className={className} aria-label={label} data-fx={fx}>
       {children}
     </a>
   ) : (
@@ -186,25 +189,31 @@ export function Photo({
   sizes,
   focus,
   preload = false,
+  glare = false,
   className = "",
 }: {
   src?: string;
   sizes: string;
   focus?: string;
   preload?: boolean;
+  /** Glans som stryker over bildet én gang ved hover (demo.css, bare PC med mus). Sett ctx.live. */
+  glare?: boolean;
   className?: string;
 }) {
   if (!src) return null;
   return (
-    <Image
-      src={src}
-      alt=""
-      fill
-      preload={preload}
-      sizes={sizes}
-      className={`object-cover ${className}`}
-      style={focus ? { objectPosition: focus } : undefined}
-    />
+    <>
+      <Image
+        src={src}
+        alt=""
+        fill
+        preload={preload}
+        sizes={sizes}
+        className={`object-cover ${className}`}
+        style={focus ? { objectPosition: focus } : undefined}
+      />
+      {glare ? <span className="fx-glare" aria-hidden="true" /> : null}
+    </>
   );
 }
 
@@ -273,7 +282,7 @@ export const btn = "d-press inline-flex min-h-11 items-center justify-center gap
 export function HeroButtons({ ctx, main, second, className = "" }: { ctx: DemoCtx; main: string; second: string; className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <DemoLink ctx={ctx} to="#kontakt" className={`${btn} ${main}`}>
+      <DemoLink ctx={ctx} to="#kontakt" className={`${btn} ${main}`} fx="magnet">
         {ctx.d.cta}
         <Icon name="arrow" className="h-4 w-4" />
       </DemoLink>

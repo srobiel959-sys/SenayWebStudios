@@ -35,14 +35,17 @@ export function BentoTop({ ctx }: { ctx: DemoCtx }) {
         </div>
 
         <div className="dm-rise dm-d2 relative min-h-[17rem] overflow-hidden rounded-[1.75rem] bg-[var(--d-dark)] @3xl:col-span-5 @3xl:min-h-0 @3xl:rounded-[2rem]">
-          <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 40vw, 100vw" className="dm-kenburns" />
+          <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 40vw, 100vw" className="dm-kenburns" glare={ctx.live} />
           <span className="absolute bottom-4 left-4 rounded-full bg-[var(--d-bg)]/92 px-3.5 py-1.5 text-xs font-medium text-[var(--d-fg)] backdrop-blur">
             {d.label}
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-2 @3xl:col-span-12 @3xl:grid-cols-4 @3xl:gap-3">
-          <div className="bento-tile dm-rise dm-d3 flex flex-col justify-between rounded-[1.5rem] bg-[var(--d-primary)] p-5 text-[var(--d-on)] @3xl:rounded-[1.75rem] @3xl:p-6">
+          <div
+            data-fx={ctx.live ? "spotlight" : undefined}
+            className="bento-tile fx-spot-current dm-rise dm-d3 flex flex-col justify-between rounded-[1.5rem] bg-[var(--d-primary)] p-5 text-[var(--d-on)] @3xl:rounded-[1.75rem] @3xl:p-6"
+          >
             <p className="flex items-center gap-2 text-sm font-medium">
               <span className="dm-pulse h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
               {c.hours}
@@ -53,6 +56,7 @@ export function BentoTop({ ctx }: { ctx: DemoCtx }) {
             <DemoLink
               ctx={ctx}
               to="#tjenester"
+              fx="spotlight"
               className="bento-tile dm-rise dm-d3 flex flex-col justify-between rounded-[1.5rem] bg-[var(--d-bg)] p-5 @3xl:rounded-[1.75rem] @3xl:p-6"
             >
               <span className="text-sm text-[var(--d-muted)]">{first.name}</span>
@@ -60,12 +64,13 @@ export function BentoTop({ ctx }: { ctx: DemoCtx }) {
             </DemoLink>
           ) : null}
           <div className="bento-tile dm-rise dm-d4 relative hidden min-h-[11rem] overflow-hidden rounded-[1.75rem] bg-[var(--d-dark)] @3xl:block">
-            <Photo src={d.photos.detalj} sizes="22vw" />
+            <Photo src={d.photos.detalj} sizes="22vw" glare={ctx.live} />
           </div>
           <DemoLink
             ctx={ctx}
             to="#kontakt"
-            className="bento-tile dm-rise dm-d4 group col-span-2 flex items-end justify-between gap-4 rounded-[1.5rem] bg-[var(--d-dark)] p-5 text-[var(--d-light)] @3xl:col-span-1 @3xl:rounded-[1.75rem] @3xl:p-6"
+            fx="spotlight"
+            className="bento-tile fx-spot-current dm-rise dm-d4 group col-span-2 flex items-end justify-between gap-4 rounded-[1.5rem] bg-[var(--d-dark)] p-5 text-[var(--d-light)] @3xl:col-span-1 @3xl:rounded-[1.75rem] @3xl:p-6"
           >
             <span className="d-display text-2xl leading-tight @3xl:text-3xl">{d.cta}</span>
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--d-light)] text-[var(--d-dark)]">

@@ -35,15 +35,15 @@ export function MagazineTop({ ctx }: { ctx: DemoCtx }) {
         </div>
 
         <div className="dm-rise dm-d2 relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[1.5rem] bg-[var(--d-soft)] @3xl:order-1 @3xl:rounded-b-[2rem]">
-          <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 26vw, 100vw" className="dm-kenburns" />
+          <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 26vw, 100vw" className="dm-kenburns" glare={ctx.live} />
         </div>
 
         <div className="dm-rise dm-d3 relative hidden @3xl:order-3 @3xl:block">
           <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-[var(--d-soft)]">
-            <Photo src={d.photos.om} sizes="26vw" />
+            <Photo src={d.photos.om} sizes="26vw" glare={ctx.live} />
           </div>
           <div className="absolute -bottom-8 -left-10 aspect-square w-[55%] overflow-hidden rounded-full border-[6px] border-[var(--d-bg)] bg-[var(--d-soft)]">
-            <Photo src={d.photos.detalj} sizes="14vw" />
+            <Photo src={d.photos.detalj} sizes="14vw" glare={ctx.live} />
           </div>
         </div>
       </section>

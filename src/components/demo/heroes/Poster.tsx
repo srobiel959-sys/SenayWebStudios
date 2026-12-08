@@ -40,7 +40,7 @@ export function PosterTop({ ctx }: { ctx: DemoCtx }) {
         </div>
         <div className="dm-rise dm-d2 relative @3xl:col-span-7">
           <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-[var(--d-dark)] @3xl:aspect-[2/1] @3xl:rounded-[2rem]">
-            <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 55vw, 100vw" className="dm-kenburns" />
+            <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 55vw, 100vw" className="dm-kenburns" glare={ctx.live} />
           </div>
           <DemoLink
             ctx={ctx}

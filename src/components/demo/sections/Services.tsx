@@ -70,7 +70,7 @@ function ServiceCards({ ctx }: { ctx: DemoCtx }) {
       </div>
       <ul data-motion="stagger" className="mt-12 grid gap-3 @md:grid-cols-2 @3xl:grid-cols-4">
         {d.services.map((s, i) => (
-          <li key={s.name} className={`d-lift flex min-h-[11rem] flex-col rounded-[1.75rem] p-6 @3xl:min-h-[15rem] ${bento ? "bg-[var(--d-bg)]" : "bg-[var(--d-soft)]"}`}>
+          <li key={s.name} data-fx={ctx.live ? "spotlight" : undefined} className={`d-lift flex min-h-[11rem] flex-col rounded-[1.75rem] p-6 @3xl:min-h-[15rem] ${bento ? "bg-[var(--d-bg)]" : "bg-[var(--d-soft)]"}`}>
             <span className="flex items-center justify-between">
               <span className="text-xs tabular-nums text-[var(--d-muted)]">0{i + 1}</span>
               <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--d-primary)] text-[var(--d-on)]">
@@ -116,7 +116,7 @@ function ServiceBand({ ctx }: { ctx: DemoCtx }) {
         </div>
         {d.photos.detalj ? (
           <div data-motion="image" className="relative hidden overflow-hidden rounded-[2rem] @3xl:col-span-5 @3xl:block">
-            <Photo src={d.photos.detalj} sizes="(min-width: 1024px) 38vw, 100vw" />
+            <Photo src={d.photos.detalj} sizes="(min-width: 1024px) 38vw, 100vw" glare={ctx.live} />
           </div>
         ) : null}
       </div>
@@ -132,7 +132,7 @@ function Menu({ ctx }: { ctx: DemoCtx }) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 @3xl:grid-cols-[1fr_1.25fr] @3xl:gap-20">
         {d.photos.detalj ? (
           <div data-motion="image" className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-[var(--d-soft)]">
-            <Photo src={d.photos.detalj} sizes="(min-width: 1024px) 40vw, 100vw" />
+            <Photo src={d.photos.detalj} sizes="(min-width: 1024px) 40vw, 100vw" glare={ctx.live} />
           </div>
         ) : null}
         <div>

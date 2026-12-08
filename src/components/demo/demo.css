@@ -144,6 +144,56 @@
   mask-image: radial-gradient(120% 110% at 100% 100%, #000 25%, transparent 72%);
 }
 
+/* ------------------------------------------------------------------ Pekereffekter (fx/pointer.ts) */
+/* Spotlight (fra SpotlightCard i React Bits): et mykt lys som følger pekeren over kort og ruter.
+   pointer.ts setter --fx-x/--fx-y og data-fx-pointer på <html>, bare på PC med mus uten «redusert
+   bevegelse». Lyset ligger under innholdet (isolation + z-index -1), så teksten tones aldri. */
+[data-fx="spotlight"] {
+  position: relative;
+  isolation: isolate;
+}
+[data-fx-pointer] [data-fx="spotlight"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    16rem circle at var(--fx-x, 50%) var(--fx-y, 50%),
+    var(--fx-spot, color-mix(in srgb, var(--d-primary) 12%, transparent)),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--motion-ease);
+}
+[data-fx-pointer] [data-fx="spotlight"]:hover::before {
+  opacity: 1;
+}
+/* På farget og mørk bunn: lys i tekstfargen. */
+.fx-spot-current {
+  --fx-spot: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* Glans (fra GlareHover i React Bits): stryker over bildet én gang når pekeren kommer, 300 ms.
+   Bare på selve eksempelsiden (Photo glare={ctx.live}) og bare på PC med mus. */
+.fx-glare {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 64rem) {
+  .fx-glare {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(-45deg, transparent 60%, rgb(255 255 255 / 0.28) 70%, transparent 85%) -100% -100% / 250% 250% no-repeat;
+  }
+  :hover > .fx-glare {
+    background-position: 100% 100%;
+    transition: background-position 300ms var(--motion-ease);
+  }
+}
+
 /* ------------------------------------------------------------------ Bento, kort og lister */
 /* Ruter og kort løfter seg litt ved hover (200 ms, ingen sprett). */
 .bento-tile,
@@ -209,7 +259,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* Effektene startes aldri med redusert bevegelse (FxMount); slås det på underveis, stopper de. */
-  .fx-canvas {
+  .fx-canvas,
+  .fx-glare,
+  [data-fx="spotlight"]::before {
     display: none;
   }
   [data-fx-on] > .fx-still {

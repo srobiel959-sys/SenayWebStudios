@@ -36,11 +36,11 @@ export function EditorialTop({ ctx }: { ctx: DemoCtx }) {
 
         <div className="dm-rise dm-d2 relative @3xl:col-span-6">
           <div className="ed-photo relative aspect-[4/5] overflow-hidden bg-[var(--d-soft)] @3xl:aspect-square">
-            <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 45vw, 100vw" className="dm-kenburns" />
+            <Photo src={d.photos.hero} focus={d.focus} preload={ctx.preload} sizes="(min-width: 1024px) 45vw, 100vw" className="dm-kenburns" glare={ctx.live} />
           </div>
           {d.photos.detalj ? (
             <div className="absolute -bottom-6 -left-3 aspect-square w-[34%] overflow-hidden rounded-[1.25rem] border-[6px] border-[var(--d-bg)] bg-[var(--d-soft)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] @3xl:-left-10 @3xl:w-[38%] @3xl:rounded-[1.75rem]">
-              <Photo src={d.photos.detalj} sizes="(min-width: 1024px) 18vw, 34vw" />
+              <Photo src={d.photos.detalj} sizes="(min-width: 1024px) 18vw, 34vw" glare={ctx.live} />
             </div>
           ) : null}
           {d.services[0] ? (

@@ -84,6 +84,27 @@ Siden bruker velprøvd adferdspsykologi, men bare ærlig. Kildene er samlet i `d
 - **Store rutenett:** 12 kolonner med `@3xl:gap-10` og større mellomrom først fra `@5xl`, ellers blir 11 mellomrom bredere enn flaten ved 768 px.
 - **Ingen funksjoner vi ikke selger:** ingen anmeldelser, kalender eller handlekurv. Skjemaene er bare til visning og merket.
 - **Utstillingsvinduet på forsiden** viser ekte skjermbilder (`public/shots/`) laget av `scripts/demo-shots.mjs` mot et ferdig bygg. `prebuild` varsler når de er eldre enn koden i `components/demo` eller `demos.ts`. Ta dem på nytt da.
+- **Tekst på bilder** (filmatisk mal) holdes lesbar av skyggen `cin-shade` i `demo.css` (på mobil over hele bildet). axe ser ikke kontrast på bilder; `scripts/fx-check.mjs` måler den.
+
+### Effekter (fx, desember 2026)
+
+- **Bare på selve eksempelsiden** (`/demo/<slug>`), bare på PC med mus (`LARGE_SCREEN` og `(pointer: fine)`), aldri med redusert bevegelse. Forhåndsvisningene (forsiden, galleriet, bransjesidene), mobil og nettbrett er som før.
+- **Levende bakgrunn per mal** (`backdropFor` i `src/components/demo/fx/palette.ts`; `backdrop` per eksempel i `demos.ts` overstyrer, `"none"` slår av): plakat Grainient, redaksjonell Aurora, magasin Silk, filmatisk Light Rays, bento Dot Grid. Ren WebGL2, ingen nye pakker.
+- **Slik henger det sammen:**
+  - serveren lager `Backdrop` (et stille CSS-lag i samme farger, `data-fx-backdrop` og `data-fx-colors`), og `DemoSite` gir det til toppen som `ctx.backdrop`, så palettkoden aldri havner i byggeren på forsiden;
+  - `FxMount` (bare i `DemoSite`) henter effekten med `import()` etter `load` og ledig tid, og lerretet tones inn over det stille laget (500 ms);
+  - løkka (`run()` i `fx/gl.ts`) står stille utenfor skjermen og i skjult fane, og Dot Grid også når pekeren er i ro. Oppløsningen er kappet til 1,5×.
+- **Pekereffekter** (`fx/pointer.ts`, hentes av `FxMount` når siden har `data-fx`), satt bare når `ctx.live`:
+  - `data-fx="spotlight"`: et mykt lys som følger pekeren (tjenestekortene og bento-rutene), under innholdet så teksten ikke tones;
+  - `data-fx="magnet"`: hovedknappen i toppen (`HeroButtons`) trekkes høyst 6 px mot pekeren og glir uten sprett (`transform`, så den ikke krasjer med `translate` i `d-press`);
+  - glansen over bildene: `<Photo glare={ctx.live}>`, ren CSS i `demo.css`, én gang ved hover (300 ms).
+- **Kontrast:** fargene kommer fra temaet og flyttes i OKLab til de har minst 5:1 mot teksten (`guard()` i `palette.ts`; Dot Grid er pynt og masket bort fra teksten). `node scripts/fx-check.mjs` mot et ferdig bygg (`--all` for alle 30) måler teksten i toppen med og uten effekten, i flere bilder, på PC og mobil. Den tester også løkkene, pekereffektene og at forhåndsvisningene er uten effekter. Den skal vise «Alt i orden».
+- **Lisens:** effektene er tilpasset fra React Bits (MIT + Commons Clause). Merknaden står øverst i hver fil og i `fx/LICENSE-react-bits.md`, og skal bli stående. Lov: bruke dem i nettsider, også kunders. Ikke lov: selge eller dele komponentene selv, alene eller som en pakke.
+- **Ny effekt:**
+  1. lag `fx/<navn>.ts` som eksporterer `mount(host, colors)` og returnerer en stoppfunksjon (bruk `createCanvas`, `link` og `run` fra `fx/gl.ts`);
+  2. legg navnet i `Backdrop` (`demo-groups.ts`) og `loaders` (`FxMount.tsx`);
+  3. legg fargene i `fxColors` og det stille laget i `stillBackground` (`palette.ts`);
+  4. kjør fx-check.
 
 ## Om oss og tomrom
 
@@ -173,7 +194,7 @@ import { Reveal, Stagger, ScrollParallax } from "@/components/motion";
 - **Mobilmenyen** (`Header.tsx`): overlegget 200 ms, punktene 25 ms etter hverandre og ferdige innen 300 ms (`itemTiming`), lukking 150 ms samtidig med `easeIn`. Bare CSS-overganger, så den kan avbrytes midt i.
 - **Språkmenyen:** `origin-top-right`, opasitet og `scale` 0.97 → 1 på 160 ms. Esc gir fokus tilbake til knappen.
 - **FAQ** (`Faq.tsx`): vanlig `<details>`, så tastatur og skjermleser er som før. Høyden animeres i CSS med `::details-content` (grid-rader 0fr → 1fr og `content-visibility` med `allow-discrete`, 250 ms). Nettlesere uten støtte åpner og lukker straks.
-- **Løkker** (pulsen, lysstripen og illustrasjonene i eksemplene) står på pause utenfor skjermen (`data-paused` fra `DemoMotion`). Markører blinker et fast antall ganger og blir stående.
+- **Løkker** (pulsen, lysstripen og illustrasjonene i eksemplene) står på pause utenfor skjermen (`data-paused` fra `DemoMotion`). De levende bakgrunnene (fx) stopper selv utenfor skjermen og i skjult fane. Markører blinker et fast antall ganger og blir stående.
 
 ### Grensene
 

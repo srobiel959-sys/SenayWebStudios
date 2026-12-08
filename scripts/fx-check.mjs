@@ -1,5 +1,7 @@
 // Sjekker de levende bakgrunnene og pekereffektene i eksempelsidene (src/components/demo/fx/)
 // i en ekte nettleser:
+//   - pekereffektene (PC): magneten trekker 0,5–6 px og glir tilbake, spotlight følger pekeren,
+//     glansen stryker over bildet; ingen effekter i forhåndsvisningene (/, /demoer, bransjesidene)
 //   - PC (1440×900, mus): lerretet kommer etter lasting, og løkka står stille når toppen er
 //     scrollet bort eller fanen er skjult
 //   - mobil og «redusert bevegelse»: ingen effektkode lastes og ingen lerret
@@ -254,6 +256,82 @@ async function samplePixels(buffer, boxes, dpr) {
   await browser.close();
 }
 
+// ---------------------------------------------------------------------------- Pekereffekter (PC)
+{
+  const browser = await launch();
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  for (const slug of slugs) {
+    const page = await context.newPage();
+    await page.goto(`${BASE}/demo/${slug}`, { waitUntil: "load" });
+    const ready = await page.waitForSelector("html[data-fx-pointer]", { state: "attached", timeout: 15000 }).catch(() => null);
+    ok(ready, `${slug}: pekereffektene startet ikke på PC`);
+    if (!ready) {
+      await page.close();
+      continue;
+    }
+
+    // Magneten: trekkes mot pekeren, høyst 6 px, og glir tilbake og stopper når pekeren går.
+    const magnet = page.locator('[data-fx="magnet"]').first();
+    if (await magnet.count()) {
+      await magnet.scrollIntoViewIfNeeded();
+      const b = await magnet.boundingBox();
+      await page.mouse.move(b.x + b.width + 60, b.y + b.height / 2 + 30);
+      await page.mouse.move(b.x + b.width + 30, b.y + b.height / 2 + 20, { steps: 8 });
+      await page.waitForTimeout(500);
+      const pulled = await magnet.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+      const pulledY = await magnet.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
+      ok(pulled > 0.5 && Math.hypot(pulled, pulledY) <= 6 * Math.SQRT2 + 0.01, `${slug}: magneten trekker ${pulled.toFixed(2)} px (skal være 0,5–6)`);
+      await page.mouse.move(720, 20);
+      await page.waitForTimeout(800);
+      const back = await magnet.evaluate((el) => getComputedStyle(el).transform);
+      ok(back === "none", `${slug}: magneten gikk ikke tilbake (${back})`);
+      const still = await page.evaluate(countFrames, 600);
+      ok(still === 0 || (await page.locator("[data-fx-backdrop]").count()) > 0, `${slug}: magneten står ikke stille (${still} bilder)`);
+    } else ok(false, `${slug}: hovedknappen mangler data-fx="magnet"`);
+
+    // Spotlight: lyset kommer der pekeren er.
+    const card = page.locator('[data-fx="spotlight"]').first();
+    if (await card.count()) {
+      await card.scrollIntoViewIfNeeded();
+      const b = await card.boundingBox();
+      await page.mouse.move(b.x + b.width * 0.3, b.y + b.height * 0.4, { steps: 4 });
+      await page.waitForTimeout(400);
+      const spot = await card.evaluate((el) => [getComputedStyle(el, "::before").opacity, el.style.getPropertyValue("--fx-x")]);
+      ok(spot[0] === "1" && spot[1].endsWith("px"), `${slug}: spotlight svarer ikke (opasitet ${spot[0]}, x ${spot[1] || "–"})`);
+    }
+
+    // Glansen: stryker over bildet ved hover.
+    const glare = page.locator(".fx-glare").first();
+    if (await glare.count()) {
+      await glare.evaluate((el) => el.parentElement.scrollIntoView({ block: "center" }));
+      await page.mouse.move(5, 5);
+      const b = await glare.boundingBox();
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 3 });
+      await page.waitForTimeout(450);
+      const pos = await glare.evaluate((el) => getComputedStyle(el).backgroundPosition);
+      ok(pos === "100% 100%", `${slug}: glansen gikk ikke over bildet (${pos})`);
+    }
+    await page.close();
+  }
+  await browser.close();
+}
+
+// ---------------------------------------------------------------------------- Forhåndsvisningene
+// Utstillingsvinduet, byggeren og galleriet viser eksemplene skalert: der skal ingen effekter være.
+{
+  const browser = await launch();
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  for (const path of ["/", "/demoer", "/nettside-for/frisor"]) {
+    const page = await context.newPage();
+    await page.goto(`${BASE}${path}`, { waitUntil: "load" });
+    await page.waitForTimeout(2500);
+    const n = await page.locator("[data-fx], .fx-glare, [data-fx-backdrop], canvas.fx-canvas").count();
+    ok(n === 0, `${path}: ${n} effektelementer i forhåndsvisningene`);
+    await page.close();
+  }
+  await browser.close();
+}
+
 // ---------------------------------------------------------------------------- Mobil og redusert bevegelse
 const quiet = [
   ["mobil", { ...devices["iPhone 13"] }],
@@ -273,6 +351,9 @@ for (const [label, options] of quiet) {
     const bodies = await Promise.all(scripts);
     ok(!bodies.some((b) => b.includes(SHADER)), `${slug} (${label}): effektkode ble lastet`);
     ok((await page.locator("canvas.fx-canvas").count()) === 0, `${slug} (${label}): lerret finnes`);
+    ok(!(await page.evaluate(() => document.documentElement.hasAttribute("data-fx-pointer"))), `${slug} (${label}): pekereffektene startet`);
+    const glareShown = await page.evaluate(() => [...document.querySelectorAll(".fx-glare")].some((el) => getComputedStyle(el).display !== "none"));
+    ok(!glareShown, `${slug} (${label}): glansen er synlig`);
     if (label === "mobil" && (await page.locator("[data-fx-backdrop]").count())) {
       const res = await contrastOf(page, `${slug} mobil (stille lag)`);
       const worst = res.sort((a, b) => a.p10 / a.need - b.p10 / b.need)[0];

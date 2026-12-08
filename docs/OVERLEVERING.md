@@ -19,7 +19,7 @@ Siden selger tjenesten og viser 30 oppdiktede eksempelbedrifter som demoer.
 | Språk | Lanseringsspråk: norsk på `/` og engelsk på `/en`. Svensk (`/sv`), dansk (`/da`) og finsk (`/fi`) er bygget, men skjult med `publicLangs` i `src/lib/routes.ts` (noindex, ikke i sidekart, hreflang eller språkvelger). Hvert språk har sin egen rot-layout (`src/app/(no)`, `(en)`, `(sv)` …). Se «Språk» i `CLAUDE.md` |
 | All tekst | `src/content/<språk>.ts` (samme oppbygning), `demos.<språk>.ts` og `chat.<språk>.ts`. Navn, domene, e-post, tagline og slagord: `src/content/brand.ts`. Priser per språk og felles tall: `src/content/shared.ts` |
 | Sidene | `src/views/` (skrevet én gang, brukt på alle språk). `src/app/**/page.tsx` er tynne innganger med metadata; sv, da og fi deler `src/views/LocalRoute.tsx` |
-| Eksempelsidene | `src/content/demos.ts` (30 bransjer, mal og skrift per bransje), `demo-groups.ts` (typer), `demo-copy.ts` (felles tekst). `src/components/demo/`: `templates.tsx`, `heroes/` (fem maler), `sections/`, `kit.tsx`, `DemoSite` (hele siden), `DemoPreview` (toppen, til forhåndsvisninger). Bilder i `public/demo/`, skjermbilder til forsiden i `public/shots/`. Se README |
+| Eksempelsidene | `src/content/demos.ts` (30 bransjer, mal og skrift per bransje), `demo-groups.ts` (typer), `demo-copy.ts` (felles tekst). `src/components/demo/`: `templates.tsx`, `heroes/` (fem maler), `sections/`, `kit.tsx`, `DemoSite` (hele siden), `DemoPreview` (toppen, til forhåndsvisninger). Levende bakgrunner og pekereffekter (bare på selve eksempelsiden, PC med mus): `src/components/demo/fx/` (fra React Bits, se «Effekter (fx)» i `CLAUDE.md`). Bilder i `public/demo/`, skjermbilder til forsiden i `public/shots/`. Se README |
 | Om oss | `src/views/AboutView.tsx`, tekst i `about` i `src/content/<språk>.ts`. Tomrom `[fyll inn: …]` vises med `src/components/Fill.tsx` |
 | Bransjesider | `/nettside-for/[slug]`, `/en/website-for/[slug]`, `/sv/hemsida-for/[slug]`, `/da/hjemmeside-til/[slug]`, `/fi/kotisivut/[slug]`, laget for Google |
 | Chat-assistenten | Ferdige svar, ingen AI og ingen nøkkel: `src/content/chat-knowledge.ts`, `src/lib/chat-match.ts`, `src/components/ChatWidget.tsx` |
@@ -36,6 +36,7 @@ Skript i `scripts/`:
 - `check-blanks.mjs` kjører før `build`: lister `[fyll inn: …]` og stopper produksjonsbygget på Vercel så lenge det finnes ett.
 - `demo-shots.mjs` tar skjermbildene i utstillingsvinduet (mot et ferdig bygg). Med `--check` (i `prebuild`) sier den fra når de er gamle.
 - `motion-check.mjs` tester bevegelsesreglene.
+- `fx-check.mjs` tester effektene i eksempelsidene: kontrast med og uten effekt, løkker som stopper, pekereffekter, mobil, redusert bevegelse og uten WebGL.
 - `preview-link.mjs` lager engangslenker.
 - `playwright-mcp.sh` starter nettleserverktøyet.
 - `brand/make-identity.py` og `brand-assets.mjs` lager logoen og alle filene som lages av den (`brand/make-logo.py` er den gamle logoen, bare arkiv).

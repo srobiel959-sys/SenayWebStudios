@@ -49,6 +49,14 @@ Hver av de 30 bedriftene bruker én av fem maler (`template` i `src/content/demo
 - `DemoSite.tsx` er hele siden (bare `/demo/<slug>`). `DemoPreview.tsx` er toppen alene, til byggeren, galleriet og bransjesidene.
 - Skjemaene i eksemplene er bare til visning, og hver side er merket «Eksempel».
 
+### Effekter
+
+På selve eksempelsiden, på PC med mus, har toppen en levende bakgrunn per mal (Grainient, Aurora, Silk, Light Rays eller Dot Grid), og kort, knapper og bilder svarer på pekeren (spotlight, magnet, glans). Alt ligger i `src/components/demo/fx/`, er tilpasset fra React Bits (MIT + Commons Clause, se `fx/LICENSE-react-bits.md`) og lastes først når siden er ferdig. Mobil, redusert bevegelse og forhåndsvisningene viser et stille lag i samme farger. Regler og hvordan du legger til en effekt: «Effekter (fx)» i `CLAUDE.md`. Test mot et ferdig bygg:
+
+```bash
+node scripts/fx-check.mjs          # ett eksempel per mal (--all for alle 30)
+```
+
 ## Utstillingsvinduet på forsiden
 
 Forsiden viser ekte skjermbilder av fire eksempelsider (`public/shots/`, kartet i `src/content/demo-shots.generated.ts`). Hvilke det er, står i `rows` i `src/components/home/DemoShowcase.tsx`. Endrer du eksemplene, ta bildene på nytt mot et ferdig bygg:

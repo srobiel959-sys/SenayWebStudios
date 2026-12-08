@@ -9,7 +9,7 @@ export function About({ ctx }: { ctx: DemoCtx }) {
       <div className={`grid gap-12 @3xl:gap-10 @5xl:gap-20 ${d.photos.om ? "@3xl:grid-cols-12 @3xl:items-center" : ""}`}>
         {d.photos.om ? (
           <div data-motion="image" className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[var(--d-bg)] @3xl:col-span-5">
-            <Photo src={d.photos.om} sizes="(min-width: 1024px) 38vw, 100vw" />
+            <Photo src={d.photos.om} sizes="(min-width: 1024px) 38vw, 100vw" glare={ctx.live} />
           </div>
         ) : null}
         <figure className="@3xl:col-span-7">

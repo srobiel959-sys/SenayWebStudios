@@ -7,8 +7,10 @@ import type { Mount } from "./gl";
 
 // Starter effektene på selve eksempelsiden (bare DemoSite har denne). Ingenting lastes ved
 // oppstart: på PC med mus, uten «redusert bevegelse», venter den til siden er ferdig lastet og
-// nettleseren har ledig tid, og henter så bare effekten siden bruker (import()).
-// På mobil, nettbrett og med redusert bevegelse står det stille laget fra serveren.
+// nettleseren har ledig tid, og henter så bare effekten siden bruker (import()), og pekereffektene
+// (pointer.ts) hvis siden har elementer med data-fx.
+// På mobil, nettbrett og med redusert bevegelse står det stille laget fra serveren, og kortene og
+// knappene er som før.
 
 const loaders: Record<Backdrop, () => Promise<{ mount: Mount }>> = {
   grainient: () => import("./grainient"),
@@ -44,6 +46,13 @@ export function FxMount() {
             if (!cancelled) stops.push(mount(host, colors));
           })
           .catch(() => {}); // uten effekten står det stille laget igjen
+      }
+      if (document.querySelector("[data-fx]")) {
+        import("./pointer")
+          .then(({ mount }) => {
+            if (!cancelled) stops.push(mount());
+          })
+          .catch(() => {});
       }
     };
     const schedule = () => {
