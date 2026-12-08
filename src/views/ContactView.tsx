@@ -1,6 +1,7 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/motion";
 import { getContent, site } from "@/content";
+import { sellerDetails } from "@/content/shared";
 import type { Lang } from "@/lib/routes";
 import { card, container, kicker } from "@/lib/ui";
 
@@ -36,6 +37,12 @@ export function ContactView({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
+
+          {/* Selgeropplysningene: bare det som er fylt ut i brand.ts. */}
+          <h2 className={`mt-14 ${kicker}`}>{c.ui.sellerHeading}</h2>
+          <p className="mt-4 text-ink-muted">
+            {[...(site.legalName ? [] : [site.name]), ...sellerDetails(lang, c.ui.orgNr), site.email].join(" · ")}
+          </p>
         </div>
 
         <Reveal className="lg:col-span-7">

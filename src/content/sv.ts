@@ -46,6 +46,7 @@ export const sv: Content = {
     sendInquiry: "Skicka en förfrågan →",
     footerMenu: "Sidfotsmeny",
     orgNr: "Org.nr",
+    sellerHeading: "Företagsuppgifter",
     startHere: "Börja här",
     youGet: "Du får",
     you: "Du",

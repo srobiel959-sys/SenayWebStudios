@@ -6,10 +6,19 @@ import type { Lang } from "@/lib/routes";
 
 export const brand = {
   name: "Frontdor",
+  // Selgeropplysningene (bunnen og kontaktsiden) viser bare det som er fylt ut. Juridisk navn vises
+  // først når orgNr er satt, så et navn som ikke er registrert aldri står som det juridiske.
   // TODO: bekreft etternavn og org.nr når ENK er registrert.
   legalName: "Frontdor Robiel",
   // TODO: organisasjonsnummer, f.eks. "123 456 789".
   orgNr: null as string | null,
+  /** Forretningsadressen, f.eks. "Gate 1, 5300 Kleppestø". TODO: null til Senay har bestemt den. */
+  address: null as string | null,
+  /** Merverdiavgift. Senay bestemte 08.12.2026: «Frontdor er ikke mva-registrert», og det står ved alle
+      priser (money i shared.ts). Plikten til å registrere seg kommer når omsetningen passerer 50 000 kr
+      i løpet av 12 måneder (merverdiavgiftsloven § 2-1). Da settes denne til true, og teksten ved
+      prisene må bestemmes på nytt (TODO). */
+  vatRegistered: false as boolean,
   domain: "frontdor.no",
   url: "https://frontdor.no",
   // Den offentlige bedriftsadressen (eieren valgte den 04.12.2026).

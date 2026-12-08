@@ -44,6 +44,7 @@ export const no = {
     sendInquiry: "Send en henvendelse →",
     footerMenu: "Bunnmeny",
     orgNr: "Org.nr.",
+    sellerHeading: "Selgeropplysninger",
     startHere: "Start her",
     youGet: "Du får",
     you: "Du",

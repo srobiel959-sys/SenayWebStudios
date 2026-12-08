@@ -18,7 +18,35 @@ export const site = {
   url: productionHost ? `https://${productionHost}` : brand.url,
   email: brand.email,
   orgNr: brand.orgNr,
+  /** Juridisk navn bare når org.nr. er satt (se brand.ts). */
+  legalName: brand.orgNr ? brand.legalName : null,
+  address: brand.address,
 };
+
+/** Mva-status per språk: kort i bunnen og på kontaktsiden, hel setning ved prisene.
+    Svensk, dansk og finsk er skjult og skal leses av en med språket som morsmål (TODO). */
+const vatText: Record<Lang, { short: string; sentence: string }> = {
+  no: { short: "Ikke mva-registrert", sentence: `${brand.name} er ikke mva-registrert.` },
+  en: { short: "Not VAT-registered", sentence: `${brand.name} is not VAT-registered.` },
+  sv: { short: "Inte momsregistrerat", sentence: `${brand.name} är inte momsregistrerat.` },
+  da: { short: "Ikke momsregistreret", sentence: `${brand.name} er ikke momsregistreret.` },
+  fi: { short: "Ei arvonlisäverorekisterissä", sentence: `${brand.name} ei ole arvonlisäverorekisterissä.` },
+};
+
+/** null når Frontdor er mva-registrert: da må teksten bestemmes på nytt (se brand.vatRegistered). */
+export function vatStatus(lang: Lang) {
+  return brand.vatRegistered ? null : vatText[lang];
+}
+
+/** Selgeropplysningene som er fylt ut, i fast rekkefølge: juridisk navn, org.nr., adresse, mva. */
+export function sellerDetails(lang: Lang, orgNrLabel: string) {
+  return [
+    site.legalName,
+    site.orgNr ? `${orgNrLabel} ${site.orgNr}` : null,
+    site.address,
+    vatStatus(lang)?.short ?? null,
+  ].filter((part): part is string => Boolean(part));
+}
 
 /** Løftet om leveringstid: gratis utkast innen så mange virkedager. Brukes i all tekst. */
 export const draftDays = 3;

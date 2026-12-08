@@ -48,6 +48,7 @@ export const fi: Content = {
     sendInquiry: "Lähetä yhteydenotto →",
     footerMenu: "Alavalikko",
     orgNr: "Org.nr.",
+    sellerHeading: "Yrityksen tiedot",
     startHere: "Aloita tästä",
     youGet: "Saat",
     you: "Sinä",

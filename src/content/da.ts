@@ -46,6 +46,7 @@ export const da: Content = {
     sendInquiry: "Send en henvendelse →",
     footerMenu: "Bundmenu",
     orgNr: "Org.nr.",
+    sellerHeading: "Virksomhedsoplysninger",
     startHere: "Start her",
     youGet: "Du får",
     you: "Du",

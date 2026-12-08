@@ -52,6 +52,7 @@ export const en: Content = {
     sendInquiry: "Send an enquiry →",
     footerMenu: "Footer menu",
     orgNr: "Org. no.",
+    sellerHeading: "Business details",
     startHere: "Start here",
     youGet: "You get",
     you: "You",

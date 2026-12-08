@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Content } from "@/content";
 import { getDemo } from "@/content/demos";
-import { site } from "@/content/shared";
+import { sellerDetails, site } from "@/content/shared";
 import { href, industryHref, navKeys, type Lang } from "@/lib/routes";
 import { container } from "@/lib/ui";
 import { LanguageLinks } from "./LanguageLinks";
@@ -73,7 +73,7 @@ export function Footer({ lang, c }: { lang: Lang; c: Content }) {
       >
         <p>
           © {new Date().getFullYear()} {site.name}
-          {site.orgNr ? ` · ${c.ui.orgNr} ${site.orgNr}` : null}
+          {sellerDetails(lang, c.ui.orgNr).map((part) => ` · ${part}`)}
         </p>
         <LanguageLinks lang={lang} label={c.ui.language} />
         <Link href={href(lang, "privacy")} className="-my-3 inline-flex min-h-11 min-w-11 items-center hover:text-cream hover:underline hover:underline-offset-4">

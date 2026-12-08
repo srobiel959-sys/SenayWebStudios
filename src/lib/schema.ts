@@ -18,7 +18,9 @@ export function businessSchema(lang: Lang) {
     slogan: c.site.tagline,
     areaServed: brand.areasServed,
     // TODO: organisasjonsnummer når ENK er registrert. Ingen adresse eller telefon før de er bestemt.
+    ...(site.legalName ? { legalName: site.legalName } : {}),
     ...(site.orgNr ? { taxID: site.orgNr } : {}),
+    ...(site.address ? { address: site.address } : {}),
     makesOffer: {
       "@type": "Offer",
       name: c.pricing.bundle.name,
