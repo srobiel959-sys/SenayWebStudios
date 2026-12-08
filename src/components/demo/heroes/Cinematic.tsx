@@ -26,7 +26,7 @@ export function CinematicTop({ ctx }: { ctx: DemoCtx }) {
 
       <div className="mt-auto grid gap-8 px-5 pb-9 pt-28 @3xl:grid-cols-[1fr_auto] @3xl:items-end @3xl:gap-16 @3xl:px-12 @3xl:pb-12">
         <div className="max-w-[54rem]">
-          <p className="dm-rise text-xs font-medium uppercase tracking-[0.32em] text-white/80">{d.tagline}</p>
+          <p className="dm-rise text-xs font-medium uppercase tracking-[0.32em] text-white">{d.tagline}</p>
           <h1 className="dm-rise dm-d1 d-display d-t-mega mt-5 text-balance">{serif.has(d.display) ? accentTitle(d.title) : d.title}</h1>
           <p className="dm-rise dm-d2 mt-6 max-w-lg text-lg leading-relaxed text-white/85">{d.text}</p>
           <HeroButtons

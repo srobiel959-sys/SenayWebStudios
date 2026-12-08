@@ -90,17 +90,17 @@
   min-height: max(36rem, min(60cqi, 56rem));
 }
 /* Skyggen tar den mørkeste fargen i paletten, nedenfra og fra venstre, så teksten alltid er lesbar. */
+/* Skyggen holder hvit tekst lesbar over lyse bilder (≥ 4,5:1, målt med scripts/fx-check.mjs).
+   Mobil: teksten fyller det meste av bildet, så skyggen ligger over hele (minst 60 %). */
 .cin-shade {
-  background:
-    linear-gradient(to top, var(--d-shade-90) 0%, var(--d-shade-60) 38%, var(--d-shade-0) 72%),
-    linear-gradient(to bottom, var(--d-shade-60) 0%, var(--d-shade-0) 22%);
+  background: linear-gradient(to top, var(--d-shade-90) 0%, var(--d-shade-75) 50%, var(--d-shade-60) 100%);
 }
 @container (min-width: 48rem) {
   .cin-shade {
     background:
       linear-gradient(90deg, var(--d-shade-90) 0%, var(--d-shade-60) 42%, var(--d-shade-0) 75%),
       linear-gradient(to top, var(--d-shade-60) 0%, var(--d-shade-0) 45%),
-      linear-gradient(to bottom, var(--d-shade-60) 0%, var(--d-shade-0) 18%);
+      linear-gradient(to bottom, var(--d-shade-75) 0%, var(--d-shade-60) 7%, var(--d-shade-0) 24%);
   }
 }
 

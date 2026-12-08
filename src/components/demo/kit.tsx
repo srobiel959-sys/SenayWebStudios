@@ -78,6 +78,7 @@ export function themeVars(theme: DemoTheme) {
     "--d-dark": dark,
     "--d-light": light,
     "--d-shade-90": alpha(dark, 0.92),
+    "--d-shade-75": alpha(dark, 0.75),
     "--d-shade-60": alpha(dark, 0.6),
     "--d-shade-0": alpha(dark, 0),
   } as Record<string, string>;
